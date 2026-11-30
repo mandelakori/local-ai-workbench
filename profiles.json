@@ -1,0 +1,51 @@
+{
+  "llama_root": "%USERPROFILE%/LocalAI",
+  "services": {
+    "reasoning": {
+      "label": "Qwen3.6 reasoning and vision",
+      "port": 8080,
+      "model_id": "local-qwen",
+      "file": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "projector": "mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+      "bytes": 21166758016,
+      "quantization": "Q4_K_M",
+      "vram_group": "CUDA0",
+      "default": true,
+      "context": 32768,
+      "args": ["-ngl", "99", "--n-cpu-moe", "32", "--device", "CUDA0", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "-t", "8", "-tb", "8", "-b", "512", "-ub", "256", "--jinja", "--load-mode", "none", "--cache-ram", "0", "-n", "8192", "--reasoning-budget", "2048", "--temp", "0.6", "--top-p", "0.95", "--top-k", "20", "--min-p", "0", "--repeat-penalty", "1.0", "--no-mmproj-offload", "--image-max-tokens", "1024", "--chat-template-kwargs", "{\"enable_thinking\":false}"],
+      "environment": {"GGML_CUDA_NO_PINNED": "1"}
+    },
+    "autocomplete": {
+      "label": "Qwen2.5 Coder autocomplete (CPU)",
+      "port": 8083,
+      "model_id": "aisak-autocomplete",
+      "file": "coding-helpers/Qwen2.5-Coder-1.5B.Q4_K_M.gguf",
+      "bytes": 986048960,
+      "quantization": "Q4_K_M",
+      "default": true,
+      "context": 4096,
+      "args": ["-ngl", "0", "--device", "none", "-t", "2", "-tb", "2", "-b", "256", "-ub", "256", "-n", "128", "--temp", "0", "--top-k", "1", "--cache-reuse", "256"]
+    },
+    "rerank": {
+      "label": "BGE reranker (CPU)",
+      "port": 8084,
+      "model_id": "aisak-rerank",
+      "file": "coding-helpers/bge-reranker-v2-m3-Q8_0.gguf",
+      "bytes": 635676416,
+      "quantization": "Q8_0",
+      "default": true,
+      "context": 2048,
+      "args": ["-ngl", "0", "--device", "none", "-t", "2", "-tb", "2", "-b", "2048", "-ub", "2048", "--reranking"]
+    },
+    "a100": {
+      "label": "A100 Qwen3.6 via SSH",
+      "port": 18081,
+      "model_id": "/models/Qwen3.6-35B-A3B-Abliterated-Heretic-Q6_K/Qwen3.6-35B-A3B-Abliterated-Heretic-Q6_K.gguf",
+      "tensor_bytes": 28503163392,
+      "quantization": "Q6_K",
+      "ssh_alias": "aisak",
+      "remote_port": 18080,
+      "default": false
+    }
+  }
+}
