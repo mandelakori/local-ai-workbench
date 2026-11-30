@@ -87,5 +87,6 @@ The pinned llama.cpp router passed preset discovery, load, FIM and unload on a d
 - [Benchmarks and verification limits](BENCHMARKS.md)
 - [Progress ledger](PROGRESS.md)
 - [Final acceptance matrix](ACCEPTANCE.md)
+- [Frozen 9B checkpoint and inference settings](INFERENCE-1.0.0.md)
 
 Upstream documentation. [cdesktop](https://github.com/cdesktop-ai/cdesktop) · [Qwen Code ACP and daemon](https://github.com/QwenLM/qwen-code/blob/main/docs/users/qwen-serve.md) · [Pi](https://github.com/earendil-works/pi) · [llama.vscode](https://github.com/ggml-org/llama.vscode)

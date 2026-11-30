@@ -1,0 +1,13 @@
+{
+  "solidworks_dirty_parts_found": 4,
+  "solidworks_native_recovery_copies": 4,
+  "solidworks_copies_reopened": 4,
+  "solidworks_existing_saved_source_unchanged": true,
+  "vscode_unsaved_recovery_files_found": 0,
+  "browser_local_recovery_exports": 2,
+  "browser_activity_detected_during_preflight": true,
+  "cdesktop_recovery_sqlite_integrity": "ok",
+  "cdesktop_recovery_session_log_files": 22,
+  "cdesktop_running_processes_before_snapshot": 0,
+  "configuration_files_restored_in_isolation": 9
+}
