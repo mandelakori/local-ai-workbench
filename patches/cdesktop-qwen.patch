@@ -1,0 +1,384 @@
+diff --git a/crates/executors/default_profiles.json b/crates/executors/default_profiles.json
+index 3f82864d..7e23ccf0 100644
+--- a/crates/executors/default_profiles.json
++++ b/crates/executors/default_profiles.json
+@@ -1,5 +1,12 @@
+ {
+   "executors": {
++    "QWEN_CODE": {
++      "DEFAULT": {
++        "QWEN_CODE": {
++          "yolo": false
++        }
++      }
++    },
+     "CLAUDE_CODE": {
+       "DEFAULT": {
+         "CLAUDE_CODE": {
+diff --git a/crates/executors/src/executors/acp/harness.rs b/crates/executors/src/executors/acp/harness.rs
+index d2fb548d..7a931c24 100644
+--- a/crates/executors/src/executors/acp/harness.rs
++++ b/crates/executors/src/executors/acp/harness.rs
+@@ -33,6 +33,7 @@ pub struct AcpAgentHarness {
+     session_namespace: String,
+     model: Option<String>,
+     mode: Option<String>,
++    native_resume: bool,
+ }
+ 
+ impl Default for AcpAgentHarness {
+@@ -49,6 +50,7 @@ impl AcpAgentHarness {
+             session_namespace: "gemini_sessions".to_string(),
+             model: None,
+             mode: None,
++            native_resume: false,
+         }
+     }
+ 
+@@ -58,6 +60,7 @@ impl AcpAgentHarness {
+             session_namespace: namespace.into(),
+             model: None,
+             mode: None,
++            native_resume: false,
+         }
+     }
+ 
+@@ -66,6 +69,11 @@ impl AcpAgentHarness {
+         self
+     }
+ 
++    pub fn with_native_resume(mut self) -> Self {
++        self.native_resume = true;
++        self
++    }
++
+     pub fn with_mode(mut self, mode: impl Into<String>) -> Self {
+         self.mode = Some(mode.into());
+         self
+@@ -122,6 +130,7 @@ impl AcpAgentHarness {
+             self.session_namespace.clone(),
+             self.model.clone(),
+             self.mode.clone(),
++            self.native_resume,
+             approvals,
+             cancel.clone(),
+         )
+@@ -175,6 +184,7 @@ impl AcpAgentHarness {
+             self.session_namespace.clone(),
+             self.model.clone(),
+             self.mode.clone(),
++            self.native_resume,
+             approvals,
+             cancel.clone(),
+         )
+@@ -197,6 +207,7 @@ impl AcpAgentHarness {
+         session_namespace: String,
+         model: Option<String>,
+         mode: Option<String>,
++        native_resume: bool,
+         approvals: Option<std::sync::Arc<dyn ExecutorApprovalService>>,
+         cancel: CancellationToken,
+     ) -> Result<(), ExecutorError> {
+@@ -338,50 +349,62 @@ impl AcpAgentHarness {
+                             .await;
+ 
+                         // Handle session creation/forking
+-                        let (acp_session_id, display_session_id, prompt_to_send) =
+-                            if let Some(existing) = existing_session {
+-                                // Fork existing session
+-                                let new_ui_id = uuid::Uuid::new_v4().to_string();
+-                                let _ = session_manager.fork_session(&existing, &new_ui_id);
+-
+-                                let history = session_manager.read_session_raw(&new_ui_id).ok();
+-                                let meta =
+-                                    history.map(|h| serde_json::json!({ "history_jsonl": h }));
+-
+-                                let mut req = proto::NewSessionRequest::new(cwd.clone());
+-                                if let Some(m) = meta
+-                                    && let Some(obj) = m.as_object()
+-                                {
+-                                    req = req.meta(obj.clone());
++                        let (acp_session_id, display_session_id, prompt_to_send) = if native_resume
++                            && let Some(existing) = &existing_session
++                        {
++                            let request = proto::ResumeSessionRequest::new(
++                                proto::SessionId::new(existing.clone()),
++                                cwd.clone(),
++                            );
++                            match conn.resume_session(request).await {
++                                Ok(_) => (existing.clone(), existing.clone(), prompt),
++                                Err(e) => {
++                                    error!("Failed to resume native ACP session: {}", e);
++                                    return;
+                                 }
+-                                match conn.new_session(req).await {
+-                                    Ok(resp) => {
+-                                        let resume_prompt = session_manager
+-                                            .generate_resume_prompt(&new_ui_id, &prompt)
+-                                            .unwrap_or_else(|_| prompt.clone());
+-                                        (resp.session_id.0.to_string(), new_ui_id, resume_prompt)
+-                                    }
+-                                    Err(e) => {
+-                                        error!("Failed to create session: {}", e);
+-                                        return;
+-                                    }
++                            }
++                        } else if let Some(existing) = existing_session {
++                            // Fork existing session
++                            let new_ui_id = uuid::Uuid::new_v4().to_string();
++                            let _ = session_manager.fork_session(&existing, &new_ui_id);
++
++                            let history = session_manager.read_session_raw(&new_ui_id).ok();
++                            let meta = history.map(|h| serde_json::json!({ "history_jsonl": h }));
++
++                            let mut req = proto::NewSessionRequest::new(cwd.clone());
++                            if let Some(m) = meta
++                                && let Some(obj) = m.as_object()
++                            {
++                                req = req.meta(obj.clone());
++                            }
++                            match conn.new_session(req).await {
++                                Ok(resp) => {
++                                    let resume_prompt = session_manager
++                                        .generate_resume_prompt(&new_ui_id, &prompt)
++                                        .unwrap_or_else(|_| prompt.clone());
++                                    (resp.session_id.0.to_string(), new_ui_id, resume_prompt)
+                                 }
+-                            } else {
+-                                // New session
+-                                match conn
+-                                    .new_session(proto::NewSessionRequest::new(cwd.clone()))
+-                                    .await
+-                                {
+-                                    Ok(resp) => {
+-                                        let sid = resp.session_id.0.to_string();
+-                                        (sid.clone(), sid, prompt)
+-                                    }
+-                                    Err(e) => {
+-                                        error!("Failed to create session: {}", e);
+-                                        return;
+-                                    }
++                                Err(e) => {
++                                    error!("Failed to create session: {}", e);
++                                    return;
+                                 }
+-                            };
++                            }
++                        } else {
++                            // New session
++                            match conn
++                                .new_session(proto::NewSessionRequest::new(cwd.clone()))
++                                .await
++                            {
++                                Ok(resp) => {
++                                    let sid = resp.session_id.0.to_string();
++                                    (sid.clone(), sid, prompt)
++                                }
++                                Err(e) => {
++                                    error!("Failed to create session: {}", e);
++                                    return;
++                                }
++                            }
++                        };
+ 
+                         // Emit session ID
+                         let _ = log_tx
+diff --git a/crates/executors/src/executors/mod.rs b/crates/executors/src/executors/mod.rs
+index c165eab5..55511f1e 100644
+--- a/crates/executors/src/executors/mod.rs
++++ b/crates/executors/src/executors/mod.rs
+@@ -194,12 +194,16 @@ impl CodingAgent {
+                 BaseAgentCapability::SetupHelper,
+                 BaseAgentCapability::ContextUsage,
+             ],
+-            Self::Gemini(_) | Self::QwenCode(_) => {
++            Self::Gemini(_) => {
+                 vec![BaseAgentCapability::SessionFork]
+             }
+             Self::Hermes(_) => vec![BaseAgentCapability::ContextUsage],
+             Self::CursorAgent(_) => vec![BaseAgentCapability::SetupHelper],
+-            Self::Amp(_) | Self::Copilot(_) | Self::Droid(_) | Self::DeepseekTui(_) => vec![],
++            Self::Amp(_)
++            | Self::Copilot(_)
++            | Self::Droid(_)
++            | Self::DeepseekTui(_)
++            | Self::QwenCode(_) => vec![],
+             #[cfg(feature = "qa-mode")]
+             Self::QaMock(_) => vec![], // QA mock doesn't need special capabilities
+         }
+diff --git a/crates/executors/src/executors/qwen.rs b/crates/executors/src/executors/qwen.rs
+index 92b53e00..38a76c64 100644
+--- a/crates/executors/src/executors/qwen.rs
++++ b/crates/executors/src/executors/qwen.rs
+@@ -1,4 +1,7 @@
+-use std::{path::Path, sync::Arc};
++use std::{
++    path::{Path, PathBuf},
++    sync::Arc,
++};
+ 
+ use async_trait::async_trait;
+ use derivative::Derivative;
+@@ -17,7 +20,7 @@ use crate::{
+         StandardCodingAgentExecutor, gemini::AcpAgentHarness,
+     },
+     logs::utils::patch,
+-    model_selector::{ModelSelectorConfig, PermissionPolicy},
++    model_selector::{ModelInfo, ModelSelectorConfig, PermissionPolicy},
+     profile::ExecutorConfig,
+ };
+ 
+@@ -41,16 +44,52 @@ pub struct QwenCode {
+ }
+ 
+ impl QwenCode {
++    fn settings_path() -> Option<PathBuf> {
++        std::env::var_os("QWEN_HOME")
++            .filter(|path| !path.is_empty())
++            .map(PathBuf::from)
++            .or_else(|| dirs::home_dir().map(|home| home.join(".qwen")))
++            .map(|home| home.join("settings.json"))
++    }
++
++    fn configured_models() -> Vec<ModelInfo> {
++        let Some(settings) = Self::settings_path()
++            .and_then(|path| std::fs::read_to_string(path).ok())
++            .and_then(|raw| {
++                serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).ok()
++            })
++        else {
++            return vec![];
++        };
++        settings["modelProviders"]["openai"]
++            .as_array()
++            .into_iter()
++            .flatten()
++            .filter_map(|entry| {
++                let id = entry["id"].as_str()?;
++                Some(ModelInfo {
++                    id: id.to_owned(),
++                    name: entry["name"].as_str().unwrap_or(id).to_owned(),
++                    provider_id: None,
++                    reasoning_options: vec![],
++                })
++            })
++            .collect()
++    }
++
+     fn build_command_builder(&self) -> Result<CommandBuilder, CommandBuildError> {
+-        let mut builder = CommandBuilder::new("npx -y @qwen-code/qwen-code@0.9.1");
++        let mut builder = CommandBuilder::new("qwen");
+ 
+         if let Some(model) = &self.model {
+             builder = builder.extend_params(["--model", model.as_str()]);
+         }
+ 
+-        if self.yolo.unwrap_or(false) {
+-            builder = builder.extend_params(["--yolo"]);
+-        }
++        let approval_mode = if self.yolo.unwrap_or(false) {
++            "yolo"
++        } else {
++            "default"
++        };
++        builder = builder.extend_params(["--approval-mode", approval_mode]);
+         builder = builder.extend_params(["--acp"]);
+         apply_overrides(builder, &self.cmd)
+     }
+@@ -88,7 +127,8 @@ impl StandardCodingAgentExecutor for QwenCode {
+     ) -> Result<SpawnedChild, ExecutorError> {
+         let qwen_command = self.build_command_builder()?.build_initial()?;
+         let combined_prompt = self.append_prompt.combine_prompt(prompt);
+-        let mut harness = AcpAgentHarness::with_session_namespace("qwen_sessions");
++        let mut harness =
++            AcpAgentHarness::with_session_namespace("qwen_sessions").with_native_resume();
+         if let Some(model) = &self.model {
+             harness = harness.with_model(model);
+         }
+@@ -122,7 +162,8 @@ impl StandardCodingAgentExecutor for QwenCode {
+     ) -> Result<SpawnedChild, ExecutorError> {
+         let qwen_command = self.build_command_builder()?.build_follow_up(&[])?;
+         let combined_prompt = self.append_prompt.combine_prompt(prompt);
+-        let mut harness = AcpAgentHarness::with_session_namespace("qwen_sessions");
++        let mut harness =
++            AcpAgentHarness::with_session_namespace("qwen_sessions").with_native_resume();
+         if let Some(model) = &self.model {
+             harness = harness.with_model(model);
+         }
+@@ -157,7 +198,7 @@ impl StandardCodingAgentExecutor for QwenCode {
+ 
+     // MCP configuration methods
+     fn default_mcp_config_path(&self) -> Option<std::path::PathBuf> {
+-        dirs::home_dir().map(|home| home.join(".qwen").join("settings.json"))
++        Self::settings_path()
+     }
+ 
+     fn get_availability_info(&self) -> AvailabilityInfo {
+@@ -200,6 +241,7 @@ impl StandardCodingAgentExecutor for QwenCode {
+     ) -> Result<futures::stream::BoxStream<'static, json_patch::Patch>, ExecutorError> {
+         let options = ExecutorDiscoveredOptions {
+             model_selector: ModelSelectorConfig {
++                models: Self::configured_models(),
+                 permissions: vec![
+                     PermissionPolicy::BypassPermissions,
+                     PermissionPolicy::Supervised,
+diff --git a/crates/server/src/main.rs b/crates/server/src/main.rs
+index cf6347af..410313fa 100644
+--- a/crates/server/src/main.rs
++++ b/crates/server/src/main.rs
+@@ -58,7 +58,9 @@ async fn main() -> Result<(), VibeKanbanError> {
+     // Install the bundled `cdesktop` skill into `~/.agent/skills/cdesktop/`
+     // and symlink it into every supported agent-config dir. Errors are
+     // logged inside the helper; never fatal.
+-    skill_install::install();
++    if std::env::var_os("CDT_SKIP_SKILL_INSTALL").is_none() {
++        skill_install::install();
++    }
+ 
+     // Copy old database to new location for safe downgrades
+     let old_db = asset_dir().join("db.sqlite");
+diff --git a/crates/utils/src/assets.rs b/crates/utils/src/assets.rs
+index 41dc0d0f..f7cb003f 100644
+--- a/crates/utils/src/assets.rs
++++ b/crates/utils/src/assets.rs
+@@ -4,7 +4,9 @@ use rust_embed::RustEmbed;
+ const PROJECT_ROOT: &str = env!("CARGO_MANIFEST_DIR");
+ 
+ pub fn asset_dir() -> std::path::PathBuf {
+-    let path = if cfg!(debug_assertions) {
++    let path = if let Some(dir) = std::env::var_os("CDT_DATA_DIR").filter(|dir| !dir.is_empty()) {
++        std::path::PathBuf::from(dir)
++    } else if cfg!(debug_assertions) {
+         std::path::PathBuf::from(PROJECT_ROOT).join("../../dev_assets")
+     } else {
+         prod_asset_dir_path()
+diff --git a/packages/local-web/vite.config.ts b/packages/local-web/vite.config.ts
+index 264c3f52..1cf053d3 100644
+--- a/packages/local-web/vite.config.ts
++++ b/packages/local-web/vite.config.ts
+@@ -108,7 +108,12 @@ export default defineConfig({
+         ],
+       },
+     }),
+-    sentryVitePlugin({ org: 'cdesktop-ai', project: 'cdesktop' }),
++    sentryVitePlugin({
++      org: 'cdesktop-ai',
++      project: 'cdesktop',
++      disable: process.env.CDT_LOCAL_BUILD === '1',
++      telemetry: process.env.CDT_LOCAL_BUILD !== '1',
++    }),
+     executorSchemasPlugin(),
+   ],
+   resolve: {
+diff --git a/packages/web-core/src/shared/lib/agentOrder.ts b/packages/web-core/src/shared/lib/agentOrder.ts
+index 870d33e5..56ec2eb5 100644
+--- a/packages/web-core/src/shared/lib/agentOrder.ts
++++ b/packages/web-core/src/shared/lib/agentOrder.ts
+@@ -1,6 +1,7 @@
+ import { BaseCodingAgent } from 'shared/types';
+ 
+ export const AGENT_PRIORITY: BaseCodingAgent[] = [
++  BaseCodingAgent.QWEN_CODE,
+   BaseCodingAgent.CLAUDE_CODE,
+   BaseCodingAgent.CODEX,
+   BaseCodingAgent.OPENCODE,

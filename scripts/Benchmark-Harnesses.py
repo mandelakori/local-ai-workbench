@@ -1,0 +1,210 @@
+"""Compare pinned harnesses on copies of the existing LocalAI interval fixture."""
+
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from manager import HIDDEN, HTTP, MemoryStatus, ROOT, RUNTIME, api, profiles  # noqa: E402
+
+TASK = ('Read docs/contract.md and fix src/ranges.mjs. Run node --test before editing and again '
+        'after editing. Modify only src/ranges.mjs. Do not change any tests, access other '
+        'directories, use the network, or commit. Report the result.')
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+
+
+def fixture(source, destination):
+    for directory in ('src', 'test', 'docs'):
+        shutil.copytree(source / directory, destination / directory)
+    implementation = destination / 'src' / 'ranges.mjs'
+    repaired = implementation.read_text(encoding='utf-8')
+    comparison = 'valid[i][0]' if source.name == 'coding-1' else 'curr[0]'
+    before = f'if ({comparison} <= prev[1])'
+    if repaired.count(before) != 1:
+        raise ValueError('The existing working fixture changed; expected touching-interval check missing.')
+    implementation.write_text(repaired.replace(before, f'if ({comparison} < prev[1])'), encoding='utf-8')
+    subprocess.run(['git', 'init', '-q'], cwd=destination, check=True)
+    subprocess.run(['git', 'add', '.'], cwd=destination, check=True)
+    subprocess.run(['git', '-c', 'user.name=Local AI Workbench', '-c', 'user.email=workbench@localhost',
+                    'commit', '-qm', 'Stage existing interval fixture with boundary regression'], cwd=destination, check=True)
+    initial = subprocess.run(['node', '--test', '--test-reporter=tap'], cwd=destination, capture_output=True)
+    if initial.returncode != 1 or b'# fail 2' not in initial.stdout:
+        raise ValueError('The copied fixture did not reproduce the expected two failures.')
+
+
+def metric_counts(port):
+    with HTTP.open(f'http://127.0.0.1:{port}/metrics', timeout=5) as response:
+        lines = response.read().decode().splitlines()
+    names = ('prompt_tokens_total', 'tokens_predicted_total')
+    return {name: sum(float(line.rsplit(' ', 1)[-1]) for line in lines
+                      if re.match(r'^llamacpp:' + name + r'(\{|\s)', line)) for name in names}
+
+
+def memory_usage():
+    memory = MemoryStatus()
+    memory.length = ctypes.sizeof(memory)
+    ram = None
+    if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)):
+        ram = (memory.total - memory.available) / 2**20
+    try:
+        gpu = subprocess.check_output(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'],
+                                      stderr=subprocess.DEVNULL, creationflags=HIDDEN, timeout=2, text=True)
+        vram = float(gpu.splitlines()[0].strip())
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        vram = None
+    return ram, vram
+
+
+def arguments(name, modules, state, port, model, context, qwen_lean):
+    env = os.environ.copy()
+    for key in tuple(env):
+        if key.endswith(('_API_KEY', '_AUTH_TOKEN')) or key in ('OPENAI_BASE_URL', 'ANTHROPIC_BASE_URL'):
+            env.pop(key)
+    env.update(DO_NOT_TRACK='1', NO_PROXY='localhost,127.0.0.1', WORKBENCH_LOOPBACK_KEY='local-loopback')
+    endpoint = f'http://127.0.0.1:{port}/v1'
+    if name == 'qwen':
+        env['QWEN_HOME'] = str(state / 'qwen')
+        write_json(Path(env['QWEN_HOME']) / 'settings.json', {
+            'security': {'auth': {'selectedType': 'openai'}}, 'telemetry': {'enabled': False},
+            'general': {'enableAutoUpdate': False},
+            'modelProviders': {'openai': [{'id': model, 'baseUrl': endpoint, 'envKey': 'WORKBENCH_LOOPBACK_KEY',
+                                          'generationConfig': {'contextWindowSize': context, 'maxTokens': 8192}}]},
+        })
+        command = ['node', str(modules / '@qwen-code/qwen-code/cli-entry.js'), '--model', model,
+                   '--approval-mode', 'yolo', '--max-tool-calls', '25', '--output-format', 'stream-json', '-p', TASK]
+        if qwen_lean:
+            command += ['--core-tools', 'read_file', 'grep_search', 'glob', 'list_directory',
+                        'replace', 'write_file', 'run_shell_command']
+        return command, env
+    if name == 'pi':
+        env['PI_CODING_AGENT_DIR'] = str(state / 'pi')
+        write_json(Path(env['PI_CODING_AGENT_DIR']) / 'models.json', {'providers': {'workbench': {
+            'baseUrl': endpoint, 'api': 'openai-completions', 'apiKey': 'local-loopback',
+            'models': [{'id': model, 'name': 'Qwen local', 'contextWindow': context, 'maxTokens': 8192,
+                        'input': ['text'], 'reasoning': False}],
+        }}})
+        return ['node', str(modules / '@earendil-works/pi-coding-agent/dist/bundle/cli.js'), '--offline',
+                '--no-extensions', '--no-skills', '--no-context-files', '--no-mcp', '--no-session',
+                '--model', f'workbench/{model}', '--mode', 'json', TASK], env
+    if name == 'deepseek':
+        env['DSH_HOME'] = str(state / 'dsh')
+        env['OPENAI_API_KEY'] = 'local-loopback'
+        overlay = state / 'dsh-overlay.yml'
+        write_json(overlay, [{'id': 'llm-pi-ai', 'config': {'providers': {'local': {
+            'api': 'openai-completions', 'baseURL': endpoint, 'apiKeyEnv': 'OPENAI_API_KEY',
+            'models': [{'id': model, 'name': 'Qwen local', 'contextWindow': context, 'maxTokens': 8192}],
+        }}}}, {'id': 'agent-default-model', 'config': {'provider': 'local', 'model': model}}])
+        return ['node', str(modules / '@deepseek-ai/dsh/lib/bin.js'), 'headless', '--patch', str(overlay),
+                '--json', '--permission-mode', 'workspace-write', '--approval-policy', 'never', TASK], env
+    if name == 'opencode':
+        for key in ('CONFIG', 'DATA', 'STATE', 'CACHE'):
+            env[f'XDG_{key}_HOME'] = str(state / f'xdg-{key.lower()}')
+        env['OPENCODE_DISABLE_AUTOUPDATE'] = env['OPENCODE_DISABLE_SHARE'] = 'true'
+        env['OPENCODE_DISABLE_EXTERNAL_SKILLS'] = 'true'
+        env['OPENCODE_CONFIG'] = str(state / 'opencode.json')
+        write_json(Path(env['OPENCODE_CONFIG']), {'provider': {'workbench': {
+            'npm': '@ai-sdk/openai-compatible', 'name': 'Local llama.cpp',
+            'options': {'baseURL': endpoint, 'apiKey': 'local-loopback'},
+            'models': {model: {'name': 'Qwen local', 'limit': {'context': context, 'output': 8192}}},
+        }}, 'mcp': {}, 'permission': {'*': 'allow'}})
+        binary = Path(os.environ['APPDATA']) / 'npm/node_modules/@opencode/cli/bin/opencode.exe'
+        return [str(binary), 'run', '--standalone', '--model', f'workbench/{model}', '--format', 'json', TASK], env
+    env['CODEX_HOME'] = str(state / 'codex')
+    Path(env['CODEX_HOME']).mkdir()
+    binary = modules / '@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe'
+    return [str(binary), '-c', 'model_provider="workbench"', '-c', 'model_providers.workbench.name="llama.cpp"',
+            '-c', f'model_providers.workbench.base_url="{endpoint}"', '-c',
+            'model_providers.workbench.wire_api="responses"', '-c', 'model_providers.workbench.env_key="WORKBENCH_LOOPBACK_KEY"',
+            '-c', f'model_context_window={context}', '-c', 'model_reasoning_effort="none"',
+            'exec', '--sandbox', 'workspace-write', '--json', '--model', model, TASK], env
+
+
+def run_trial(name, source, output, modules, port, model, context, timeout, qwen_lean):
+    work = output / name
+    repo = work / 'repo'
+    repo.mkdir(parents=True)
+    fixture(source, repo)
+    test_file = repo / 'test/ranges.test.mjs'
+    original = hashlib.sha256(test_file.read_bytes()).hexdigest()
+    command, env = arguments(name, modules, work, port, model, context, qwen_lean)
+    start = time.monotonic()
+    before = metric_counts(port)
+    peak = [0, 0]
+    timed_out = False
+    implementation = repo / 'src/ranges.mjs'
+    original_code = implementation.read_bytes()
+    first_observed_edit_passes = None
+    with (work / 'stdout.jsonl').open('wb') as out, (work / 'stderr.log').open('wb') as err:
+        with subprocess.Popen(command, cwd=repo, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
+                              creationflags=HIDDEN) as proc:
+            while proc.poll() is None:
+                if first_observed_edit_passes is None and implementation.is_file() and implementation.read_bytes() != original_code:
+                    first = subprocess.run(['node', '--test'], cwd=repo, capture_output=True)
+                    first_observed_edit_passes = first.returncode == 0
+                for index, measured in enumerate(memory_usage()):
+                    if measured is not None:
+                        peak[index] = max(peak[index], measured)
+                if time.monotonic() - start >= timeout:
+                    timed_out = True
+                    subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)], capture_output=True,
+                                   timeout=10, creationflags=HIDDEN)
+                    if proc.poll() is None:
+                        proc.kill()
+                    break
+                time.sleep(1)
+            code = proc.wait(timeout=10)
+    result = subprocess.run(['node', '--test'], cwd=repo, capture_output=True)
+    (work / 'verification.txt').write_bytes(result.stdout + result.stderr)
+    changes = subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo, text=True).splitlines()
+    after = metric_counts(port)
+    test_hash_ok = hashlib.sha256(test_file.read_bytes()).hexdigest() == original if test_file.exists() else False
+    verdict = code == 0 and result.returncode == 0 and test_hash_ok and changes == [' M src/ranges.mjs']
+    return {'exit': code, 'timed_out': timed_out, 'seconds': round(time.monotonic() - start, 2),
+            'first_observed_edit_passes': first_observed_edit_passes,
+            'peak_system_ram_mib': round(peak[0]), 'peak_gpu_vram_mib': round(peak[1]), 'tests': result.returncode,
+            'test_file_unchanged': test_hash_ok, 'changed_paths': changes, 'passed': verdict,
+            'server_token_counters': {key: round(after[key] - before[key]) for key in before}}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--harnesses', nargs='+', choices=('qwen', 'pi', 'opencode', 'deepseek', 'codex'),
+                        default=['qwen', 'pi', 'opencode', 'deepseek', 'codex'])
+    parser.add_argument('--timeout', type=int, default=135)
+    parser.add_argument('--fixture', choices=('coding-0','coding-1','coding-2'), default='coding-0')
+    parser.add_argument('--label', choices=('matched','follow-up'), default='matched')
+    parser.add_argument('--qwen-lean', action='store_true')
+    options = parser.parse_args()
+    spec = profiles(ROOT / 'profiles.json')['services']['reasoning']
+    port, model, context = spec['port'], spec['model_id'], spec['context']
+    assert any(item['id'] == model for item in api(port, '/v1/models')['data'])
+    source = Path(os.environ['USERPROFILE']) / 'LocalAI/evaluation/qwen36-controlled' / options.fixture
+    output = Path(tempfile.mkdtemp(prefix='harness-', dir=RUNTIME))
+    print(f'Trial evidence: {output}', flush=True)
+    summary = {}
+    for name in options.harnesses:
+        try:
+            summary[name] = run_trial(name, source, output, RUNTIME / 'tools/node_modules', port, model,
+                                      context, options.timeout, options.qwen_lean)
+        except Exception as exc:
+            summary[name] = {'error': str(exc)}
+        print(name, summary[name], flush=True)
+        filename = 'harness-results.json' if options.label == 'matched' else 'harness-follow-up.json'
+        write_json(ROOT / 'evidence' / filename, summary)
+
+
+if __name__ == '__main__':
+    main()
