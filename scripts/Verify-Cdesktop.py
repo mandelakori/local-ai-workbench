@@ -13,9 +13,13 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from manager import HTTP, ROOT, RUNTIME, api, profiles  # noqa: E402
 
+CONFIG = ROOT / 'profiles.local.json'
+CONFIG = profiles(CONFIG if CONFIG.is_file() else ROOT / 'profiles.json')
+DESKTOP_PORT = int(CONFIG.get('cdesktop_port', 43872))
+
 
 def backend(path, body=None):
-    response = api(43870, '/api' + path, body, timeout=30)
+    response = api(DESKTOP_PORT, '/api' + path, body, timeout=30)
     if response.get('success') is False:
         raise RuntimeError(response.get('message', response))
     return response.get('data', response)
@@ -65,15 +69,18 @@ def start_follow_up(process, config, prompt):
 def first_event(process, name, timeout=70):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        for event in events(process):
+        current = events(process)
+        for event in current:
             if name in event:
                 return event[name]
+        if any('Done' in event for event in current):
+            raise RuntimeError(f'cdesktop finished without {name} for {process["id"]}')
         time.sleep(0.3)
     raise TimeoutError(f'No {name} event for {process["id"]}')
 
 
 def main():
-    with HTTP.open('http://127.0.0.1:43870/', timeout=5) as root_page:
+    with HTTP.open(f'http://127.0.0.1:{DESKTOP_PORT}/', timeout=5) as root_page:
         assert b'<html' in root_page.read().lower(), 'cdesktop web frontend failed to serve'
     assert 'QWEN_CODE' in json.loads(backend('/profiles')['content'])['executors']
     dataset = runpy.run_path(str(Path(__file__).with_name('Benchmark-Harnesses.py')))
@@ -83,7 +90,7 @@ def main():
     contract = project / 'test/ranges.test.mjs'
     test_hash = hashlib.sha256(contract.read_bytes()).hexdigest()
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=project, text=True).strip()
-    spec = profiles(ROOT / 'profiles.json')['services']['a100']
+    spec = CONFIG['services']['a100']
     assert any(item['id'] == spec['model_id'] for item in api(spec['port'], '/v1/models')['data'])
     repo = backend('/repos', {'path': str(project), 'display_name': 'Workbench interval fixture'})
     config = {'executor': 'QWEN_CODE', 'variant': 'DEFAULT', 'model_id': spec['model_id'],
@@ -117,20 +124,39 @@ def main():
                                'Use write_file to create proof.txt in the repository root with only WORKBENCH_APPROVED. Do not edit any other files.')
     try:
         approval = first_event(pending, 'ApprovalRequested')
-        calls = [event['ToolCall'] for event in events(pending) if 'ToolCall' in event]
-        relevant = [call for call in calls if call.get('toolCallId') == approval.get('tool_call_id')]
-        assert relevant and 'proof.txt' in json.dumps(relevant) and not (project / 'proof.txt').exists()
+        calls = [event['RequestPermission']['toolCall'] for event in events(pending) if 'RequestPermission' in event]
+        call = next(call for call in calls if call.get('toolCallId') == approval.get('tool_call_id'))
+        proof = project / 'proof.txt'
+        assert call['_meta']['toolName'] == 'write_file'
+        assert Path(call['rawInput']['file_path']).resolve() == proof.resolve()
+        assert call['rawInput']['content'] == 'WORKBENCH_APPROVED' and not proof.exists()
         backend(f'/approvals/{approval["approval_id"]}/respond', {
             'execution_process_id': pending['id'], 'status': {'status': 'approved'},
         })
         completed(pending)
-        assert (project / 'proof.txt').read_text().strip() == 'WORKBENCH_APPROVED'
+        assert proof.read_text().strip() == 'WORKBENCH_APPROVED'
         record['supervised_write'] = 'approved through cdesktop and written'
     except Exception:
-        backend(f'/execution-processes/{pending["id"]}/stop', {})
+        if backend(f'/execution-processes/{pending["id"]}')['status'] == 'running':
+            backend(f'/execution-processes/{pending["id"]}/stop', {})
         raise
     finally:
         output.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+
+    writing = start_follow_up(process, supervised, 'Write a 1,500-word fictional story in the chat. Do not use tools.')
+    first_event(writing, 'Message')
+    backend(f'/execution-processes/{writing["id"]}/stop', {})
+    for _ in range(30):
+        last = backend(f'/execution-processes/{writing["id"]}')
+        if last['status'] != 'running':
+            break
+        time.sleep(0.3)
+    assert last['status'] in ('killed', 'completed'), last
+    if last['status'] == 'completed':
+        assert any('cancelled' in event.get('Done', '') for event in events(writing)), last
+    record['cancellation'] = last['status']
+    output.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(record, indent=2))
 
 
 if __name__ == '__main__':

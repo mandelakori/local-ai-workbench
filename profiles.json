@@ -1,5 +1,6 @@
 {
   "llama_root": "%USERPROFILE%/LocalAI",
+  "cdesktop_port": 43872,
   "services": {
     "reasoning": {
       "label": "Qwen3.6 reasoning and vision",

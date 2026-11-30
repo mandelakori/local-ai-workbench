@@ -16,7 +16,7 @@ index 3f82864d..7e23ccf0 100644
        "DEFAULT": {
          "CLAUDE_CODE": {
 diff --git a/crates/executors/src/executors/acp/harness.rs b/crates/executors/src/executors/acp/harness.rs
-index d2fb548d..7a931c24 100644
+index d2fb548d..d489a482 100644
 --- a/crates/executors/src/executors/acp/harness.rs
 +++ b/crates/executors/src/executors/acp/harness.rs
 @@ -33,6 +33,7 @@ pub struct AcpAgentHarness {
@@ -183,6 +183,34 @@ index d2fb548d..7a931c24 100644
  
                          // Emit session ID
                          let _ = log_tx
+@@ -396,7 +419,12 @@ impl AcpAgentHarness {
+                                 .await
+                             {
+                                 Ok(_) => {}
+-                                Err(e) => error!("Failed to set session mode: {}", e),
++                                Err(e) => {
++                                    error!("Failed to set session model: {}", e);
++                                    if native_resume {
++                                        return;
++                                    }
++                                }
+                             }
+                         }
+ 
+@@ -409,7 +437,12 @@ impl AcpAgentHarness {
+                                 .await
+                             {
+                                 Ok(_) => {}
+-                                Err(e) => error!("Failed to set session mode: {}", e),
++                                Err(e) => {
++                                    error!("Failed to set session mode: {}", e);
++                                    if native_resume {
++                                        return;
++                                    }
++                                }
+                             }
+                         }
+ 
 diff --git a/crates/executors/src/executors/mod.rs b/crates/executors/src/executors/mod.rs
 index c165eab5..55511f1e 100644
 --- a/crates/executors/src/executors/mod.rs
@@ -207,7 +235,7 @@ index c165eab5..55511f1e 100644
              Self::QaMock(_) => vec![], // QA mock doesn't need special capabilities
          }
 diff --git a/crates/executors/src/executors/qwen.rs b/crates/executors/src/executors/qwen.rs
-index 92b53e00..38a76c64 100644
+index 92b53e00..7a898abb 100644
 --- a/crates/executors/src/executors/qwen.rs
 +++ b/crates/executors/src/executors/qwen.rs
 @@ -1,4 +1,7 @@
@@ -228,7 +256,7 @@ index 92b53e00..38a76c64 100644
      profile::ExecutorConfig,
  };
  
-@@ -41,16 +44,52 @@ pub struct QwenCode {
+@@ -41,16 +44,57 @@ pub struct QwenCode {
  }
  
  impl QwenCode {
@@ -265,6 +293,16 @@ index 92b53e00..38a76c64 100644
 +            .collect()
 +    }
 +
++    fn approval_mode(&self) -> &'static str {
++        if self.yolo.unwrap_or(false) {
++            "yolo"
++        } else if self.agent.as_deref() == Some("plan") {
++            "plan"
++        } else {
++            "default"
++        }
++    }
++
      fn build_command_builder(&self) -> Result<CommandBuilder, CommandBuildError> {
 -        let mut builder = CommandBuilder::new("npx -y @qwen-code/qwen-code@0.9.1");
 +        let mut builder = CommandBuilder::new("qwen");
@@ -276,36 +314,45 @@ index 92b53e00..38a76c64 100644
 -        if self.yolo.unwrap_or(false) {
 -            builder = builder.extend_params(["--yolo"]);
 -        }
-+        let approval_mode = if self.yolo.unwrap_or(false) {
-+            "yolo"
-+        } else {
-+            "default"
-+        };
-+        builder = builder.extend_params(["--approval-mode", approval_mode]);
++        builder = builder.extend_params(["--approval-mode", self.approval_mode()]);
          builder = builder.extend_params(["--acp"]);
          apply_overrides(builder, &self.cmd)
      }
-@@ -88,7 +127,8 @@ impl StandardCodingAgentExecutor for QwenCode {
+@@ -88,13 +132,12 @@ impl StandardCodingAgentExecutor for QwenCode {
      ) -> Result<SpawnedChild, ExecutorError> {
          let qwen_command = self.build_command_builder()?.build_initial()?;
          let combined_prompt = self.append_prompt.combine_prompt(prompt);
 -        let mut harness = AcpAgentHarness::with_session_namespace("qwen_sessions");
-+        let mut harness =
-+            AcpAgentHarness::with_session_namespace("qwen_sessions").with_native_resume();
++        let mut harness = AcpAgentHarness::with_session_namespace("qwen_sessions")
++            .with_native_resume()
++            .with_mode(self.approval_mode());
          if let Some(model) = &self.model {
              harness = harness.with_model(model);
          }
-@@ -122,7 +162,8 @@ impl StandardCodingAgentExecutor for QwenCode {
+-        if let Some(agent) = &self.agent {
+-            harness = harness.with_mode(agent);
+-        }
+         let approvals = if self.yolo.unwrap_or(false) {
+             None
+         } else {
+@@ -122,13 +165,12 @@ impl StandardCodingAgentExecutor for QwenCode {
      ) -> Result<SpawnedChild, ExecutorError> {
          let qwen_command = self.build_command_builder()?.build_follow_up(&[])?;
          let combined_prompt = self.append_prompt.combine_prompt(prompt);
 -        let mut harness = AcpAgentHarness::with_session_namespace("qwen_sessions");
-+        let mut harness =
-+            AcpAgentHarness::with_session_namespace("qwen_sessions").with_native_resume();
++        let mut harness = AcpAgentHarness::with_session_namespace("qwen_sessions")
++            .with_native_resume()
++            .with_mode(self.approval_mode());
          if let Some(model) = &self.model {
              harness = harness.with_model(model);
          }
-@@ -157,7 +198,7 @@ impl StandardCodingAgentExecutor for QwenCode {
+-        if let Some(agent) = &self.agent {
+-            harness = harness.with_mode(agent);
+-        }
+         let approvals = if self.yolo.unwrap_or(false) {
+             None
+         } else {
+@@ -157,7 +199,7 @@ impl StandardCodingAgentExecutor for QwenCode {
  
      // MCP configuration methods
      fn default_mcp_config_path(&self) -> Option<std::path::PathBuf> {
@@ -314,7 +361,7 @@ index 92b53e00..38a76c64 100644
      }
  
      fn get_availability_info(&self) -> AvailabilityInfo {
-@@ -200,6 +241,7 @@ impl StandardCodingAgentExecutor for QwenCode {
+@@ -200,6 +242,7 @@ impl StandardCodingAgentExecutor for QwenCode {
      ) -> Result<futures::stream::BoxStream<'static, json_patch::Patch>, ExecutorError> {
          let options = ExecutorDiscoveredOptions {
              model_selector: ModelSelectorConfig {

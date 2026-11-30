@@ -53,14 +53,17 @@ switch ($App) {
     $env:CDT_SKIP_SKILL_INSTALL = '1'
     $env:DISABLE_WORKTREE_CLEANUP = '1'
     $env:HOST = '127.0.0.1'
-    $env:PORT = '43870'
-    $env:BACKEND_PORT = '43870'
+    $port = if ($config.cdesktop_port) { [int]$config.cdesktop_port } else { 43872 }
+    if ($port -lt 1024 -or $port -gt 65535) { throw 'Invalid cdesktop loopback port in profiles.json.' }
+    $url = "http://127.0.0.1:$port"
+    $env:PORT = "$port"
+    $env:BACKEND_PORT = "$port"
     $env:PREVIEW_PROXY_PORT = '0'
     $initialized = Join-Path $env:CDT_DATA_DIR '.workbench-initialized'
     function Open-CdesktopPage {
       if (!(Test-Path -LiteralPath $initialized)) {
-        $configUri = 'http://127.0.0.1:43870/api/config'
-        $info = Invoke-RestMethod 'http://127.0.0.1:43870/api/info' -TimeoutSec 10
+        $configUri = "$url/api/config"
+        $info = Invoke-RestMethod "$url/api/info" -TimeoutSec 10
         $appConfig = $info.data.config
         if (!$appConfig) { throw 'cdesktop did not return its local configuration.' }
         $null = & (Join-Path $root 'scripts/Backup-Configuration.ps1')
@@ -71,10 +74,10 @@ switch ($App) {
         if (!$result.success) { throw 'cdesktop could not save the local defaults.' }
         $null = New-Item -ItemType File -Path $initialized
       }
-      Start-Process 'http://127.0.0.1:43870/'
+      Start-Process "$url/"
     }
     $reply = $null
-    try { $reply = Invoke-WebRequest 'http://127.0.0.1:43870/' -TimeoutSec 1 } catch {}
+    try { $reply = Invoke-WebRequest "$url/" -TimeoutSec 1 } catch {}
     if ($reply.StatusCode -eq 200 -and $reply.Content -match 'cdesktop') {
       Open-CdesktopPage
       return
@@ -84,7 +87,7 @@ switch ($App) {
       -RedirectStandardError (Join-Path $runtime 'cdesktop.err.log')
     for ($i = 0; $i -lt 20; $i++) {
       Start-Sleep -Milliseconds 500
-      try { $reply = Invoke-WebRequest 'http://127.0.0.1:43870/' -TimeoutSec 1 } catch { continue }
+      try { $reply = Invoke-WebRequest "$url/" -TimeoutSec 1 } catch { continue }
       if ($reply.Content -match 'cdesktop') { Open-CdesktopPage; return }
     }
     throw 'cdesktop did not become available. Check .runtime/cdesktop.err.log.'
