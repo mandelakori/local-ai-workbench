@@ -1,0 +1,29 @@
+{
+  "manager_pid_after_reopen": 45748,
+  "reopened_existing_manager": true,
+  "windows_reported_hidden": true,
+  "supervised_child_pids": [
+    41544,
+    50696,
+    38588,
+    39940
+  ],
+  "confirmed_model_ids": {
+    "8080": "local-qwen",
+    "8083": "aisak-autocomplete",
+    "8084": "aisak-rerank",
+    "18081": "/models/Qwen3.6-35B-A3B-Abliterated-Heretic-Q6_K/Qwen3.6-35B-A3B-Abliterated-Heretic-Q6_K.gguf"
+  },
+  "cdesktop_http_status": 200,
+  "hashes_unchanged": {
+    "profiles.json": true,
+    ".runtime/qwen/settings.json": true,
+    ".runtime/pi/models.json": true,
+    ".runtime/editor-user/User/settings.json": true,
+    ".runtime/cdesktop/server.exe": true
+  },
+  "migrated_editor_tasks": 2,
+  "startup_enabled": false,
+  "desktop_reboot_performed": false,
+  "corrected_fatal_log_bytes": 0
+}

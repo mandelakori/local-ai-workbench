@@ -15,6 +15,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from manager import HIDDEN, HTTP, MemoryStatus, ROOT, RUNTIME, api, profiles  # noqa: E402
+from ac_metrics import HostSamples, Relay, host_config  # noqa: E402
 
 TASK = ('Read docs/contract.md and fix src/ranges.mjs. Run node --test before editing and again '
         'after editing. Modify only src/ranges.mjs. Do not change any tests, access other '
@@ -48,7 +49,8 @@ def fixture(source, destination):
 def metric_counts(port):
     with HTTP.open(f'http://127.0.0.1:{port}/metrics', timeout=5) as response:
         lines = response.read().decode().splitlines()
-    names = ('prompt_tokens_total', 'tokens_predicted_total')
+    names = ('prompt_tokens_total', 'prompt_tokens_cached_total', 'prompt_seconds_total',
+             'tokens_predicted_total', 'tokens_predicted_seconds_total')
     return {name: sum(float(line.rsplit(' ', 1)[-1]) for line in lines
                       if re.match(r'^llamacpp:' + name + r'(\{|\s)', line)) for name in names}
 
@@ -132,15 +134,31 @@ def arguments(name, modules, state, port, model, context, qwen_lean):
             'exec', '--sandbox', 'workspace-write', '--json', '--model', model, TASK], env
 
 
-def run_trial(name, source, output, modules, port, model, context, timeout, qwen_lean):
+def run_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, ac=False):
+    if ac:
+        with Relay(port) as relay, HostSamples() as sampler:
+            result = execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, relay.port)
+        started = result.pop('_started')
+        result.update(sampler.summary(), **relay.summary(started))
+        counters = result['server_token_counters']
+        for title, tokens, seconds in (('prompt_processing_tps', 'prompt_tokens_total', 'prompt_seconds_total'),
+                                       ('generation_tps', 'tokens_predicted_total', 'tokens_predicted_seconds_total')):
+            result[title] = round(counters[tokens] / counters[seconds], 2) if counters[seconds] > 0 else None
+        return result
+    result = execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, port)
+    result.pop('_started')
+    return result
+
+
+def execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, client_port):
     work = output / name
     repo = work / 'repo'
     repo.mkdir(parents=True)
     fixture(source, repo)
     test_file = repo / 'test/ranges.test.mjs'
     original = hashlib.sha256(test_file.read_bytes()).hexdigest()
-    command, env = arguments(name, modules, work, port, model, context, qwen_lean)
-    start = time.monotonic()
+    command, env = arguments(name, modules, work, client_port, model, context, qwen_lean)
+    start = time.perf_counter()
     before = metric_counts(port)
     peak = [0, 0]
     timed_out = False
@@ -157,7 +175,7 @@ def run_trial(name, source, output, modules, port, model, context, timeout, qwen
                 for index, measured in enumerate(memory_usage()):
                     if measured is not None:
                         peak[index] = max(peak[index], measured)
-                if time.monotonic() - start >= timeout:
+                if time.perf_counter() - start >= timeout:
                     timed_out = True
                     subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)], capture_output=True,
                                    timeout=10, creationflags=HIDDEN)
@@ -166,17 +184,20 @@ def run_trial(name, source, output, modules, port, model, context, timeout, qwen
                     break
                 time.sleep(1)
             code = proc.wait(timeout=10)
-    result = subprocess.run(['node', '--test'], cwd=repo, capture_output=True)
+    elapsed = time.perf_counter() - start
+    result = subprocess.run(['node', '--test', '--test-reporter=tap'], cwd=repo, capture_output=True)
     (work / 'verification.txt').write_bytes(result.stdout + result.stderr)
     changes = subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo, text=True).splitlines()
     after = metric_counts(port)
     test_hash_ok = hashlib.sha256(test_file.read_bytes()).hexdigest() == original if test_file.exists() else False
     verdict = code == 0 and result.returncode == 0 and test_hash_ok and changes == [' M src/ranges.mjs']
-    return {'exit': code, 'timed_out': timed_out, 'seconds': round(time.monotonic() - start, 2),
+    passed_tests = re.search(rb'^# pass (\d+)', result.stdout, re.MULTILINE)
+    return {'_started': start, 'exit': code, 'timed_out': timed_out, 'seconds': round(elapsed, 2),
             'first_observed_edit_passes': first_observed_edit_passes,
             'peak_system_ram_mib': round(peak[0]), 'peak_gpu_vram_mib': round(peak[1]), 'tests': result.returncode,
             'test_file_unchanged': test_hash_ok, 'changed_paths': changes, 'passed': verdict,
-            'server_token_counters': {key: round(after[key] - before[key]) for key in before}}
+            'passed_tests': int(passed_tests[1]) if passed_tests else None,
+            'server_token_counters': {key: round(after[key] - before[key], 4 if 'seconds' in key else 0) for key in before}}
 
 
 def main():
@@ -187,10 +208,20 @@ def main():
     parser.add_argument('--fixture', choices=('coding-0','coding-1','coding-2'), default='coding-0')
     parser.add_argument('--label', choices=('matched','follow-up'), default='matched')
     parser.add_argument('--qwen-lean', action='store_true')
+    parser.add_argument('--ac', action='store_true', help='Record controlled AC telemetry and local streaming latency.')
     options = parser.parse_args()
-    spec = profiles(ROOT / 'profiles.json')['services']['reasoning']
+    local = ROOT / 'profiles.local.json'
+    spec = profiles(local if local.is_file() else ROOT / 'profiles.json')['services']['reasoning']
     port, model, context = spec['port'], spec['model_id'], spec['context']
     assert any(item['id'] == model for item in api(port, '/v1/models')['data'])
+    if options.ac:
+        if any(slot['is_processing'] for slot in api(port, '/slots')):
+            raise SystemExit('A request is already using the local reasoning endpoint.')
+        hardware = host_config()
+        if hardware['sample']['ac_online'] is not True:
+            raise SystemExit('Windows did not report AC online.')
+        host_filename = 'ac-host.json' if options.label == 'matched' else 'ac-host-follow-up.json'
+        write_json(ROOT / 'evidence' / host_filename, hardware)
     source = Path(os.environ['USERPROFILE']) / 'LocalAI/evaluation/qwen36-controlled' / options.fixture
     output = Path(tempfile.mkdtemp(prefix='harness-', dir=RUNTIME))
     print(f'Trial evidence: {output}', flush=True)
@@ -198,11 +229,12 @@ def main():
     for name in options.harnesses:
         try:
             summary[name] = run_trial(name, source, output, RUNTIME / 'tools/node_modules', port, model,
-                                      context, options.timeout, options.qwen_lean)
+                                      context, options.timeout, options.qwen_lean, options.ac)
         except Exception as exc:
             summary[name] = {'error': str(exc)}
-        print(name, summary[name], flush=True)
-        filename = 'harness-results.json' if options.label == 'matched' else 'harness-follow-up.json'
+        print(name, {key: val for key, val in summary[name].items() if key != 'responses'}, flush=True)
+        filename = ('harness-ac.json' if options.label == 'matched' else 'harness-ac-follow-up.json') if options.ac else (
+            'harness-results.json' if options.label == 'matched' else 'harness-follow-up.json')
         write_json(ROOT / 'evidence' / filename, summary)
 
 

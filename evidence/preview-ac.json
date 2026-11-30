@@ -1,0 +1,11 @@
+{
+  "workspace": "973cb6d9-18e5-4237-84a2-785aad673655",
+  "process": "78109cfa-e8a7-49a9-9a46-147e8537bfbe",
+  "development_port": 64723,
+  "preview_proxy_port": 50463,
+  "host_header": "64723.localhost:50463",
+  "preview_http_status": 200,
+  "marker": "WORKBENCH_PREVIEW_6149",
+  "stopped_status": "killed",
+  "embedded_panel_heading_observed": "WORKBENCH_PREVIEW_6149"
+}

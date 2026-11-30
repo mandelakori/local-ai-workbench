@@ -1,5 +1,6 @@
 """Verify cdesktop's native Qwen executor on a disposable copy of an existing fixture."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -25,8 +26,8 @@ def backend(path, body=None):
     return response.get('data', response)
 
 
-def completed(process):
-    deadline = time.monotonic() + 180
+def completed(process, timeout=180):
+    deadline = time.monotonic() + timeout
     result = process
     while time.monotonic() < deadline:
         result = backend(f'/execution-processes/{process["id"]}')
@@ -80,6 +81,10 @@ def first_event(process, name, timeout=70):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inference', choices=('local', 'a100'), default='a100')
+    parser.add_argument('--timeout', type=int, default=180)
+    options = parser.parse_args()
     with HTTP.open(f'http://127.0.0.1:{DESKTOP_PORT}/', timeout=5) as root_page:
         assert b'<html' in root_page.read().lower(), 'cdesktop web frontend failed to serve'
     assert 'QWEN_CODE' in json.loads(backend('/profiles')['content'])['executors']
@@ -90,32 +95,43 @@ def main():
     contract = project / 'test/ranges.test.mjs'
     test_hash = hashlib.sha256(contract.read_bytes()).hexdigest()
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=project, text=True).strip()
-    spec = CONFIG['services']['a100']
+    spec = CONFIG['services']['reasoning' if options.inference == 'local' else 'a100']
+    before = dataset['metric_counts'](spec['port']) if options.inference == 'local' else None
     assert any(item['id'] == spec['model_id'] for item in api(spec['port'], '/v1/models')['data'])
     repo = backend('/repos', {'path': str(project), 'display_name': 'Workbench interval fixture'})
     config = {'executor': 'QWEN_CODE', 'variant': 'DEFAULT', 'model_id': spec['model_id'],
               'permission_policy': 'BYPASS_PERMISSIONS'}
-    started = backend('/workspaces/start', {'name': 'Workbench Qwen ACP acceptance', 'use_worktree': False,
+    started = backend('/workspaces/start', {'name': f'Workbench Qwen ACP acceptance ({options.inference})', 'use_worktree': False,
         'repos': [{'repo_id': repo['id'], 'target_branch': branch}], 'linked_issue': None,
         'executor_config': config, 'attachment_ids': None,
         'prompt': dataset['TASK'] + ' The session marker is RING-6149. Remember it for a follow-up.'})
-    process = completed(started['execution_process'])
+    try:
+        process = completed(started['execution_process'], options.timeout)
+    except TimeoutError:
+        backend(f'/execution-processes/{started["execution_process"]["id"]}/stop', {})
+        raise
     run = subprocess.run(['node', '--test', '--test-reporter=tap'], cwd=project, capture_output=True)
     changed = subprocess.check_output(['git', 'status', '--porcelain'], cwd=project, text=True).splitlines()
     assert run.returncode == 0 and b'# pass 6' in run.stdout, run.stdout.decode(errors='replace')
     assert hashlib.sha256(contract.read_bytes()).hexdigest() == test_hash
     assert changed == [' M src/ranges.mjs'], changed
-    follow_up = completed(start_follow_up(process, config, 'Reply only with the session marker I mentioned on the previous turn.'))
+    follow_up = completed(start_follow_up(process, config, 'Reply only with the session marker I mentioned on the previous turn.'),
+                          options.timeout)
     assert follow_up['session_id'] == process['session_id']
     original_events, follow_up_events = events(process), events(follow_up)
     tool_calls = sum('ToolCall' in event for event in original_events)
     answer = ''.join(event.get('Message', {}).get('text', '') for event in follow_up_events)
     assert tool_calls and 'RING-6149' in answer and not any('ToolCall' in event for event in follow_up_events)
     record = {'workspace': started['workspace']['id'], 'session': process['session_id'],
-              'cdesktop_tested_with': 'A100', 'frontend': 'HTTP 200 HTML', 'first_process': process['status'],
+              'cdesktop_tested_with': options.inference, 'model': spec['model_id'], 'inference_port': spec['port'],
+              'frontend': 'HTTP 200 HTML', 'first_process': process['status'],
               'follow_up_process': follow_up['status'], 'passed_tests': 6, 'unchanged_test_hash': test_hash,
               'changed_paths': changed, 'structured_tool_calls': tool_calls, 'resumed_marker': answer.strip()}
-    output = ROOT / 'evidence/cdesktop.json'
+    if before is not None:
+        after = dataset['metric_counts'](spec['port'])
+        record['local_prompt_tokens'] = int(after['prompt_tokens_total'] - before['prompt_tokens_total'])
+        assert record['local_prompt_tokens'] > 0, record
+    output = ROOT / 'evidence' / ('cdesktop-local-ac.json' if options.inference == 'local' else 'cdesktop.json')
     output.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record, indent=2))
 
@@ -123,7 +139,7 @@ def main():
     pending = start_follow_up(process, supervised,
                                'Use write_file to create proof.txt in the repository root with only WORKBENCH_APPROVED. Do not edit any other files.')
     try:
-        approval = first_event(pending, 'ApprovalRequested')
+        approval = first_event(pending, 'ApprovalRequested', max(70, options.timeout // 2))
         calls = [event['RequestPermission']['toolCall'] for event in events(pending) if 'RequestPermission' in event]
         call = next(call for call in calls if call.get('toolCallId') == approval.get('tool_call_id'))
         proof = project / 'proof.txt'
@@ -133,7 +149,7 @@ def main():
         backend(f'/approvals/{approval["approval_id"]}/respond', {
             'execution_process_id': pending['id'], 'status': {'status': 'approved'},
         })
-        completed(pending)
+        completed(pending, options.timeout)
         assert proof.read_text().strip() == 'WORKBENCH_APPROVED'
         record['supervised_write'] = 'approved through cdesktop and written'
     except Exception:
@@ -144,7 +160,7 @@ def main():
         output.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
 
     writing = start_follow_up(process, supervised, 'Write a 1,500-word fictional story in the chat. Do not use tools.')
-    first_event(writing, 'Message')
+    first_event(writing, 'Message', max(70, options.timeout // 2))
     backend(f'/execution-processes/{writing["id"]}/stop', {})
     for _ in range(30):
         last = backend(f'/execution-processes/{writing["id"]}')

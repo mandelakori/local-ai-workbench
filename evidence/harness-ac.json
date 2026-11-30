@@ -1,0 +1,1481 @@
+{
+  "pi": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 108.81,
+    "first_observed_edit_passes": true,
+    "peak_system_ram_mib": 31701,
+    "peak_gpu_vram_mib": 6266.0,
+    "tests": 0,
+    "test_file_unchanged": true,
+    "changed_paths": [
+      " M src/ranges.mjs"
+    ],
+    "passed": true,
+    "passed_tests": 6,
+    "server_token_counters": {
+      "prompt_tokens_total": 3364.0,
+      "prompt_tokens_cached_total": 16902.0,
+      "prompt_seconds_total": 85.486,
+      "tokens_predicted_total": 844.0,
+      "tokens_predicted_seconds_total": 20.278
+    },
+    "samples": 101,
+    "ac_online_for_all_samples": true,
+    "minimum_available_ram_mib": 165,
+    "peak_gpu_temp_c": 67.0,
+    "peak_gpu_draw_w": 47.44,
+    "peak_gpu_clock_mhz": 2760.0,
+    "gpu_enforced_limit_min_w": 75.0,
+    "gpu_enforced_limit_max_w": 75.0,
+    "requests": 7,
+    "requests_with_usage": 7,
+    "input_tokens_with_cache": 20266,
+    "output_tokens": 844,
+    "median_stream_ttft_s": 1.305,
+    "first_agent_token_s": 75.959,
+    "responses": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 75.3544,
+        "usage": {
+          "completion_tokens": 151,
+          "prompt_tokens": 1676,
+          "total_tokens": 1827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1676,
+          "prompt_ms": 74815.426,
+          "prompt_per_token_ms": 44.639275656324585,
+          "prompt_per_second": 22.401797190862748,
+          "predicted_n": 151,
+          "predicted_ms": 3981.622,
+          "predicted_per_token_ms": 26.544146666666666,
+          "predicted_per_second": 37.67308900744471
+        },
+        "duration_s": 79.0299
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 2.6744,
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 2155,
+          "total_tokens": 2275,
+          "prompt_tokens_details": {
+            "cached_tokens": 1826
+          }
+        },
+        "timings": {
+          "cache_n": 1826,
+          "prompt_n": 329,
+          "prompt_ms": 2541.948,
+          "prompt_per_token_ms": 7.726285714285714,
+          "prompt_per_second": 129.42829672361512,
+          "predicted_n": 120,
+          "predicted_ms": 2811.937,
+          "predicted_per_token_ms": 23.629722689075628,
+          "predicted_per_second": 42.31958255110268
+        },
+        "duration_s": 5.4881
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.5201,
+        "usage": {
+          "completion_tokens": 77,
+          "prompt_tokens": 2299,
+          "total_tokens": 2376,
+          "prompt_tokens_details": {
+            "cached_tokens": 2274
+          }
+        },
+        "timings": {
+          "cache_n": 2274,
+          "prompt_n": 25,
+          "prompt_ms": 333.814,
+          "prompt_per_token_ms": 13.35256,
+          "prompt_per_second": 74.8920057277406,
+          "predicted_n": 77,
+          "predicted_ms": 1838.463,
+          "predicted_per_token_ms": 24.190302631578948,
+          "predicted_per_second": 41.33887927034702
+        },
+        "duration_s": 2.1954
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.3051,
+        "usage": {
+          "completion_tokens": 98,
+          "prompt_tokens": 2624,
+          "total_tokens": 2722,
+          "prompt_tokens_details": {
+            "cached_tokens": 2375
+          }
+        },
+        "timings": {
+          "cache_n": 2375,
+          "prompt_n": 249,
+          "prompt_ms": 1253.178,
+          "prompt_per_token_ms": 5.032843373493976,
+          "prompt_per_second": 198.69483824325033,
+          "predicted_n": 98,
+          "predicted_ms": 2329.287,
+          "predicted_per_token_ms": 24.01326804123711,
+          "predicted_per_second": 41.6436446002575
+        },
+        "duration_s": 3.6367
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 4.7407,
+        "usage": {
+          "completion_tokens": 192,
+          "prompt_tokens": 3575,
+          "total_tokens": 3767,
+          "prompt_tokens_details": {
+            "cached_tokens": 2721
+          }
+        },
+        "timings": {
+          "cache_n": 2721,
+          "prompt_n": 854,
+          "prompt_ms": 4677.655,
+          "prompt_per_token_ms": 5.477347775175644,
+          "prompt_per_second": 182.5701125884658,
+          "predicted_n": 192,
+          "predicted_ms": 4512.003,
+          "predicted_per_token_ms": 23.623052356020942,
+          "predicted_per_second": 42.33153213772243
+        },
+        "duration_s": 9.2544
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.9463,
+        "usage": {
+          "completion_tokens": 95,
+          "prompt_tokens": 3846,
+          "total_tokens": 3941,
+          "prompt_tokens_details": {
+            "cached_tokens": 3766
+          }
+        },
+        "timings": {
+          "cache_n": 3766,
+          "prompt_n": 80,
+          "prompt_ms": 902.032,
+          "prompt_per_token_ms": 11.275400000000001,
+          "prompt_per_second": 88.68864962662079,
+          "predicted_n": 95,
+          "predicted_ms": 2233.518,
+          "predicted_per_token_ms": 23.760829787234044,
+          "predicted_per_second": 42.08607228596322
+        },
+        "duration_s": 3.1803
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.1103,
+        "usage": {
+          "completion_tokens": 111,
+          "prompt_tokens": 4091,
+          "total_tokens": 4202,
+          "prompt_tokens_details": {
+            "cached_tokens": 3940
+          }
+        },
+        "timings": {
+          "cache_n": 3940,
+          "prompt_n": 151,
+          "prompt_ms": 1057.662,
+          "prompt_per_token_ms": 7.004384105960265,
+          "prompt_per_second": 142.76772730796796,
+          "predicted_n": 111,
+          "predicted_ms": 2571.179,
+          "predicted_per_token_ms": 23.374354545454548,
+          "predicted_per_second": 42.781930001761836
+        },
+        "duration_s": 3.6818
+      }
+    ],
+    "prompt_processing_tps": 39.35,
+    "generation_tps": 41.62
+  },
+  "qwen": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 133.81,
+    "first_observed_edit_passes": true,
+    "peak_system_ram_mib": 31861,
+    "peak_gpu_vram_mib": 6266.0,
+    "tests": 0,
+    "test_file_unchanged": true,
+    "changed_paths": [
+      " M src/ranges.mjs"
+    ],
+    "passed": true,
+    "passed_tests": 6,
+    "server_token_counters": {
+      "prompt_tokens_total": 22586.0,
+      "prompt_tokens_cached_total": 53390.0,
+      "prompt_seconds_total": 108.129,
+      "tokens_predicted_total": 752.0,
+      "tokens_predicted_seconds_total": 18.2867
+    },
+    "samples": 123,
+    "ac_online_for_all_samples": true,
+    "minimum_available_ram_mib": 5,
+    "peak_gpu_temp_c": 71.0,
+    "peak_gpu_draw_w": 51.56,
+    "peak_gpu_clock_mhz": 2737.0,
+    "gpu_enforced_limit_min_w": 75.0,
+    "gpu_enforced_limit_max_w": 75.0,
+    "requests": 6,
+    "requests_with_usage": 6,
+    "input_tokens_with_cache": 75976,
+    "output_tokens": 752,
+    "median_stream_ttft_s": 4.478,
+    "first_agent_token_s": 61.237,
+    "responses": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 56.7044,
+        "usage": {
+          "completion_tokens": 273,
+          "prompt_tokens": 12018,
+          "total_tokens": 12291,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 12018,
+          "prompt_ms": 56338.717,
+          "prompt_per_token_ms": 4.6878612913962385,
+          "prompt_per_second": 213.31689182769287,
+          "predicted_n": 273,
+          "predicted_ms": 6477.315,
+          "predicted_per_token_ms": 23.813658088235293,
+          "predicted_per_second": 41.992708398464494
+        },
+        "duration_s": 63.1914
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 2.9719,
+        "usage": {
+          "completion_tokens": 65,
+          "prompt_tokens": 12855,
+          "total_tokens": 12920,
+          "prompt_tokens_details": {
+            "cached_tokens": 12290
+          }
+        },
+        "timings": {
+          "cache_n": 12290,
+          "prompt_n": 565,
+          "prompt_ms": 2918.474,
+          "prompt_per_token_ms": 5.165440707964602,
+          "prompt_per_second": 193.59432360884486,
+          "predicted_n": 65,
+          "predicted_ms": 1598.966,
+          "predicted_per_token_ms": 24.98384375,
+          "predicted_per_second": 40.02586671636546
+        },
+        "duration_s": 4.5717
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 5.9845,
+        "usage": {
+          "completion_tokens": 198,
+          "prompt_tokens": 13821,
+          "total_tokens": 14019,
+          "prompt_tokens_details": {
+            "cached_tokens": 12919
+          }
+        },
+        "timings": {
+          "cache_n": 12919,
+          "prompt_n": 902,
+          "prompt_ms": 5913.082,
+          "prompt_per_token_ms": 6.555523281596453,
+          "prompt_per_second": 152.5431238734724,
+          "predicted_n": 198,
+          "predicted_ms": 5019.098,
+          "predicted_per_token_ms": 25.477654822335026,
+          "predicted_per_second": 39.25008039293116
+        },
+        "duration_s": 11.0044
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.0401,
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_tokens": 14102,
+          "total_tokens": 14164,
+          "prompt_tokens_details": {
+            "cached_tokens": 14018
+          }
+        },
+        "timings": {
+          "cache_n": 14018,
+          "prompt_n": 84,
+          "prompt_ms": 975.454,
+          "prompt_per_token_ms": 11.612547619047618,
+          "prompt_per_second": 86.11374805987776,
+          "predicted_n": 62,
+          "predicted_ms": 1483.896,
+          "predicted_per_token_ms": 24.32616393442623,
+          "predicted_per_second": 41.108002178050214
+        },
+        "duration_s": 2.5245
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.6753,
+        "usage": {
+          "completion_tokens": 99,
+          "prompt_tokens": 14444,
+          "total_tokens": 14543,
+          "prompt_tokens_details": {
+            "cached_tokens": 14163
+          }
+        },
+        "timings": {
+          "cache_n": 14163,
+          "prompt_n": 281,
+          "prompt_ms": 1606.578,
+          "prompt_per_token_ms": 5.717359430604982,
+          "prompt_per_second": 174.9059180444398,
+          "predicted_n": 99,
+          "predicted_ms": 2390.145,
+          "predicted_per_token_ms": 24.38923469387755,
+          "predicted_per_second": 41.001696549790914
+        },
+        "duration_s": 4.0663
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 40.5905,
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 8736,
+          "total_tokens": 8791,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8736,
+          "prompt_ms": 40532.879,
+          "prompt_per_token_ms": 4.639752632783883,
+          "prompt_per_second": 215.52873162550333,
+          "predicted_n": 55,
+          "predicted_ms": 1317.291,
+          "predicted_per_token_ms": 24.394277777777777,
+          "predicted_per_second": 40.99322017686297
+        },
+        "duration_s": 41.9109
+      }
+    ],
+    "prompt_processing_tps": 208.88,
+    "generation_tps": 41.12
+  },
+  "opencode": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 72.0,
+    "first_observed_edit_passes": true,
+    "peak_system_ram_mib": 29248,
+    "peak_gpu_vram_mib": 6266.0,
+    "tests": 0,
+    "test_file_unchanged": true,
+    "changed_paths": [
+      " M src/ranges.mjs"
+    ],
+    "passed": true,
+    "passed_tests": 6,
+    "server_token_counters": {
+      "prompt_tokens_total": 8200.0,
+      "prompt_tokens_cached_total": 35953.0,
+      "prompt_seconds_total": 42.51,
+      "tokens_predicted_total": 1044.0,
+      "tokens_predicted_seconds_total": 24.5646
+    },
+    "samples": 67,
+    "ac_online_for_all_samples": true,
+    "minimum_available_ram_mib": 2617,
+    "peak_gpu_temp_c": 68.0,
+    "peak_gpu_draw_w": 49.63,
+    "peak_gpu_clock_mhz": 2737.0,
+    "gpu_enforced_limit_min_w": 75.0,
+    "gpu_enforced_limit_max_w": 75.0,
+    "requests": 7,
+    "requests_with_usage": 7,
+    "input_tokens_with_cache": 44153,
+    "output_tokens": 1044,
+    "median_stream_ttft_s": 3.447,
+    "first_agent_token_s": 6.129,
+    "responses": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 3.6991,
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 594,
+          "total_tokens": 606,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 594,
+          "prompt_ms": 3668.988,
+          "prompt_per_token_ms": 6.176747474747475,
+          "prompt_per_second": 161.89750416191058,
+          "predicted_n": 12,
+          "predicted_ms": 333.424,
+          "predicted_per_token_ms": 30.311272727272726,
+          "predicted_per_second": 32.9910264408081
+        },
+        "duration_s": 4.034
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 31.1332,
+        "usage": {
+          "completion_tokens": 242,
+          "prompt_tokens": 5455,
+          "total_tokens": 5697,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 5455,
+          "prompt_ms": 27115.552,
+          "prompt_per_token_ms": 4.970770302474794,
+          "prompt_per_second": 201.17606309471407,
+          "predicted_n": 242,
+          "predicted_ms": 5687.336,
+          "predicted_per_token_ms": 23.598904564315355,
+          "predicted_per_second": 42.374848259360796
+        },
+        "duration_s": 36.8214
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 3.4472,
+        "usage": {
+          "completion_tokens": 202,
+          "prompt_tokens": 6378,
+          "total_tokens": 6580,
+          "prompt_tokens_details": {
+            "cached_tokens": 5696
+          }
+        },
+        "timings": {
+          "cache_n": 5696,
+          "prompt_n": 682,
+          "prompt_ms": 3405.166,
+          "prompt_per_token_ms": 4.992912023460411,
+          "prompt_per_second": 200.28392154743702,
+          "predicted_n": 202,
+          "predicted_ms": 4669.238,
+          "predicted_per_token_ms": 23.230039800995026,
+          "predicted_per_second": 43.047709283613294
+        },
+        "duration_s": 8.117
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 2.4523,
+        "usage": {
+          "completion_tokens": 115,
+          "prompt_tokens": 7015,
+          "total_tokens": 7130,
+          "prompt_tokens_details": {
+            "cached_tokens": 6579
+          }
+        },
+        "timings": {
+          "cache_n": 6579,
+          "prompt_n": 436,
+          "prompt_ms": 2400.066,
+          "prompt_per_token_ms": 5.504738532110092,
+          "prompt_per_second": 181.661670970715,
+          "predicted_n": 115,
+          "predicted_ms": 2705.96,
+          "predicted_per_token_ms": 23.736491228070175,
+          "predicted_per_second": 42.12922585699715
+        },
+        "duration_s": 5.1589
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 4.6148,
+        "usage": {
+          "completion_tokens": 222,
+          "prompt_tokens": 7983,
+          "total_tokens": 8205,
+          "prompt_tokens_details": {
+            "cached_tokens": 7129
+          }
+        },
+        "timings": {
+          "cache_n": 7129,
+          "prompt_n": 854,
+          "prompt_ms": 4553.357,
+          "prompt_per_token_ms": 5.331799765807962,
+          "prompt_per_second": 187.55392999055422,
+          "predicted_n": 222,
+          "predicted_ms": 5252.182,
+          "predicted_per_token_ms": 23.765529411764707,
+          "predicted_per_second": 42.07774978094819
+        },
+        "duration_s": 9.8676
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.3989,
+        "usage": {
+          "completion_tokens": 114,
+          "prompt_tokens": 8232,
+          "total_tokens": 8346,
+          "prompt_tokens_details": {
+            "cached_tokens": 8204
+          }
+        },
+        "timings": {
+          "cache_n": 8204,
+          "prompt_n": 28,
+          "prompt_ms": 336.895,
+          "prompt_per_token_ms": 12.031964285714285,
+          "prompt_per_second": 83.1119488267858,
+          "predicted_n": 114,
+          "predicted_ms": 2719.283,
+          "predicted_per_token_ms": 24.064451327433627,
+          "predicted_per_second": 41.5550716861761
+        },
+        "duration_s": 3.1189
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.1472,
+        "usage": {
+          "completion_tokens": 137,
+          "prompt_tokens": 8496,
+          "total_tokens": 8633,
+          "prompt_tokens_details": {
+            "cached_tokens": 8345
+          }
+        },
+        "timings": {
+          "cache_n": 8345,
+          "prompt_n": 151,
+          "prompt_ms": 1096.548,
+          "prompt_per_token_ms": 7.261907284768212,
+          "prompt_per_second": 137.7048701926409,
+          "predicted_n": 137,
+          "predicted_ms": 3197.192,
+          "predicted_per_token_ms": 23.508764705882353,
+          "predicted_per_second": 42.53732650400726
+        },
+        "duration_s": 4.3448
+      }
+    ],
+    "prompt_processing_tps": 192.9,
+    "generation_tps": 42.5
+  },
+  "deepseek": {
+    "exit": 1,
+    "timed_out": true,
+    "seconds": 241.52,
+    "first_observed_edit_passes": null,
+    "peak_system_ram_mib": 31455,
+    "peak_gpu_vram_mib": 6276.0,
+    "tests": 1,
+    "test_file_unchanged": true,
+    "changed_paths": [],
+    "passed": false,
+    "passed_tests": 4,
+    "server_token_counters": {
+      "prompt_tokens_total": 29421.0,
+      "prompt_tokens_cached_total": 371762.0,
+      "prompt_seconds_total": 150.44,
+      "tokens_predicted_total": 1678.0,
+      "tokens_predicted_seconds_total": 44.4057
+    },
+    "samples": 222,
+    "ac_online_for_all_samples": true,
+    "minimum_available_ram_mib": 411,
+    "peak_gpu_temp_c": 69.0,
+    "peak_gpu_draw_w": 55.41,
+    "peak_gpu_clock_mhz": 2752.0,
+    "gpu_enforced_limit_min_w": 75.0,
+    "gpu_enforced_limit_max_w": 75.0,
+    "requests": 22,
+    "requests_with_usage": 21,
+    "input_tokens_with_cache": 393048,
+    "output_tokens": 1678,
+    "median_stream_ttft_s": 1.37,
+    "first_agent_token_s": 24.059,
+    "responses": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 2.161,
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 204,
+          "total_tokens": 214,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 204,
+          "prompt_ms": 2153.694,
+          "prompt_per_token_ms": 10.557323529411764,
+          "prompt_per_second": 94.72097707473763,
+          "predicted_n": 10,
+          "predicted_ms": 272.715,
+          "predicted_per_token_ms": 30.301666666666662,
+          "predicted_per_second": 33.00148506682801
+        },
+        "duration_s": 2.4344
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 33.1906,
+        "usage": {
+          "completion_tokens": 76,
+          "prompt_tokens": 6196,
+          "total_tokens": 6272,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 6196,
+          "prompt_ms": 30754.195,
+          "prompt_per_token_ms": 4.963556326662363,
+          "prompt_per_second": 201.46845007648548,
+          "predicted_n": 76,
+          "predicted_ms": 1796.594,
+          "predicted_per_token_ms": 23.954586666666668,
+          "predicted_per_second": 41.74565872979649
+        },
+        "duration_s": 34.9885
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 3.196,
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 6869,
+          "total_tokens": 6916,
+          "prompt_tokens_details": {
+            "cached_tokens": 6271
+          }
+        },
+        "timings": {
+          "cache_n": 6271,
+          "prompt_n": 598,
+          "prompt_ms": 3131.594,
+          "prompt_per_token_ms": 5.2367792642140465,
+          "prompt_per_second": 190.9570653156188,
+          "predicted_n": 47,
+          "predicted_ms": 1158.69,
+          "predicted_per_token_ms": 25.188913043478262,
+          "predicted_per_second": 39.700006041305265
+        },
+        "duration_s": 4.3552
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.5794,
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 6939,
+          "total_tokens": 6969,
+          "prompt_tokens_details": {
+            "cached_tokens": 6915
+          }
+        },
+        "timings": {
+          "cache_n": 6915,
+          "prompt_n": 24,
+          "prompt_ms": 326.281,
+          "prompt_per_token_ms": 13.595041666666667,
+          "prompt_per_second": 73.55622913991314,
+          "predicted_n": 30,
+          "predicted_ms": 791.027,
+          "predicted_per_token_ms": 27.276793103448277,
+          "predicted_per_second": 36.66120119793635
+        },
+        "duration_s": 1.1824
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 2.3495,
+        "usage": {
+          "completion_tokens": 126,
+          "prompt_tokens": 7327,
+          "total_tokens": 7453,
+          "prompt_tokens_details": {
+            "cached_tokens": 6968
+          }
+        },
+        "timings": {
+          "cache_n": 6968,
+          "prompt_n": 359,
+          "prompt_ms": 2304.845,
+          "prompt_per_token_ms": 6.420181058495821,
+          "prompt_per_second": 155.7588471242101,
+          "predicted_n": 126,
+          "predicted_ms": 2943.755,
+          "predicted_per_token_ms": 23.55004,
+          "predicted_per_second": 42.462772887009955
+        },
+        "duration_s": 5.2937
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.9351,
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 7493,
+          "total_tokens": 7545,
+          "prompt_tokens_details": {
+            "cached_tokens": 7452
+          }
+        },
+        "timings": {
+          "cache_n": 7452,
+          "prompt_n": 41,
+          "prompt_ms": 687.366,
+          "prompt_per_token_ms": 16.7650243902439,
+          "prompt_per_second": 59.64798957178563,
+          "predicted_n": 52,
+          "predicted_ms": 1329.668,
+          "predicted_per_token_ms": 26.07192156862745,
+          "predicted_per_second": 38.35543910209165
+        },
+        "duration_s": 2.0601
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.0961,
+        "usage": {
+          "completion_tokens": 117,
+          "prompt_tokens": 7585,
+          "total_tokens": 7702,
+          "prompt_tokens_details": {
+            "cached_tokens": 7544
+          }
+        },
+        "timings": {
+          "cache_n": 7544,
+          "prompt_n": 41,
+          "prompt_ms": 831.843,
+          "prompt_per_token_ms": 20.288853658536585,
+          "prompt_per_second": 49.288146921955224,
+          "predicted_n": 117,
+          "predicted_ms": 2777.176,
+          "predicted_per_token_ms": 23.941172413793105,
+          "predicted_per_second": 41.76904884674216
+        },
+        "duration_s": 3.6628
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.0572,
+        "usage": {
+          "completion_tokens": 109,
+          "prompt_tokens": 7742,
+          "total_tokens": 7851,
+          "prompt_tokens_details": {
+            "cached_tokens": 7701
+          }
+        },
+        "timings": {
+          "cache_n": 7701,
+          "prompt_n": 41,
+          "prompt_ms": 771.498,
+          "prompt_per_token_ms": 18.817024390243905,
+          "prompt_per_second": 53.14336524527607,
+          "predicted_n": 109,
+          "predicted_ms": 2568.335,
+          "predicted_per_token_ms": 23.78087962962963,
+          "predicted_per_second": 42.05058919494536
+        },
+        "duration_s": 3.4178
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.6321,
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 8064,
+          "total_tokens": 8119,
+          "prompt_tokens_details": {
+            "cached_tokens": 7850
+          }
+        },
+        "timings": {
+          "cache_n": 7850,
+          "prompt_n": 214,
+          "prompt_ms": 1360.423,
+          "prompt_per_token_ms": 6.357116822429907,
+          "prompt_per_second": 157.30401500121653,
+          "predicted_n": 55,
+          "predicted_ms": 1305.165,
+          "predicted_per_token_ms": 24.169722222222223,
+          "predicted_per_second": 41.37407913941916
+        },
+        "duration_s": 2.7224
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.6258,
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 8139,
+          "total_tokens": 8192,
+          "prompt_tokens_details": {
+            "cached_tokens": 8118
+          }
+        },
+        "timings": {
+          "cache_n": 8118,
+          "prompt_n": 21,
+          "prompt_ms": 329.488,
+          "prompt_per_token_ms": 15.689904761904762,
+          "prompt_per_second": 63.735249842179385,
+          "predicted_n": 53,
+          "predicted_ms": 1227.557,
+          "predicted_per_token_ms": 23.606865384615386,
+          "predicted_per_second": 42.36055840991498
+        },
+        "duration_s": 1.6214
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 97.229,
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 28890,
+          "total_tokens": 28962,
+          "prompt_tokens_details": {
+            "cached_tokens": 8191
+          }
+        },
+        "timings": {
+          "cache_n": 8191,
+          "prompt_n": 20699,
+          "prompt_ms": 97113.975,
+          "prompt_per_token_ms": 4.691723030098073,
+          "prompt_per_second": 213.14131153626448,
+          "predicted_n": 72,
+          "predicted_ms": 1962.801,
+          "predicted_per_token_ms": 27.645084507042252,
+          "predicted_per_second": 36.17279591767071
+        },
+        "duration_s": 99.1954
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.3699,
+        "usage": {
+          "completion_tokens": 91,
+          "prompt_tokens": 29044,
+          "total_tokens": 29135,
+          "prompt_tokens_details": {
+            "cached_tokens": 28961
+          }
+        },
+        "timings": {
+          "cache_n": 28961,
+          "prompt_n": 83,
+          "prompt_ms": 1050.47,
+          "prompt_per_token_ms": 12.656265060240964,
+          "prompt_per_second": 79.01225165878131,
+          "predicted_n": 91,
+          "predicted_ms": 2387.95,
+          "predicted_per_token_ms": 26.532777777777774,
+          "predicted_per_second": 37.6892313490651
+        },
+        "duration_s": 3.5342
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.5088,
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_tokens": 29163,
+          "total_tokens": 29275,
+          "prompt_tokens_details": {
+            "cached_tokens": 29134
+          }
+        },
+        "timings": {
+          "cache_n": 29134,
+          "prompt_n": 29,
+          "prompt_ms": 395.941,
+          "prompt_per_token_ms": 13.653137931034482,
+          "prompt_per_second": 73.24323573461703,
+          "predicted_n": 112,
+          "predicted_ms": 3253.941,
+          "predicted_per_token_ms": 29.31478378378378,
+          "predicted_per_second": 34.11248083477851
+        },
+        "duration_s": 3.7637
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.8308,
+        "usage": {
+          "completion_tokens": 89,
+          "prompt_tokens": 29317,
+          "total_tokens": 29406,
+          "prompt_tokens_details": {
+            "cached_tokens": 29274
+          }
+        },
+        "timings": {
+          "cache_n": 29274,
+          "prompt_n": 43,
+          "prompt_ms": 719.824,
+          "prompt_per_token_ms": 16.740093023255813,
+          "prompt_per_second": 59.73682455711396,
+          "predicted_n": 89,
+          "predicted_ms": 3238.021,
+          "predicted_per_token_ms": 36.79569318181819,
+          "predicted_per_second": 27.177093663073833
+        },
+        "duration_s": 4.0699
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.536,
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 29446,
+          "total_tokens": 29494,
+          "prompt_tokens_details": {
+            "cached_tokens": 29405
+          }
+        },
+        "timings": {
+          "cache_n": 29405,
+          "prompt_n": 41,
+          "prompt_ms": 1126.714,
+          "prompt_per_token_ms": 27.48082926829268,
+          "prompt_per_second": 36.389003775581024,
+          "predicted_n": 48,
+          "predicted_ms": 1384.138,
+          "predicted_per_token_ms": 29.44974468085106,
+          "predicted_per_second": 33.956151770993934
+        },
+        "duration_s": 2.6431
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 0.6228,
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 29514,
+          "total_tokens": 29564,
+          "prompt_tokens_details": {
+            "cached_tokens": 29493
+          }
+        },
+        "timings": {
+          "cache_n": 29493,
+          "prompt_n": 21,
+          "prompt_ms": 301.753,
+          "prompt_per_token_ms": 14.369190476190475,
+          "prompt_per_second": 69.59334289965634,
+          "predicted_n": 50,
+          "predicted_ms": 1294.101,
+          "predicted_per_token_ms": 26.410224489795922,
+          "predicted_per_second": 37.86412343395144
+        },
+        "duration_s": 1.6777
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.5528,
+        "usage": {
+          "completion_tokens": 147,
+          "prompt_tokens": 29675,
+          "total_tokens": 29822,
+          "prompt_tokens_details": {
+            "cached_tokens": 29563
+          }
+        },
+        "timings": {
+          "cache_n": 29563,
+          "prompt_n": 112,
+          "prompt_ms": 1386.437,
+          "prompt_per_token_ms": 12.378901785714286,
+          "prompt_per_second": 80.78261038907647,
+          "predicted_n": 147,
+          "predicted_ms": 3947.713,
+          "predicted_per_token_ms": 27.0391301369863,
+          "predicted_per_second": 36.98343825906291
+        },
+        "duration_s": 5.5017
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.094,
+        "usage": {
+          "completion_tokens": 106,
+          "prompt_tokens": 29862,
+          "total_tokens": 29968,
+          "prompt_tokens_details": {
+            "cached_tokens": 29821
+          }
+        },
+        "timings": {
+          "cache_n": 29821,
+          "prompt_n": 41,
+          "prompt_ms": 765.989,
+          "prompt_per_token_ms": 18.682658536585368,
+          "prompt_per_second": 53.52557282154182,
+          "predicted_n": 106,
+          "predicted_ms": 2774.149,
+          "predicted_per_token_ms": 26.420466666666666,
+          "predicted_per_second": 37.84944500097147
+        },
+        "duration_s": 3.6345
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.4818,
+        "usage": {
+          "completion_tokens": 117,
+          "prompt_tokens": 30185,
+          "total_tokens": 30302,
+          "prompt_tokens_details": {
+            "cached_tokens": 29967
+          }
+        },
+        "timings": {
+          "cache_n": 29967,
+          "prompt_n": 218,
+          "prompt_ms": 1380.217,
+          "prompt_per_token_ms": 6.331270642201836,
+          "prompt_per_second": 157.94617802852738,
+          "predicted_n": 117,
+          "predicted_ms": 3038.023,
+          "predicted_per_token_ms": 26.189853448275862,
+          "predicted_per_second": 38.18272606889414
+        },
+        "duration_s": 4.5207
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 3.0659,
+        "usage": {
+          "completion_tokens": 85,
+          "prompt_tokens": 30614,
+          "total_tokens": 30699,
+          "prompt_tokens_details": {
+            "cached_tokens": 30301
+          }
+        },
+        "timings": {
+          "cache_n": 30301,
+          "prompt_n": 313,
+          "prompt_ms": 2931.315,
+          "prompt_per_token_ms": 9.365223642172523,
+          "prompt_per_second": 106.77801600987952,
+          "predicted_n": 85,
+          "predicted_ms": 2267.181,
+          "predicted_per_token_ms": 26.99025,
+          "predicted_per_second": 37.05041635405378
+        },
+        "duration_s": 5.3344
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "stream": true,
+        "first_token_s": 1.1133,
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 30780,
+          "total_tokens": 30866,
+          "prompt_tokens_details": {
+            "cached_tokens": 30698
+          }
+        },
+        "timings": {
+          "cache_n": 30698,
+          "prompt_n": 82,
+          "prompt_ms": 997.911,
+          "prompt_per_token_ms": 12.169646341463414,
+          "prompt_per_second": 82.1716565906178,
+          "predicted_n": 86,
+          "predicted_ms": 2687.246,
+          "predicted_per_token_ms": 31.614658823529414,
+          "predicted_per_second": 31.63089646426118
+        },
+        "duration_s": 3.8016
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 400,
+        "stream": false,
+        "response_error": "{'code': 400, 'message': 'request (32832 tokens) exceeds the available context size (32768 tokens), try increasing it', 'type': 'exceed_context_size_error', 'n_prompt_tokens': 32832, 'n_ctx': 32768}",
+        "duration_s": 0.1377
+      }
+    ],
+    "prompt_processing_tps": 195.57,
+    "generation_tps": 37.79
+  },
+  "codex": {
+    "exit": 1,
+    "timed_out": false,
+    "seconds": 34.78,
+    "first_observed_edit_passes": null,
+    "peak_system_ram_mib": 30015,
+    "peak_gpu_vram_mib": 6276.0,
+    "tests": 1,
+    "test_file_unchanged": true,
+    "changed_paths": [],
+    "passed": false,
+    "passed_tests": 4,
+    "server_token_counters": {
+      "prompt_tokens_total": 4641.0,
+      "prompt_tokens_cached_total": 0.0,
+      "prompt_seconds_total": 22.708,
+      "tokens_predicted_total": 3.0,
+      "tokens_predicted_seconds_total": 0.181
+    },
+    "samples": 33,
+    "ac_online_for_all_samples": true,
+    "minimum_available_ram_mib": 1850,
+    "peak_gpu_temp_c": 67.0,
+    "peak_gpu_draw_w": 36.36,
+    "peak_gpu_clock_mhz": 1545.0,
+    "gpu_enforced_limit_min_w": 75.0,
+    "gpu_enforced_limit_max_w": 75.0,
+    "requests": 30,
+    "requests_with_usage": 0,
+    "input_tokens_with_cache": null,
+    "output_tokens": null,
+    "median_stream_ttft_s": null,
+    "first_agent_token_s": null,
+    "responses": [
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.036
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0067
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.022
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0249
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.008
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0063
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0195
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0087
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0193
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0068
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0067
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0072
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.02
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0126
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.006
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0131
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0064
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0077
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0075
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0075
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0173
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0065
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0066
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0056
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0102
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.032
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0047
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0047
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0052
+      },
+      {
+        "path": "/v1/responses",
+        "status": 500,
+        "stream": false,
+        "response_error": "{'code': 500, 'message': \"\\n------------\\nWhile executing CallExpression at line 85, column 32 in source:\\n...first %}\u21b5            {{- raise_exception('System message must be at the beginnin...\\n                                           ^\\nError: Jinja Exception: System message must be at the beginning.\", 'type': 'server_error'}",
+        "duration_s": 0.0069
+      }
+    ],
+    "prompt_processing_tps": 204.38,
+    "generation_tps": 16.57
+  }
+}

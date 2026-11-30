@@ -1,0 +1,6 @@
+{
+  "notification_icon_registered": true,
+  "duplicate_launch_open_message": true,
+  "left_click_callback": true,
+  "hidden_window_removed_on_close": true
+}

@@ -1,0 +1,10 @@
+{
+  "model": "local-qwen",
+  "endpoint_port": 8080,
+  "session": "01a22de6-ebe8-777e-afd3-f7b184d4101e",
+  "failed_read_detected": true,
+  "fallback_read_passed": true,
+  "compaction_tokens_before": 4213,
+  "compaction_estimated_tokens_after": 4086,
+  "reopened_session_recalled": "HARBOR-9273"
+}

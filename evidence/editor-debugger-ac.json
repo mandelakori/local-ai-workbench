@@ -1,0 +1,9 @@
+{
+  "editor": "VS Code Workbench isolated profile",
+  "extension": "ms-python.debugpy-2026.6.0-win32-x64",
+  "fixture": "debugger_ac.py",
+  "launch": "F5 Workbench local debugger acceptance",
+  "observed_stop": "reason entry, debugger_ac.py:1",
+  "continued_with": "F5",
+  "observed_debug_console": "WORKBENCH_DEBUGGER_42"
+}
