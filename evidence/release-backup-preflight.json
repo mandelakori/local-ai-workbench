@@ -1,0 +1,19 @@
+{
+  "archive": "software-and-models.tar",
+  "archive_bytes": 33441863680,
+  "archive_sha256": "ba43121a72977dd92a70b3370b9a2f3e01a18f407aa1520546f244e1aac756be",
+  "archive_members_verified": 92763,
+  "archived_gguf_files": 5,
+  "archived_9b_matches_publisher_sha256": true,
+  "isolated_runtime_files_extracted": 57,
+  "isolated_runtime_llama_cpp_build": "11554 / 966baae76",
+  "isolated_runtime_node_version": "24.21.0",
+  "isolated_runtime_cdesktop_sha256": "3b6007f7adca2302245176dae59b4009c9781c94a1e4996d660b1da9ac11a464",
+  "configuration_files_restored_in_isolation": 9,
+  "pre_reboot_endpoints": {
+    "8080": "ok",
+    "8083": "ok",
+    "8084": "ok",
+    "43872": 200
+  }
+}
