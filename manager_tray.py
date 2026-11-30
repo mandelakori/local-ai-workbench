@@ -39,15 +39,17 @@ DESTROY = bind(USER32, 'DestroyWindow', wt.BOOL, wt.HWND)
 DISPATCH = bind(USER32, 'DefWindowProcW', ct.c_ssize_t, wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM)
 
 
-def show_existing(name):
+def show_existing(name, start_defaults=False):
     window = FIND(name, None)
-    return bool(window and POST(window, OPEN_MANAGER, 0, 0))
+    return bool(window and POST(window, OPEN_MANAGER, int(start_defaults), 0))
 
 
 class Tray:
-    def __init__(self, name, actions):
+    def __init__(self, name, actions, start_defaults=None):
         self.name = name
         self.actions = actions
+        self.start_defaults = start_defaults
+        self.presentation = None
         self.callback = WNDPROC(self.window_proc)
         self.icon_data = None
         self.window = None
@@ -69,9 +71,9 @@ class Tray:
             self.window = create(0, name, 'Local AI Workbench tray', 0, 0, 0, 0, 0, None, None, instance, None)
             if not self.window:
                 raise ct.WinError(ct.get_last_error())
-            load_icon = bind(USER32, 'LoadIconW', wt.HICON, wt.HINSTANCE, ct.c_void_p)
+            self.load_icon = bind(USER32, 'LoadIconW', wt.HICON, wt.HINSTANCE, ct.c_void_p)
             self.icon_data = IconData(size=ct.sizeof(IconData), window=self.window, id=1, flags=0x07,
-                                     callback=TRAY_EVENT, icon=load_icon(None, 32512), tip='Local AI Workbench')
+                                     callback=TRAY_EVENT, icon=self.load_icon(None, 32512), tip='Local AI Workbench')
             if not self.notify(0, ct.byref(self.icon_data)):
                 raise OSError('Windows notification area rejected the Workbench icon.')
         except Exception:
@@ -82,6 +84,8 @@ class Tray:
         try:
             if message == OPEN_MANAGER:
                 self.actions[0][1]()
+                if wparam == 1 and self.start_defaults is not None:
+                    self.start_defaults()
                 return 0
             if message == TRAY_EVENT:
                 if lparam in (0x0202, 0x0203):  # left release / double click
@@ -95,6 +99,14 @@ class Tray:
         except Exception:
             logging.getLogger('manager').exception('Workbench tray callback failure')
         return DISPATCH(window, message, wparam, lparam)
+
+    def update(self, title, icon_id):
+        value = title[:127], icon_id
+        if self.presentation == value:
+            return
+        self.icon_data.tip, self.icon_data.icon = value[0], self.load_icon(None, value[1])
+        if self.notify(1, ct.byref(self.icon_data)):
+            self.presentation = value
 
     def popup(self):
         create = bind(USER32, 'CreatePopupMenu', wt.HMENU)
@@ -110,16 +122,32 @@ class Tray:
         menu = create()
         if not menu:
             return
+        commands = {}
+
+        def add_entries(target, entries):
+            for text, action in entries:
+                if isinstance(action, list):
+                    submenu = create()
+                    if submenu:
+                        add_entries(submenu, action)
+                        if not append(target, 0x10, submenu, text):
+                            destroy(submenu)
+                elif action is None:
+                    append(target, 0x01, 0, text)
+                else:
+                    ident = len(commands) + 1
+                    commands[ident] = action
+                    append(target, 0, ident, text)
+
         try:
-            for index, (text, _) in enumerate(self.actions, 1):
-                append(menu, 0, index, text)
+            add_entries(menu, self.actions)
             foreground(self.window)
             choice = track(menu, 0x0102, point.x, point.y, 0, self.window, None)
             POST(self.window, 0, 0, 0)
         finally:
             destroy(menu)
-        if choice:
-            self.actions[choice - 1][1]()
+        if choice in commands:
+            commands[choice]()
 
     def close(self):
         if self.icon_data is not None:

@@ -1,6 +1,21 @@
 {
   "llama_root": "%USERPROFILE%/LocalAI",
   "cdesktop_port": 43872,
+  "memory_warning_mib": 4096,
+  "inference_profiles": {
+    "low-memory": {
+      "label": "Qwen3.5 9B text reasoning",
+      "file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "bytes": 5627044256,
+      "workbench_model": true,
+      "context": 32768,
+      "cpu_expert_layers": 0,
+      "gpu_layers": 99,
+      "load_mode": "mmap",
+      "vision": false,
+      "sleep_idle_seconds": 600
+    }
+  },
   "services": {
     "reasoning": {
       "label": "Qwen3.6 reasoning and vision",
