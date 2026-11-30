@@ -4,7 +4,7 @@ The workbench reuses the installed llama.cpp runtime and GGUF files. Local infer
 
 ## Daily use
 
-1. Open **Local AI Manager** in **Start → Local AI Workbench**. Select **Start All** for the three local models. Wait for **Ready — Model ID verified**. You can start or stop each model individually. Closing the window hides it in the Windows notification area. Click its icon or launch the shortcut again to reopen it. Right-click the icon for **Start All**, **Stop All**, or **Exit**. **Exit** stops the model processes owned by the manager.
+1. Open **Local AI Manager** in **Start → Local AI Workbench**. Select **Start All** for the three local models. Wait for **Ready — Model ID verified**. The notification-area tooltip shows model status and warns below 4 GiB available. Right-click the icon for **Open Local AI Manager**, **Start All**, **Stop All**, individual **Start**, **Stop** and **Restart**, profile selection, and **Exit and stop managed services**. The close button hides the window and preserves its running services. The shortcut reopens the existing process.
 2. For ordinary laptop coding, open **Pi Coding Terminal** or run the **Local AI: Open Pi in this workspace** task from the workbench VS Code profile. Pi, Qwen Code and OpenCode passed the AC-powered fixture. Pi remains the default terminal launcher.
 3. For graphical Qwen sessions, open the cdesktop build when installed, or **Qwen Code Desktop** for the official Qwen Code web shell. The latter launches a localhost daemon with an ephemeral bearer token. The Qwen terminal remains available as **Qwen Code Terminal**.
 4. Open **Local AI VS Code** for llama.vscode. Type in a completion gap and use **Tab** to accept a suggestion. **Ctrl+Shift+M** opens the llama.vscode menu, **Ctrl+;** opens its quick chat, and **llama-vscode: Edit Selected Text with AI** is in the Command Palette. Review edits before accepting them. **Tasks: Run Task** opens Pi or Qwen Code in the current workspace with the workbench model settings.
@@ -23,6 +23,19 @@ All terminal launchers accept `-Project <path>`. Without it, a Start menu termin
 | cdesktop | `http://127.0.0.1:43872` | Patched upstream web app and Windows Rust server |
 | Qwen Code Desktop | `http://127.0.0.1:43871` | Upstream Qwen Code web shell, authenticated browser launch |
 
+### Reasoning profiles
+
+Choose **Inference profile**, then **Apply** in the manager, or use the tray profile menu. The same localhost endpoint and model alias allow existing clients to stay configured. Finish active inference before switching. The selection persists in `.runtime/manager-preferences.json`.
+
+This installation is set to `low-memory`. A fresh configuration starts with `performance` until an operator selects a different profile.
+
+| Profile | Model and use |
+|---|---|
+| `performance` | Existing Qwen3.6 35B Q4_K_M, 32,768 context, 32 CPU expert layers, Q8 KV and the matching vision projector. Use it for image inputs and tasks that benefit from the larger model. |
+| `low-memory` | Qwen3.5 9B Q4_K_M, 32,768 context, CUDA offload, Q8 KV, text only. Use it for multitasking. It unloads after 10 minutes without inference and reloads on demand. |
+
+Install the optional 9B weight with `powershell.exe -NoProfile -File .\scripts\Install-LowMemoryModel.ps1`. It resumes a partial download and checks the pinned SHA-256 before making the file available to the manager. The two-thread CPU autocomplete setting applies to both profiles.
+
 Copy `profiles.json` to `profiles.local.json` for your own context, offload, profile membership and port settings. Restart the manager after editing. Clients retain their generated endpoint settings, so update the corresponding Qwen, Pi and editor settings if you change ports. Use the original 8080, 8083 and 8084 ports for compatibility with legacy tools. The manager recognizes services started elsewhere and leaves their processes under the original launcher’s control.
 
 ## Install or recover
@@ -31,7 +44,14 @@ Open PowerShell 7 in this directory and run `pwsh -File .\Install.ps1`. It insta
 
 The patched cdesktop source is in `patches/cdesktop-qwen.patch`. Run `scripts/Build-Cdesktop.ps1` with the Windows MSVC C++ build tools, Node 24, the pinned Rust nightly `nightly-2025-12-04`, and libclang on `LIBCLANG_PATH`. `-CargoBin`, `-RustupHome`, and `-LibClangPath` accept portable installations. `-BootstrapToolchain` installs the pinned Rust nightly and libclang 18.1.1 in the build directory using the official Rust installer and uv. The script builds Git revision `75bd015e88f9797d785c9fabcfca03c7151fd5cc` using its lockfiles and creates the Start menu shortcut. Keep the Cargo cache path short on Windows.
 
-Run `scripts/Backup-Configuration.ps1` to snapshot configuration with SHA-256 checks. Use `scripts/Restore-Configuration.ps1 -Backup <path> -WhatIf` to check the proposed restore and then rerun without `-WhatIf`. Restore takes a fresh backup before applying the verified snapshot. Session databases and model weights are outside this configuration backup. The workbench stores logs and sessions under `.runtime`.
+Run `scripts/Backup-Configuration.ps1` to snapshot configuration with SHA-256 checks. Use `scripts/Restore-Configuration.ps1 -Backup <path> -WhatIf` to preview a restore, then rerun without `-WhatIf`. Use `-Root <disposable-directory>` to restore elsewhere. Restore takes a fresh backup before applying the verified snapshot. Keep `.runtime/cdesktop-data` as a separate backup taken after cdesktop shuts down if you need conversations and session history. Preserve model weights and the compatible llama.cpp DLLs separately.
+
+### Reconstruct or verify after a reboot
+
+1. Install Node.js 24, Python 3.14 with Tk, Git, VS Code and the NVIDIA driver. Keep the checked-out Workbench, `LocalAI/runtime`, and the `LocalAI/models` hierarchy from the inventory at the expected paths. The public npm registry is needed on a fresh machine. An already populated cache works with `Install.ps1 -OfflineTools`. The day-to-day installation uses Windows PowerShell, with no Codex app dependency. The optional comparison runner uses the existing OpenCode 2.0.27 CLI at `AppData/Roaming/npm/node_modules/@opencode/cli`, installable with `npm install --global @opencode/cli@2.0.27`.
+2. Copy the hash-verified cdesktop binary to `.runtime/cdesktop/server.exe` if recovering onto another installation. Use the pinned source build only when a valid binary is unavailable. MCP is optional and requires its installed native bridges. SolidWorks requires its own application license.
+3. Run `Install.ps1`, then restore a verified configuration snapshot. On relocation, review the absolute file paths in VS Code tasks, MCP settings and the persisted cdesktop workspace list. Keep the existing database with its `sessions` directory when restoring cdesktop data.
+4. Before a reboot, save work in all open applications and run `powershell.exe -NoProfile -File .\scripts\Verify-Reboot.ps1 -Phase Capture`. After signing in, open the manager from Start, click **Start All**, and open cdesktop. Run `powershell.exe -NoProfile -File .\scripts\Verify-Reboot.ps1 -Phase Validate` or add `-StartApps` to launch them. The script verifies the boot changed, shortcut targets, configuration, endpoint identity, process ownership, a saved cdesktop session, FIM and native SolidWorks MCP discovery. Open Workbench VS Code and accept a ghost-text suggestion with **Tab** for the final visual editor check.
 
 The manager retries unexpected process failures at 2, 4 and 8 seconds. It resets the retry count after two minutes of healthy operation. Check **Logs** if it reaches the restart limit. Close the legacy launcher if it owns a needed port. To roll back day-to-day use, select **Exit** in the manager and reopen your existing Local AI shortcuts. Continue and the default VS Code profile remain available.
 
@@ -66,5 +86,6 @@ The pinned llama.cpp router passed preset discovery, load, FIM and unload on a d
 - [Final inventory and cleanup manifest](INVENTORY.md)
 - [Benchmarks and verification limits](BENCHMARKS.md)
 - [Progress ledger](PROGRESS.md)
+- [Final acceptance matrix](ACCEPTANCE.md)
 
 Upstream documentation. [cdesktop](https://github.com/cdesktop-ai/cdesktop) · [Qwen Code ACP and daemon](https://github.com/QwenLM/qwen-code/blob/main/docs/users/qwen-serve.md) · [Pi](https://github.com/earendil-works/pi) · [llama.vscode](https://github.com/ggml-org/llama.vscode)

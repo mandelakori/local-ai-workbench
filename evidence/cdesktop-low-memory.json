@@ -1,0 +1,20 @@
+{
+  "workspace": "c9af418b-1650-4758-a0d9-598cce2f3060",
+  "session": "4879aa6e-41b7-4ffe-8ba6-41f3eec3e4d5",
+  "cdesktop_tested_with": "local",
+  "model": "local-qwen",
+  "inference_port": 8080,
+  "frontend": "HTTP 200 HTML",
+  "first_process": "completed",
+  "follow_up_process": "completed",
+  "passed_tests": 6,
+  "unchanged_test_hash": "69911d4758ee0a22284109ba17eb266fc3c31daf20c7bccf3af2e852f9fba7f8",
+  "changed_paths": [
+    " M src/ranges.mjs"
+  ],
+  "structured_tool_calls": 6,
+  "resumed_marker": "RING-6149",
+  "local_prompt_tokens": 21239,
+  "supervised_write": "approved through cdesktop and written",
+  "cancellation": "killed"
+}

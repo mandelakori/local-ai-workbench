@@ -10,6 +10,7 @@ Observed on November 30, 2026. Paths below are relative to `C:\Users\mande` unle
 | Retain | `LocalAI\models\mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf` | 899,283,072 bytes. Matching F16 image projector, configured with CPU projector offload. |
 | Retain | `LocalAI\models\coding-helpers\Qwen2.5-Coder-1.5B.Q4_K_M.gguf` | 986,048,960 bytes. Q4_K_M autocomplete model with working native FIM. |
 | Retain | `LocalAI\models\coding-helpers\bge-reranker-v2-m3-Q8_0.gguf` | 635,676,416 bytes. Q8_0 reranker, current native ranking verified. |
+| Added | Workbench `.runtime\models\Qwen3.5-9B-Q4_K_M.gguf` | 5,627,044,256 bytes. LM Studio Community quantization at `d9006465af6fc714af653e381fbfa55ead5af84b`, SHA-256 `cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13`. The low-memory profile uses this text-only model. [Pinned model file](https://huggingface.co/lmstudio-community/Qwen3.5-9B-GGUF/blob/d9006465af6fc714af653e381fbfa55ead5af84b/Qwen3.5-9B-Q4_K_M.gguf) |
 | Retain | `.ollama\models\manifests\registry.ollama.ai\library\qwen3.5\9b` | Separate Ollama checkpoint used in AI-Workspace experiments. Ollama was listening on `127.0.0.1:11434`. |
 | Retain | `LocalAI\runtime\llama-server.exe`, `llama-bench.exe`, companion DLLs | llama.cpp `b11554`, `966baae76`, CUDA 13.4 runtime. Preserve `ggml-cuda.dll`, `cudart64_13.dll`, `cublas64_13.dll`, `cublasLt64_13.dll`, and the existing executable dependencies together. |
 | Retain | `AppData\Local\Programs\Ollama\lib\ollama\llama-server.exe` | Part of the Ollama install. Its compatibility with the standalone workbench was not evaluated. |
@@ -17,7 +18,7 @@ Observed on November 30, 2026. Paths below are relative to `C:\Users\mande` unle
 | Retain | `aisak` on Lambda, remote `127.0.0.1:18080` | A100-SXM4-40GB, 40,960 MiB, 30,183 MiB in use at inventory. Live model ID `/models/Qwen3.6-35B-A3B-Abliterated-Heretic-Q6_K/Qwen3.6-35B-A3B-Abliterated-Heretic-Q6_K.gguf`, Q6_K, 131,072 runtime context. Distinct quantization and fine-tune from the laptop model. |
 | Retain | `aisak` remote `127.0.0.1:8010` | Endpoint returned HTTP 401 to an unauthenticated candidate check. No service configuration change. |
 
-No standalone embedding GGUF was identified in the inventoried local model directories. Four LocalAI GGUF files have distinct sizes. The Ollama manifest, unrelated Windows weight, and remote 35B quantization do not justify deduplication. No weights were downloaded or removed.
+No standalone embedding GGUF was identified in the inventoried local model directories. The Ollama 9B model layer is 5,629,109,120 bytes with digest `02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d`. The Workbench separately pins the LM Studio Community build. Existing weights were retained.
 
 ## Code, harnesses and integrations
 
@@ -45,5 +46,7 @@ No standalone embedding GGUF was identified in the inventoried local model direc
 - Workbench files are under this directory. `.runtime` holds installed dependencies, editor data, profiles, logs, cached packages, and disposable test sessions. Source and evidence are indexed by Git. Compilation caches remain in the task `work` folder and the short `Documents\Codex\laicargo` and `laitarget` paths.
 - New Start menu shortcuts are in `Start Menu\Programs\Local AI Workbench`. Login startup is optional and defaults to off.
 - The installed cdesktop executable is `.runtime\cdesktop\server.exe`, 268,447,232 bytes, SHA-256 `3b6007f7adca2302245176dae59b4009c9781c94a1e4996d660b1da9ac11a464`. The source patch is `patches\cdesktop-qwen.patch`.
+- Profile definitions live in `profiles.json` or a user-local `profiles.local.json`. The most recent profile selection lives in `.runtime\manager-preferences.json`. Configuration snapshots include that selection, the generated harness and editor settings, the opt-in MCP settings, and cdesktop configuration. The cdesktop workspace/session database and logs live separately under `.runtime\cdesktop-data`.
+- SolidWorks 2026 Design Standard SP3.2 was available with the existing license. The native bridge uses `LocalAI\SolidworksMCP-python\.venv\Scripts\python.exe`, the checked-out project and its `uv.lock`. Generated acceptance parts and STEP files are in Workbench `.runtime\solidworks-acceptance-*`.
 
 Native lifecycle reference. [llama.cpp server and router](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)

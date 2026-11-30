@@ -1,0 +1,1458 @@
+{
+  "fixture": "a070f3c0e91bff89febe600a2262e662609195235e47f6a9367665e184f96dcd",
+  "profiles": {
+    "mapped-text-16k": {
+      "probes": [
+        {
+          "probe": "first_request",
+          "result": {
+            "started": 88708.9201001,
+            "ended": 88757.5592718,
+            "ttft_s": 45.4543,
+            "duration_s": 48.6392,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 29.955730448697004,
+            "generation_tps": 29.787520910055797
+          },
+          "samples": 45,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31810,
+          "minimum_available_ram_mib": 56,
+          "peak_gpu_vram_mib": 7807.0,
+          "peak_system_commit_mib": 53523,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 15936,
+          "peak_process_private_commit_mib": 8536,
+          "peak_gpu_temp_c": 61.0,
+          "peak_gpu_draw_w": 36.23,
+          "peak_gpu_clock_mhz": 2415.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 54.94,
+          "before": {
+            "pages_input_sec": 3411,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 465,
+            "pagefile_used_mib": [
+              4851
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 23,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 53173,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 5776,
+            "ram_used_mib": 26090,
+            "pstate": "P8",
+            "power.draw": 4.41,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 54.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7735.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 255.0,
+            "clocks.mem": 810.0,
+            "process_working_mib": 8130,
+            "process_private_commit_mib": 8072,
+            "process_page_faults": 2123196
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 4200,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 1370,
+            "pagefile_used_mib": [
+              5321
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 23,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 2861508
+        },
+        {
+          "probe": "warm_request",
+          "result": {
+            "started": 88759.9223486,
+            "ended": 88769.5616504,
+            "ttft_s": 7.1189,
+            "duration_s": 9.6393,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 192.11951443027883,
+            "generation_tps": 37.69329717950976
+          },
+          "samples": 9,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31753,
+          "minimum_available_ram_mib": 113,
+          "peak_gpu_vram_mib": 7807.0,
+          "peak_system_commit_mib": 53529,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 16076,
+          "peak_process_private_commit_mib": 8538,
+          "peak_gpu_temp_c": 64.0,
+          "peak_gpu_draw_w": 43.29,
+          "peak_gpu_clock_mhz": 2745.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 47.89,
+          "before": {
+            "pages_input_sec": 4047,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 1130,
+            "pagefile_used_mib": [
+              5304
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 23,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 53529,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 208,
+            "ram_used_mib": 31657,
+            "pstate": "P4",
+            "power.draw": 7.56,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 57.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7807.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 15775,
+            "process_private_commit_mib": 8536,
+            "process_page_faults": 4992475
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 12362,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 12304,
+            "pagefile_used_mib": [
+              5298
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 23,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 112620
+        },
+        {
+          "probe": "retrieval",
+          "result": {
+            "correct": true,
+            "wall_s": 55.172,
+            "ttft_s": 54.907,
+            "prompt_tokens": 10223,
+            "generated_tokens": 8,
+            "prompt_tps": 186.27172469378,
+            "generation_tps": 26.18946958841378
+          },
+          "samples": 51,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31754,
+          "minimum_available_ram_mib": 112,
+          "peak_gpu_vram_mib": 7840.0,
+          "peak_system_commit_mib": 54352,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 16595,
+          "peak_process_private_commit_mib": 8555,
+          "peak_gpu_temp_c": 68.0,
+          "peak_gpu_draw_w": 35.85,
+          "peak_gpu_clock_mhz": 2025.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 47.18,
+          "before": {
+            "pages_input_sec": 13268,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 13268,
+            "pagefile_used_mib": [
+              5298
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 23,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 53424,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 179,
+            "ram_used_mib": 31687,
+            "pstate": "P4",
+            "power.draw": 7.91,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 59.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7807.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 16076,
+            "process_private_commit_mib": 8538,
+            "process_page_faults": 5105112
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 29738,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 2841,
+            "pagefile_used_mib": [
+              5986
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 22,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 547379
+        }
+      ],
+      "startup_s": 16.7,
+      "startup_host": {
+        "samples": 16,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 28181,
+        "minimum_available_ram_mib": 3685,
+        "peak_gpu_vram_mib": 7735.0,
+        "peak_system_commit_mib": 55630,
+        "system_commit_limit_mib": 87162,
+        "peak_process_working_mib": 8130,
+        "peak_process_private_commit_mib": 8116,
+        "peak_gpu_temp_c": 55.0,
+        "peak_gpu_draw_w": 16.0,
+        "peak_gpu_clock_mhz": 1425.0,
+        "gpu_enforced_limit_min_w": 45.0,
+        "gpu_enforced_limit_max_w": 51.26
+      },
+      "context": 16384,
+      "has_vision_projector": false,
+      "cpu_expert_layers": 30,
+      "load_mode": "mmap"
+    },
+    "text-16k": {
+      "probes": [
+        {
+          "probe": "first_request",
+          "result": {
+            "started": 88854.730675,
+            "ended": 88864.6784224,
+            "ttft_s": 7.2803,
+            "duration_s": 9.9477,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 187.79689951596418,
+            "generation_tps": 35.591695071337
+          },
+          "samples": 10,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 29827,
+          "minimum_available_ram_mib": 2039,
+          "peak_gpu_vram_mib": 7776.0,
+          "peak_system_commit_mib": 68052,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 14968,
+          "peak_process_private_commit_mib": 22621,
+          "peak_gpu_temp_c": 66.0,
+          "peak_gpu_draw_w": 42.84,
+          "peak_gpu_clock_mhz": 2737.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 45.63,
+          "before": {
+            "pages_input_sec": 3339,
+            "pages_output_sec": 30885,
+            "disk_page_reads_sec": 1089,
+            "pagefile_used_mib": [
+              5995
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 22,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 67698,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 2543,
+            "ram_used_mib": 29323,
+            "pstate": "P5",
+            "power.draw": 7.82,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 58.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7722.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 255.0,
+            "clocks.mem": 810.0,
+            "process_working_mib": 14609,
+            "process_private_commit_mib": 22195,
+            "process_page_faults": 5316284
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 17194,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 7861,
+            "pagefile_used_mib": [
+              5979
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 107039
+        },
+        {
+          "probe": "warm_request",
+          "result": {
+            "started": 88866.7888687,
+            "ended": 88875.4424221,
+            "ttft_s": 5.8277,
+            "duration_s": 8.6536,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 234.42123618706023,
+            "generation_tps": 33.62097552499153
+          },
+          "samples": 8,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 29808,
+          "minimum_available_ram_mib": 2058,
+          "peak_gpu_vram_mib": 7776.0,
+          "peak_system_commit_mib": 68085,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 14968,
+          "peak_process_private_commit_mib": 22621,
+          "peak_gpu_temp_c": 67.0,
+          "peak_gpu_draw_w": 39.74,
+          "peak_gpu_clock_mhz": 2670.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 45.0,
+          "before": {
+            "pages_input_sec": 10497,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 9666,
+            "pagefile_used_mib": [
+              5978
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 68065,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 2064,
+            "ram_used_mib": 29802,
+            "pstate": "P4",
+            "power.draw": 7.85,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 60.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7776.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 14968,
+            "process_private_commit_mib": 22621,
+            "process_page_faults": 5423328
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 9821,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 7068,
+            "pagefile_used_mib": [
+              5969
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 32990
+        },
+        {
+          "probe": "retrieval",
+          "result": {
+            "correct": true,
+            "wall_s": 44.796,
+            "ttft_s": 44.483,
+            "prompt_tokens": 10223,
+            "generated_tokens": 8,
+            "prompt_tps": 229.9792935399642,
+            "generation_tps": 22.503914073626376
+          },
+          "samples": 41,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 29792,
+          "minimum_available_ram_mib": 2074,
+          "peak_gpu_vram_mib": 7782.0,
+          "peak_system_commit_mib": 68097,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 14841,
+          "peak_process_private_commit_mib": 22562,
+          "peak_gpu_temp_c": 70.0,
+          "peak_gpu_draw_w": 34.99,
+          "peak_gpu_clock_mhz": 1027.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 45.0,
+          "before": {
+            "pages_input_sec": 6208,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 5236,
+            "pagefile_used_mib": [
+              5969
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 68092,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 2118,
+            "ram_used_mib": 29748,
+            "pstate": "P4",
+            "power.draw": 7.97,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 61.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7776.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 14968,
+            "process_private_commit_mib": 22621,
+            "process_page_faults": 5456319
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 5772,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 2510,
+            "pagefile_used_mib": [
+              5883
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 18670
+        }
+      ],
+      "startup_s": 22.73,
+      "startup_host": {
+        "samples": 21,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 29443,
+        "minimum_available_ram_mib": 2423,
+        "peak_gpu_vram_mib": 7706.0,
+        "peak_system_commit_mib": 67583,
+        "system_commit_limit_mib": 87162,
+        "peak_process_working_mib": 14576,
+        "peak_process_private_commit_mib": 22097,
+        "peak_gpu_temp_c": 63.0,
+        "peak_gpu_draw_w": 13.03,
+        "peak_gpu_clock_mhz": 1462.0,
+        "gpu_enforced_limit_min_w": 45.0,
+        "gpu_enforced_limit_max_w": 46.82
+      },
+      "context": 16384,
+      "has_vision_projector": false,
+      "cpu_expert_layers": 30,
+      "load_mode": "none"
+    },
+    "mmap-32k": {
+      "probes": [
+        {
+          "probe": "first_request",
+          "result": {
+            "started": 88943.219386,
+            "ended": 88999.8123504,
+            "ttft_s": 52.8169,
+            "duration_s": 56.593,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 25.786968641606155,
+            "generation_tps": 25.137468879152014
+          },
+          "samples": 53,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31637,
+          "minimum_available_ram_mib": 229,
+          "peak_gpu_vram_mib": 7014.0,
+          "peak_system_commit_mib": 54686,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 16890,
+          "peak_process_private_commit_mib": 8942,
+          "peak_gpu_temp_c": 63.0,
+          "peak_gpu_draw_w": 38.86,
+          "peak_gpu_clock_mhz": 2685.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 49.48,
+          "before": {
+            "pages_input_sec": 11271,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 2989,
+            "pagefile_used_mib": [
+              5803
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 54130,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 8285,
+            "ram_used_mib": 23581,
+            "pstate": "P5",
+            "power.draw": 7.17,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 59.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 6910.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 810.0,
+            "process_working_mib": 8160,
+            "process_private_commit_mib": 8472,
+            "process_page_faults": 2156972
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 30770,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 3335,
+            "pagefile_used_mib": [
+              5931
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 22,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 3002252
+        },
+        {
+          "probe": "warm_request",
+          "result": {
+            "started": 89004.3484726,
+            "ended": 89017.1067181,
+            "ttft_s": 9.2618,
+            "duration_s": 12.7582,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 147.48004711992922,
+            "generation_tps": 27.168457592325566
+          },
+          "samples": 12,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31660,
+          "minimum_available_ram_mib": 206,
+          "peak_gpu_vram_mib": 7224.0,
+          "peak_system_commit_mib": 55272,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 16720,
+          "peak_process_private_commit_mib": 8942,
+          "peak_gpu_temp_c": 65.0,
+          "peak_gpu_draw_w": 38.14,
+          "peak_gpu_clock_mhz": 2737.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 45.0,
+          "before": {
+            "pages_input_sec": 16239,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 2283,
+            "pagefile_used_mib": [
+              5926
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 22,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 55146,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 213,
+            "ram_used_mib": 31653,
+            "pstate": "P4",
+            "power.draw": 7.85,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 58.0,
+            "utilization.gpu": 6.0,
+            "memory.used": 7196.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 285.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 16750,
+            "process_private_commit_mib": 8942,
+            "process_page_faults": 5159377
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 20145,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 7504,
+            "pagefile_used_mib": [
+              5869
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 146453
+        },
+        {
+          "probe": "retrieval",
+          "result": {
+            "correct": true,
+            "wall_s": 55.781,
+            "ttft_s": 55.496,
+            "prompt_tokens": 10223,
+            "generated_tokens": 8,
+            "prompt_tps": 184.3194205976799,
+            "generation_tps": 24.89322584201336
+          },
+          "samples": 51,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31779,
+          "minimum_available_ram_mib": 87,
+          "peak_gpu_vram_mib": 7224.0,
+          "peak_system_commit_mib": 55610,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 16586,
+          "peak_process_private_commit_mib": 8882,
+          "peak_gpu_temp_c": 67.0,
+          "peak_gpu_draw_w": 34.1,
+          "peak_gpu_clock_mhz": 1230.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 45.0,
+          "before": {
+            "pages_input_sec": 13729,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 4859,
+            "pagefile_used_mib": [
+              5825
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 55159,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 308,
+            "ram_used_mib": 31558,
+            "pstate": "P4",
+            "power.draw": 7.81,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 60.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7224.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 16398,
+            "process_private_commit_mib": 8942,
+            "process_page_faults": 5305848
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 8995,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 6632,
+            "pagefile_used_mib": [
+              6542
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 511791
+        }
+      ],
+      "startup_s": 16.78,
+      "startup_host": {
+        "samples": 12,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 23161,
+        "minimum_available_ram_mib": 8705,
+        "peak_gpu_vram_mib": 6910.0,
+        "peak_system_commit_mib": 54090,
+        "system_commit_limit_mib": 87162,
+        "peak_process_working_mib": 8113,
+        "peak_process_private_commit_mib": 8468,
+        "peak_gpu_temp_c": 62.0,
+        "peak_gpu_draw_w": 14.0,
+        "peak_gpu_clock_mhz": 1500.0,
+        "gpu_enforced_limit_min_w": 45.0,
+        "gpu_enforced_limit_max_w": 66.36
+      },
+      "context": 32768,
+      "has_vision_projector": true,
+      "cpu_expert_layers": 32,
+      "load_mode": "mmap"
+    },
+    "mapped-text-24k": {
+      "probes": [
+        {
+          "probe": "first_request",
+          "result": {
+            "started": 89089.7455905,
+            "ended": 89140.1170486,
+            "ttft_s": 47.2408,
+            "duration_s": 50.3715,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 28.818718403430296,
+            "generation_tps": 30.292671851921767
+          },
+          "samples": 47,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31722,
+          "minimum_available_ram_mib": 144,
+          "peak_gpu_vram_mib": 7778.0,
+          "peak_system_commit_mib": 55020,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 16258,
+          "peak_process_private_commit_mib": 9064,
+          "peak_gpu_temp_c": 62.0,
+          "peak_gpu_draw_w": 40.17,
+          "peak_gpu_clock_mhz": 2587.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 52.81,
+          "before": {
+            "pages_input_sec": 8254,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 1541,
+            "pagefile_used_mib": [
+              5705
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 54467,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 7602,
+            "ram_used_mib": 24264,
+            "pstate": "P4",
+            "power.draw": 9.26,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 60.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7739.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 8619,
+            "process_private_commit_mib": 8642,
+            "process_page_faults": 2256101
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 25832,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 9787,
+            "pagefile_used_mib": [
+              5888
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 2758730
+        },
+        {
+          "probe": "warm_request",
+          "result": {
+            "started": 89142.5246962,
+            "ended": 89152.0224903,
+            "ttft_s": 6.989,
+            "duration_s": 9.4978,
+            "prompt_tokens": 1361,
+            "output_tokens": 96,
+            "prompt_tps": 195.69032674389413,
+            "generation_tps": 37.883334483125765
+          },
+          "samples": 9,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31616,
+          "minimum_available_ram_mib": 250,
+          "peak_gpu_vram_mib": 7778.0,
+          "peak_system_commit_mib": 55018,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 15992,
+          "peak_process_private_commit_mib": 9066,
+          "peak_gpu_temp_c": 65.0,
+          "peak_gpu_draw_w": 44.53,
+          "peak_gpu_clock_mhz": 2715.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 46.18,
+          "before": {
+            "pages_input_sec": 14953,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 4146,
+            "pagefile_used_mib": [
+              5888
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 55024,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 250,
+            "ram_used_mib": 31616,
+            "pstate": "P4",
+            "power.draw": 7.63,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 58.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7778.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 15954,
+            "process_private_commit_mib": 9064,
+            "process_page_faults": 5017976
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 13291,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 1972,
+            "pagefile_used_mib": [
+              5878
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 94816
+        },
+        {
+          "probe": "retrieval",
+          "result": {
+            "correct": true,
+            "wall_s": 52.482,
+            "ttft_s": 52.213,
+            "prompt_tokens": 10223,
+            "generated_tokens": 8,
+            "prompt_tps": 195.92147939325935,
+            "generation_tps": 26.12671456564337
+          },
+          "samples": 48,
+          "ac_online_for_all_samples": true,
+          "peak_system_ram_mib": 31706,
+          "minimum_available_ram_mib": 160,
+          "peak_gpu_vram_mib": 7782.0,
+          "peak_system_commit_mib": 54857,
+          "system_commit_limit_mib": 87162,
+          "peak_process_working_mib": 15953,
+          "peak_process_private_commit_mib": 9006,
+          "peak_gpu_temp_c": 66.0,
+          "peak_gpu_draw_w": 34.3,
+          "peak_gpu_clock_mhz": 1192.0,
+          "gpu_enforced_limit_min_w": 45.0,
+          "gpu_enforced_limit_max_w": 45.78,
+          "before": {
+            "pages_input_sec": 5709,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 5135,
+            "pagefile_used_mib": [
+              5869
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ],
+            "ac_online": true,
+            "battery_percent": 79,
+            "charging": true,
+            "battery_saver": false,
+            "commit_total_mib": 54821,
+            "commit_limit_mib": 87162,
+            "ram_total_mib": 31866,
+            "ram_available_mib": 361,
+            "ram_used_mib": 31505,
+            "pstate": "P4",
+            "power.draw": 7.74,
+            "enforced.power.limit": 45.0,
+            "temperature.gpu": 59.0,
+            "utilization.gpu": 0.0,
+            "memory.used": 7778.0,
+            "memory.total": 8151.0,
+            "clocks.gr": 180.0,
+            "clocks.mem": 9001.0,
+            "process_working_mib": 15918,
+            "process_private_commit_mib": 9066,
+            "process_page_faults": 5112807
+          },
+          "after_paging_and_apps": {
+            "pages_input_sec": 5150,
+            "pages_output_sec": 0,
+            "disk_page_reads_sec": 4553,
+            "pagefile_used_mib": [
+              5528
+            ],
+            "pagefile_peak_mib": [
+              20668
+            ],
+            "pagefile_allocated_mib": [
+              55296
+            ],
+            "apps": [
+              {
+                "count": 21,
+                "name": "chrome"
+              },
+              {
+                "count": 17,
+                "name": "Code"
+              },
+              {
+                "count": 1,
+                "name": "server"
+              },
+              {
+                "count": 1,
+                "name": "SLDWORKS"
+              }
+            ]
+          },
+          "page_faults_delta": 470152
+        }
+      ],
+      "startup_s": 9.6,
+      "startup_host": {
+        "samples": 9,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 23224,
+        "minimum_available_ram_mib": 8642,
+        "peak_gpu_vram_mib": 7735.0,
+        "peak_system_commit_mib": 54462,
+        "system_commit_limit_mib": 87162,
+        "peak_process_working_mib": 7945,
+        "peak_process_private_commit_mib": 8625,
+        "peak_gpu_temp_c": 61.0,
+        "peak_gpu_draw_w": 12.56,
+        "peak_gpu_clock_mhz": 1447.0,
+        "gpu_enforced_limit_min_w": 45.0,
+        "gpu_enforced_limit_max_w": 47.86
+      },
+      "context": 24576,
+      "has_vision_projector": false,
+      "cpu_expert_layers": 29,
+      "load_mode": "mmap"
+    }
+  },
+  "scratch": "memory-profiles-u3le5h_d"
+}

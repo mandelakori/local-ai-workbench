@@ -1,0 +1,13 @@
+{
+  "directory": "solidworks-acceptance-8xbh26gd",
+  "operations": {
+    "part_creation": true,
+    "sketch_dimensions": [
+      "Dimension_5",
+      "Dimension_6"
+    ],
+    "extrusion_volume_mm3": 13500.000000000002
+  },
+  "passed": false,
+  "error": "AssertionError: {'status': 'success', 'message': 'Created fillet: Fillet', 'fillet': {'name': 'Fillet', 'radius': 0.5, 'edges': ['0,0.0075,0']}, 'execution_time': 1.3526530265808105}"
+}

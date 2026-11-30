@@ -1,0 +1,57 @@
+﻿{
+    "boot_before":  "2026-11-29T20:11:04.4244990Z",
+    "boot_now":  "2026-11-29T20:11:04.4244990Z",
+    "real_reboot":  false,
+    "checks":  [
+                   {
+                       "name":  "Start menu shortcut targets",
+                       "passed":  true,
+                       "detail":  "6 installed shortcut targets verified"
+                   },
+                   {
+                       "name":  "Configuration persistence",
+                       "passed":  true,
+                       "detail":  "9 baseline hashes verified"
+                   },
+                   {
+                       "name":  "reasoning endpoint, model ID, and credential-free health",
+                       "passed":  true,
+                       "detail":  "Port 8080 verified"
+                   },
+                   {
+                       "name":  "autocomplete endpoint, model ID, and credential-free health",
+                       "passed":  true,
+                       "detail":  "Port 8083 verified"
+                   },
+                   {
+                       "name":  "rerank endpoint, model ID, and credential-free health",
+                       "passed":  true,
+                       "detail":  "Port 8084 verified"
+                   },
+                   {
+                       "name":  "No duplicate or orphaned local model processes",
+                       "passed":  true,
+                       "detail":  "One manager and one owned listener per local model"
+                   },
+                   {
+                       "name":  "cdesktop session persistence",
+                       "passed":  true,
+                       "detail":  "527572ad-9a7e-4328-a764-feeab89d2295"
+                   },
+                   {
+                       "name":  "Local reasoning response without paid or placeholder credentials",
+                       "passed":  true,
+                       "detail":  "Unauthenticated loopback chat returned WORKBENCH-712"
+                   },
+                   {
+                       "name":  "VS Code autocomplete configuration and two-thread FIM endpoint",
+                       "passed":  true,
+                       "detail":  "Endpoint returned correct code. Verify ghost text and Tab separately in the editor."
+                   },
+                   {
+                       "name":  "Native SolidWorks MCP connectivity",
+                       "passed":  true,
+                       "detail":  "stdio handshake and tool discovery passed"
+                   }
+               ]
+}

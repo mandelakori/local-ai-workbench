@@ -84,6 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inference', choices=('local', 'a100'), default='a100')
     parser.add_argument('--timeout', type=int, default=180)
+    parser.add_argument('--evidence-name', choices=('cdesktop-low-memory.json',))
     options = parser.parse_args()
     with HTTP.open(f'http://127.0.0.1:{DESKTOP_PORT}/', timeout=5) as root_page:
         assert b'<html' in root_page.read().lower(), 'cdesktop web frontend failed to serve'
@@ -131,7 +132,8 @@ def main():
         after = dataset['metric_counts'](spec['port'])
         record['local_prompt_tokens'] = int(after['prompt_tokens_total'] - before['prompt_tokens_total'])
         assert record['local_prompt_tokens'] > 0, record
-    output = ROOT / 'evidence' / ('cdesktop-local-ac.json' if options.inference == 'local' else 'cdesktop.json')
+    evidence_name = options.evidence_name or ('cdesktop-local-ac.json' if options.inference == 'local' else 'cdesktop.json')
+    output = ROOT / 'evidence' / evidence_name
     output.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record, indent=2))
 

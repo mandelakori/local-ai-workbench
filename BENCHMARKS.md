@@ -2,6 +2,52 @@
 
 November 30, 2026. This report records the AC-powered comparison, its follow-ups, and earlier acceptance results. Detailed measurements are in `evidence`. The harnesses used the same laptop weights and context and supplied their own system instructions and tools. Peak memory figures are system-wide samples that include the models, editor and other apps.
 
+## Final hardening and multitasking
+
+Native Windows counters showed 55,296 MiB of page-file allocation, 13,832 MiB in use at the initial audit, 67,158 MiB of system commit against an 87,162 MiB limit, and 56,006 pages/s read in the spot sample. The installed 35B process privately committed 23,486 MiB while its resident working set was only 4,262 MiB. Private commit, physical availability and disk page-ins describe different costs. Profile trials sampled commit and RAM while VS Code, the cdesktop backend, SolidWorks and Chrome were open. Windows and firmware controlled the GPU budget during this pass. Page-read rates are spot samples from Windows, and process page-fault counts include both hard and soft faults.
+
+| Profile | Context / CPU expert layers | Min available RAM (MiB) | Peak model private commit (MiB) | Warm TTFT / generation | 10,223-token retrieval |
+|---|---|---:|---:|---:|---:|
+| Installed 35B, nonmapped, vision | 32,768 / 32 | 120 | 23,958 | 7.06 s / 37.90 t/s | 60.61 s, correct |
+| 35B, mapped, vision | 32,768 / 32 | 87 | 8,942 | 9.26 s / 27.17 t/s | 55.78 s, correct |
+| 35B, nonmapped, text | 16,384 / 30 | 2,039 | 22,621 | 5.83 s / 33.62 t/s | 44.80 s, correct |
+| 35B, mapped, text | 16,384 / 30 | 56 | 8,555 | 7.12 s / 37.69 t/s | 55.17 s, correct |
+| 35B, mapped, text | 24,576 / 29 | 144 | 9,066 | 6.99 s / 37.88 t/s | 52.48 s, correct |
+| 9B low-memory, mapped, text | 32,768 / 0 | 9,434 | 6,840 | 0.78 s / 39.33 t/s | 6.23 s, correct |
+
+The 35B still fell below 4 GiB in each configuration. Memory mapping lowered its private commit while the active mapped working set continued to press physical RAM. The 9B profile reached 6,729 MiB peak VRAM and booted to Ready in 5.60 s. The short throughput and retrieval checks establish capacity for these fixtures. The coding comparison measures a separate quality tradeoff. [Installed](evidence/memory-installed.json) · [35B alternatives](evidence/memory-candidates.json) · [9B low-memory](evidence/memory-low-model.json)
+
+With a six-second test idle timeout and manager-style health polling, the pinned 9B server slept, reduced model private commit from 6,800 to 984 MiB, and reduced total GPU memory use from 6,843 to 1,251 MiB. Available physical RAM rose from 6,749 to 11,756 MiB. The first request after sleep returned the correct response with 4.962 s TTFT. The installed low-memory timeout is 600 seconds. [Unloading and wake results](evidence/memory-idle.json) · [llama.cpp native sleep mechanism](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#sleeping-on-idle)
+
+### Repeated Pi, Qwen Code and OpenCode trials
+
+The serial 9B run paired one cold model-process launch and one warm trial for each harness and fixture. Both used new agent state and a cleared first-request prompt cache. Windows file-system cache was left in place. Startup-to-Ready is recorded separately from the trial wall times. The interval fixture is the existing six-test task. The 14-test repository fixture adds interval subtraction, input validation, an NDJSON CLI and atomic error handling across two source modules. An independent reference implementation passed all 14 tests. The timeout was 145 seconds before process cleanup.
+
+| Harness | Task | State | Tests | Wall (s) | Input / output tokens | Peak RAM / VRAM (MiB) | Min free RAM (MiB) | Reported tool errors |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Pi | Interval | Cold | 6/6 | 17.45 | 13,561 / 534 | 22,992 / 6,857 | 8,874 | 1 |
+| Pi | Interval | Warm | 6/6 | 15.08 | 13,574 / 510 | 22,925 / 6,845 | 8,940 | 1 |
+| Qwen Code | Interval | Cold | 6/6 | 43.77 | 77,349 / 1,050 | 24,042 / 6,845 | 7,824 | 1 |
+| Qwen Code | Interval | Warm | 6/6 | 40.63 | 77,012 / 956 | 22,587 / 6,845 | 9,279 | 1 |
+| OpenCode | Interval | Cold | 6/6 | 24.57 | 40,319 / 655 | 22,800 / 6,845 | 9,066 | 0 |
+| OpenCode | Interval | Warm | 6/6 | 24.53 | 40,113 / 570 | 24,458 / 6,845 | 7,408 | 0 |
+| OpenCode | Repository | Cold | 11/14 | 146.39 | 176,081 / 4,732 | 24,883 / 6,845 | 6,983 | 1 |
+| OpenCode | Repository | Warm | 12/14 | 145.67 | 154,123 / 5,338 | 25,998 / 6,845 | 5,867 | 0 |
+| Qwen Code | Repository | Cold | 6/14 | 145.74 | 196,263 / 4,246 | 27,519 / 6,843 | 4,347 | 4 |
+| Qwen Code | Repository | Warm | 8/14 | 145.51 | 207,605 / 3,498 | 27,842 / 6,845 | 4,023 | 4 |
+| Pi | Repository | Cold | 12/14 | 146.18 | 158,757 / 4,871 | 26,839 / 6,845 | 5,027 | 6 |
+| Pi | Repository | Warm | 10/14 | 146.43 | 103,190 / 5,099 | 26,728 / 6,845 | 5,138 | 3 |
+
+All six interval trials passed and all six repository trials timed out. The cold/warm wall-time medians across the two tasks, including timeouts, were 81.81/80.76 s for Pi, 94.76/93.07 s for Qwen Code and 85.48/85.10 s for OpenCode. Input tokens include cache hits. Counts reflect the responses that returned usage. Tool errors use the harness-specific flags and can include the deliberate failing baseline test. The 9B is suitable for the measured lighter workflow. The harder fixture remains unsolved within this budget, and one Qwen run crossed below 4 GiB available. [Per-request measurements and correctness](evidence/harness-matrix.json)
+
+The installed cdesktop build passed the interval fixture on the 9B profile through local port 8080. It emitted six structured tool calls, recalled the session marker, waited for supervised approval before writing the proof file, and stopped an active turn. The server recorded 21,239 uncached prompt tokens for the fixture and first follow-up. [cdesktop 9B evidence](evidence/cdesktop-low-memory.json)
+
+### SolidWorks native MCP
+
+A disposable 30 × 30 × 15 mm coupon went from 13,500.000 mm³ to 15,300.000 mm³ after the dimension change, and undo restored the original volume. The independent fillet trial removed 0.804757 mm³ along one measured straight edge, matching the analytic value. A blind Ø5.5 mm cut and a whole-face chamfer left 13,340.326 mm³. Closing and reopening preserved this volume, and the 31,982-byte STEP output contained the ISO 10303 exchange envelope. Earlier coordinate and whole-face fillet attempts selected geometry outside their expected volume ranges. The passing single-edge test uses the measured extrusion axis and verifies the actual feature tree. Existing designs were outside the write scope. [Deterministic MCP measurements](evidence/solidworks-hardening.json)
+
+In the separate model trial, the 9B endpoint selected `get_dimension`, `set_dimension`, then `get_dimension` on the saved coupon. A guarded adapter allowed only the specified disposable dimension edit. Independent readback confirmed 16 mm and increased volume, then undo restored the previous volume. The trial made no saved changes. This is one model-directed operation sequence. [Model tool-choice evidence](evidence/solidworks-model-hardening.json)
+
 ## AC validation on November 30, 2026
 
 Windows reported AC throughout the sampled runs. At the start the battery was charging at 41%. The Balanced base plan had a 100% AC processor maximum, Aggressive boost, and AC/DC energy-performance preferences of 20/90. The effective AC power mode was **Best Power Efficiency**. The RTX 5070 Laptop GPU reported a 75 W enforced limit, 46 °C idle, 6,154/8,151 MiB VRAM in use, and 3.64 W idle draw. System RAM was 31,866 MiB total and 4,945 MiB available. The final idle sample recorded 73% and charging, 47 °C GPU temperature, and 6,323 MiB RAM available. Windows did not expose a readable CPU package temperature through the queried ACPI and performance-counter interfaces.

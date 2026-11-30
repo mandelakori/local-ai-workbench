@@ -52,9 +52,9 @@ try {
 
   $baseline = Get-Content -LiteralPath $baselinePath -Raw | ConvertFrom-Json
   $results = [ordered]@{boot_before=$baseline.boot_utc;boot_now=$boot;real_reboot=$baseline.boot_utc -ne $boot;checks=@()}
-  function Check([string]$Name, [scriptblock]$Action) {
-    try { $detail = & $Action; $results.checks += [ordered]@{name=$Name;passed=$true;detail=$detail} }
-    catch { $results.checks += [ordered]@{name=$Name;passed=$false;detail=$_.Exception.Message} }
+  function Check([string]$CheckName, [scriptblock]$Action) {
+    try { $detail = & $Action; $results.checks += [ordered]@{name=$CheckName;passed=$true;detail=$detail} }
+    catch { $results.checks += [ordered]@{name=$CheckName;passed=$false;detail=$_.Exception.Message} }
   }
   if (!$results.real_reboot -and !$AllowSameBoot) { throw 'Windows has not rebooted since Capture. Use -AllowSameBoot for a rehearsal.' }
   Check 'Start menu shortcut targets' {

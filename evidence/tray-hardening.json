@@ -1,0 +1,28 @@
+{
+  "native_menu_commands_exercised": 18,
+  "native_entries_read": 18,
+  "endpoint_states": [
+    "Ready",
+    "Busy",
+    "Error",
+    "Offline"
+  ],
+  "warning_icon_update": true,
+  "existing_instance_show_and_autostart": true,
+  "native_popup_clicks_substituted": true,
+  "owned_service_lifecycle": {
+    "start_all": true,
+    "autocomplete": {
+      "first_pid": 46392,
+      "restart_pid": 9180,
+      "individual_start_pid": 44508
+    },
+    "rerank": {
+      "first_pid": 19628,
+      "restart_pid": 37844,
+      "individual_start_pid": 10780
+    },
+    "stop_all": true,
+    "exit_stopped_children": true
+  }
+}

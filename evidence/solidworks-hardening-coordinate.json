@@ -1,0 +1,18 @@
+{
+  "directory": "solidworks-acceptance-z_bp_spg",
+  "operations": {
+    "part_creation": true,
+    "sketch_dimensions": [
+      "Dimension_5",
+      "Dimension_6"
+    ],
+    "extrusion_volume_mm3": 13500.000000000002,
+    "expected_error": "Failed to get dimension: Error in get_dimension: Dimension 'D999@NoSuchWorkbenchFeature' not found",
+    "changed_dimension_mm": 17.0,
+    "undo_volume_mm3": 13500.000000000002,
+    "cut_volume_mm3": 13357.450233343365,
+    "chamfer_removed_mm3": 17.124077976581248
+  },
+  "passed": false,
+  "error": "AssertionError: (13340.326155366783, 13340.16497338373)"
+}

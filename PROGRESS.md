@@ -19,3 +19,19 @@
 | Tray and relaunch | Registered the native tray icon, corrected a hide/reopen crash, and verified that the repaired Start menu shortcut reopened the same supervised manager. Backed up and migrated six Start menu shortcuts and two Workbench editor tasks to built-in Windows PowerShell. The four services were Ready, and model profiles and the installed cdesktop binary kept their hashes. Windows itself was left running. |
 
 Machine-readable evidence lives in `evidence`. Raw agent transcripts, model logs and temporary projects are retained locally under `.runtime`.
+
+## Final hardening
+
+| Milestone | Result |
+|---|---|
+| Memory diagnosis | Windows paging and commit samples plus five 35B configurations showed that reducing context or mapping the same weights fell short of the 4 GiB active-use goal. |
+| Low-memory profile | Pinned a distinct 9B GGUF, preserving the 35B profile and aliases. The 9B left at least 9,434 MiB available in the direct multitasking probes. |
+| Idle unload | Verified native sleep and automatic wake while using passive status checks. Private commit dropped by 5,816 MiB in the idle test. |
+| Native CAD | Exercised part, sketch, dimensions, extrusion, cut, chamfer, fillet, feature tree, error recovery, undo, save, reopen and STEP export on disposable documents. Recorded volume mismatches from rejected fillet picks. |
+| Model-directed CAD | The 9B model chose read, change and read-back for an allowlisted dimension edit. Independent grading passed and the test restored the original volume without saving the edit. |
+| Tray hardening | Added memory status, native per-model controls and profile selection. Exercised all 18 native command mappings and two live helper lifecycles. Installed Start All and same-PID reopening passed, with the original helper listeners preserved. |
+| Repeated harnesses | Ran 12 cold/warm trials on two fixtures. All six interval runs passed. None of the harder runs completed within the time limit, and one crossed below 4 GiB available. |
+| Install and restore | Verified a clean public-registry install, cached offline install, pinned VSIX, isolated restoration and rejection of a corrupt snapshot. |
+| Reboot | Captured the existing boot and passed all ten same-boot checks. A real reboot requires the user’s approval and saved work. |
+
+[Requirement-level acceptance](ACCEPTANCE.md)

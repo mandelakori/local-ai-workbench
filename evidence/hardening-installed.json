@@ -1,0 +1,18 @@
+{
+  "manager_pid": 45228,
+  "desktop_window_hidden_and_opened": true,
+  "reopen_same_pid": true,
+  "hidden_helper_processes_preserved": true,
+  "one_click_start_all": true,
+  "profile": "low-memory",
+  "native_idle_seconds": 600,
+  "autocomplete_threads": 2,
+  "supervised_ports": [
+    8080,
+    8083,
+    8084,
+    18081
+  ],
+  "cdesktop_sha256": "3B6007F7ADCA2302245176DAE59B4009C9781C94A1E4996D660B1DA9AC11A464",
+  "fault_log_bytes": 0
+}

@@ -1,0 +1,12 @@
+{
+  "fresh_public_registry_npm_install": true,
+  "offline_cached_npm_reinstall": true,
+  "editor_vsix": "0.0.79",
+  "pi": "1.7.0",
+  "qwen": "0.29.1",
+  "configuration_files_restored": 9,
+  "hashes_verified": true,
+  "corruption_rejected": true,
+  "production_configuration_untouched": true,
+  "manager_profile_restored": "low-memory"
+}

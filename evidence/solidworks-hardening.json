@@ -1,0 +1,58 @@
+{
+  "directory": "solidworks-acceptance-1ezpwij9",
+  "operations": {
+    "part_creation": true,
+    "sketch_dimensions": [
+      "Dimension_5",
+      "Dimension_6"
+    ],
+    "extrusion_volume_mm3": 13500.000000000002,
+    "fillet": {
+      "edge_xyz_m": [
+        0,
+        0.0075,
+        0
+      ],
+      "removed_mm3": 0.8047568872625561,
+      "expected_mm3": 0.804756887259569,
+      "reported_name": "Fillet",
+      "added_features": [
+        "Fillet1"
+      ],
+      "verified": true
+    },
+    "expected_error": "Failed to get dimension: Error in get_dimension: Dimension 'D999@NoSuchWorkbenchFeature' not found",
+    "changed_dimension_mm": 17.0,
+    "undo_volume_mm3": 13500.000000000002,
+    "cut_volume_mm3": 13357.450233343367,
+    "chamfer_removed_mm3": 17.124077976581248,
+    "feature_tree": [
+      "Chamfer1",
+      "Cut-Extrude2",
+      "Sketch2",
+      "Boss-Extrude1",
+      "Sketch1",
+      "Origin",
+      "Right Plane",
+      "Top Plane",
+      "Front Plane",
+      "Material <not specified>",
+      "Equations",
+      "Markups",
+      "Lights and Cameras",
+      "Solid Bodies",
+      "Surface Bodies",
+      "Annotations",
+      "Design Binder",
+      "Sensors",
+      "Selection Sets",
+      "History",
+      "Favorites",
+      "Comments"
+    ],
+    "part_bytes": 60894,
+    "reopened_volume_mm3": 13340.326155366785,
+    "step_bytes": 31982
+  },
+  "passed": true
+}

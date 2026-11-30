@@ -21,6 +21,39 @@ class PowerStatus(ctypes.Structure):
                 ('seconds_left', wintypes.DWORD), ('full_seconds_left', wintypes.DWORD)]
 
 
+class PerformanceInfo(ctypes.Structure):
+    _fields_ = [('length', wintypes.DWORD)] + [(name, ctypes.c_size_t) for name in (
+        'commit_total', 'commit_limit', 'commit_peak', 'physical_total', 'physical_available',
+        'system_cache', 'kernel_total', 'kernel_paged', 'kernel_nonpaged', 'page_size')
+    ] + [(name, wintypes.DWORD) for name in ('handle_count', 'process_count', 'thread_count')]
+
+
+class ProcessMemory(ctypes.Structure):
+    _fields_ = [('length', wintypes.DWORD), ('faults', wintypes.DWORD)] + [(name, ctypes.c_size_t) for name in (
+        'working_peak', 'working', 'quota_peak_paged', 'quota_paged', 'quota_peak_nonpaged',
+        'quota_nonpaged', 'pagefile', 'pagefile_peak', 'private')]
+
+
+def process_memory(pid):
+    kernel = ctypes.windll.kernel32
+    kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    counters = ctypes.windll.psapi.GetProcessMemoryInfo
+    counters.argtypes = (wintypes.HANDLE, ctypes.POINTER(ProcessMemory), wintypes.DWORD)
+    handle = kernel.OpenProcess(0x1000, False, pid)
+    if not handle:
+        return {}
+    try:
+        data = ProcessMemory(length=ctypes.sizeof(ProcessMemory))
+        if counters(handle, ctypes.byref(data), data.length):
+            return {'process_working_mib': round(data.working / 2**20),
+                    'process_private_commit_mib': round(data.private / 2**20), 'process_page_faults': data.faults}
+        return {}
+    finally:
+        kernel.CloseHandle(handle)
+
+
 def power_snapshot():
     status = PowerStatus()
     if not ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(status)):
@@ -44,6 +77,10 @@ def host_sample():
     memory = MemoryStatus()
     memory.length = ctypes.sizeof(memory)
     sample = power_snapshot()
+    performance = PerformanceInfo(length=ctypes.sizeof(PerformanceInfo))
+    if ctypes.windll.psapi.GetPerformanceInfo(ctypes.byref(performance), performance.length):
+        sample.update(commit_total_mib=round(performance.commit_total * performance.page_size / 2**20),
+                      commit_limit_mib=round(performance.commit_limit * performance.page_size / 2**20))
     if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)):
         sample.update(ram_total_mib=round(memory.total / 2**20),
                       ram_available_mib=round(memory.available / 2**20),
@@ -75,12 +112,16 @@ def host_config():
 
 @dataclass
 class HostSamples:
+    pid: int | None = None
     rows: list = field(default_factory=list)
     stopping: threading.Event = field(default_factory=threading.Event)
 
     def run(self):
         while not self.stopping.is_set():
-            self.rows.append(host_sample())
+            row = host_sample()
+            if self.pid is not None:
+                row.update(process_memory(self.pid))
+            self.rows.append(row)
             self.stopping.wait(1)
 
     def __enter__(self):
@@ -102,6 +143,10 @@ class HostSamples:
                 'peak_system_ram_mib': extreme('ram_used_mib', max),
                 'minimum_available_ram_mib': extreme('ram_available_mib', min),
                 'peak_gpu_vram_mib': extreme('memory.used', max),
+                'peak_system_commit_mib': extreme('commit_total_mib', max),
+                'system_commit_limit_mib': extreme('commit_limit_mib', min),
+                'peak_process_working_mib': extreme('process_working_mib', max),
+                'peak_process_private_commit_mib': extreme('process_private_commit_mib', max),
                 'peak_gpu_temp_c': extreme('temperature.gpu', max),
                 'peak_gpu_draw_w': extreme('power.draw', max),
                 'peak_gpu_clock_mhz': extreme('clocks.gr', max),

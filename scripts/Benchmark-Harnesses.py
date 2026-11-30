@@ -70,7 +70,7 @@ def memory_usage():
     return ram, vram
 
 
-def arguments(name, modules, state, port, model, context, qwen_lean):
+def arguments(name, modules, state, port, model, context, qwen_lean, task=TASK):
     env = os.environ.copy()
     for key in tuple(env):
         if key.endswith(('_API_KEY', '_AUTH_TOKEN')) or key in ('OPENAI_BASE_URL', 'ANTHROPIC_BASE_URL'):
@@ -86,7 +86,7 @@ def arguments(name, modules, state, port, model, context, qwen_lean):
                                           'generationConfig': {'contextWindowSize': context, 'maxTokens': 8192}}]},
         })
         command = ['node', str(modules / '@qwen-code/qwen-code/cli-entry.js'), '--model', model,
-                   '--approval-mode', 'yolo', '--max-tool-calls', '25', '--output-format', 'stream-json', '-p', TASK]
+                   '--approval-mode', 'yolo', '--max-tool-calls', '25', '--output-format', 'stream-json', '-p', task]
         if qwen_lean:
             command += ['--core-tools', 'read_file', 'grep_search', 'glob', 'list_directory',
                         'replace', 'write_file', 'run_shell_command']
@@ -100,7 +100,7 @@ def arguments(name, modules, state, port, model, context, qwen_lean):
         }}})
         return ['node', str(modules / '@earendil-works/pi-coding-agent/dist/bundle/cli.js'), '--offline',
                 '--no-extensions', '--no-skills', '--no-context-files', '--no-mcp', '--no-session',
-                '--model', f'workbench/{model}', '--mode', 'json', TASK], env
+                '--model', f'workbench/{model}', '--mode', 'json', task], env
     if name == 'deepseek':
         env['DSH_HOME'] = str(state / 'dsh')
         env['OPENAI_API_KEY'] = 'local-loopback'
@@ -110,7 +110,7 @@ def arguments(name, modules, state, port, model, context, qwen_lean):
             'models': [{'id': model, 'name': 'Qwen local', 'contextWindow': context, 'maxTokens': 8192}],
         }}}}, {'id': 'agent-default-model', 'config': {'provider': 'local', 'model': model}}])
         return ['node', str(modules / '@deepseek-ai/dsh/lib/bin.js'), 'headless', '--patch', str(overlay),
-                '--json', '--permission-mode', 'workspace-write', '--approval-policy', 'never', TASK], env
+                '--json', '--permission-mode', 'workspace-write', '--approval-policy', 'never', task], env
     if name == 'opencode':
         for key in ('CONFIG', 'DATA', 'STATE', 'CACHE'):
             env[f'XDG_{key}_HOME'] = str(state / f'xdg-{key.lower()}')
@@ -123,7 +123,7 @@ def arguments(name, modules, state, port, model, context, qwen_lean):
             'models': {model: {'name': 'Qwen local', 'limit': {'context': context, 'output': 8192}}},
         }}, 'mcp': {}, 'permission': {'*': 'allow'}})
         binary = Path(os.environ['APPDATA']) / 'npm/node_modules/@opencode/cli/bin/opencode.exe'
-        return [str(binary), 'run', '--standalone', '--model', f'workbench/{model}', '--format', 'json', TASK], env
+        return [str(binary), 'run', '--standalone', '--model', f'workbench/{model}', '--format', 'json', task], env
     env['CODEX_HOME'] = str(state / 'codex')
     Path(env['CODEX_HOME']).mkdir()
     binary = modules / '@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe'
@@ -131,13 +131,15 @@ def arguments(name, modules, state, port, model, context, qwen_lean):
             '-c', f'model_providers.workbench.base_url="{endpoint}"', '-c',
             'model_providers.workbench.wire_api="responses"', '-c', 'model_providers.workbench.env_key="WORKBENCH_LOOPBACK_KEY"',
             '-c', f'model_context_window={context}', '-c', 'model_reasoning_effort="none"',
-            'exec', '--sandbox', 'workspace-write', '--json', '--model', model, TASK], env
+            'exec', '--sandbox', 'workspace-write', '--json', '--model', model, task], env
 
 
-def run_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, ac=False):
+def run_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, ac=False,
+              prepare=fixture, task=TASK, expected_changes=(' M src/ranges.mjs',), reasoning_pid=None):
     if ac:
-        with Relay(port) as relay, HostSamples() as sampler:
-            result = execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, relay.port)
+        with Relay(port) as relay, HostSamples(pid=reasoning_pid) as sampler:
+            result = execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean,
+                                   relay.port, prepare, task, expected_changes)
         started = result.pop('_started')
         result.update(sampler.summary(), **relay.summary(started))
         counters = result['server_token_counters']
@@ -145,31 +147,33 @@ def run_trial(name, source, output, modules, port, model, context, timeout, qwen
                                        ('generation_tps', 'tokens_predicted_total', 'tokens_predicted_seconds_total')):
             result[title] = round(counters[tokens] / counters[seconds], 2) if counters[seconds] > 0 else None
         return result
-    result = execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, port)
+    result = execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, port,
+                           prepare, task, expected_changes)
     result.pop('_started')
     return result
 
 
-def execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, client_port):
+def execute_trial(name, source, output, modules, port, model, context, timeout, qwen_lean, client_port,
+                  prepare, task, expected_changes):
     work = output / name
     repo = work / 'repo'
     repo.mkdir(parents=True)
-    fixture(source, repo)
-    test_file = repo / 'test/ranges.test.mjs'
-    original = hashlib.sha256(test_file.read_bytes()).hexdigest()
-    command, env = arguments(name, modules, work, client_port, model, context, qwen_lean)
+    prepare(source, repo)
+    contracts = [path for directory in ('test', 'docs') for path in (repo / directory).rglob('*') if path.is_file()]
+    original = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in contracts}
+    command, env = arguments(name, modules, work, client_port, model, context, qwen_lean, task)
     start = time.perf_counter()
     before = metric_counts(port)
     peak = [0, 0]
     timed_out = False
-    implementation = repo / 'src/ranges.mjs'
-    original_code = implementation.read_bytes()
+    implementations = {repo / change[3:]: (repo / change[3:]).read_bytes() for change in expected_changes}
     first_observed_edit_passes = None
     with (work / 'stdout.jsonl').open('wb') as out, (work / 'stderr.log').open('wb') as err:
         with subprocess.Popen(command, cwd=repo, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                               creationflags=HIDDEN) as proc:
             while proc.poll() is None:
-                if first_observed_edit_passes is None and implementation.is_file() and implementation.read_bytes() != original_code:
+                if first_observed_edit_passes is None and any(path.is_file() and path.read_bytes() != content
+                                                              for path, content in implementations.items()):
                     first = subprocess.run(['node', '--test'], cwd=repo, capture_output=True)
                     first_observed_edit_passes = first.returncode == 0
                 for index, measured in enumerate(memory_usage()):
@@ -189,8 +193,9 @@ def execute_trial(name, source, output, modules, port, model, context, timeout, 
     (work / 'verification.txt').write_bytes(result.stdout + result.stderr)
     changes = subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo, text=True).splitlines()
     after = metric_counts(port)
-    test_hash_ok = hashlib.sha256(test_file.read_bytes()).hexdigest() == original if test_file.exists() else False
-    verdict = code == 0 and result.returncode == 0 and test_hash_ok and changes == [' M src/ranges.mjs']
+    test_hash_ok = all(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
+                       for path, digest in original.items())
+    verdict = code == 0 and result.returncode == 0 and test_hash_ok and set(changes) == set(expected_changes)
     passed_tests = re.search(rb'^# pass (\d+)', result.stdout, re.MULTILINE)
     return {'_started': start, 'exit': code, 'timed_out': timed_out, 'seconds': round(elapsed, 2),
             'first_observed_edit_passes': first_observed_edit_passes,
