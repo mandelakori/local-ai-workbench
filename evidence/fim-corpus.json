@@ -1,0 +1,62 @@
+[
+  {
+    "name": "javascript",
+    "output": "number * number;",
+    "timings": {
+      "cache_n": 5,
+      "prompt_n": 26,
+      "prompt_ms": 465.225,
+      "prompt_per_token_ms": 17.89326923076923,
+      "prompt_per_second": 55.88693642860981,
+      "predicted_n": 5,
+      "predicted_ms": 187.584,
+      "predicted_per_token_ms": 46.896,
+      "predicted_per_second": 21.323780279768
+    }
+  },
+  {
+    "name": "cpp",
+    "output": "number * number;",
+    "timings": {
+      "cache_n": 8,
+      "prompt_n": 25,
+      "prompt_ms": 348.119,
+      "prompt_per_token_ms": 13.924760000000001,
+      "prompt_per_second": 71.8145231946547,
+      "predicted_n": 5,
+      "predicted_ms": 183.114,
+      "predicted_per_token_ms": 45.7785,
+      "predicted_per_second": 21.844315562982622
+    }
+  },
+  {
+    "name": "cpp-partial",
+    "output": " b;\n}\n\nint main() {\n    int a = 10;\n    int b = 20;\n    int result = add(a, b);\n    printf(\"The sum of %d and %d is %d\\n\",",
+    "timings": {
+      "cache_n": 9,
+      "prompt_n": 16,
+      "prompt_ms": 271.18,
+      "prompt_per_token_ms": 16.94875,
+      "prompt_per_second": 59.00140128328048,
+      "predicted_n": 48,
+      "predicted_ms": 2006.064,
+      "predicted_per_token_ms": 42.68221276595745,
+      "predicted_per_second": 23.428963383022676
+    }
+  },
+  {
+    "name": "javascript-multi",
+    "output": "sum = a + b;\n    return sum * 2;",
+    "timings": {
+      "cache_n": 8,
+      "prompt_n": 32,
+      "prompt_ms": 439.073,
+      "prompt_per_token_ms": 13.72103125,
+      "prompt_per_second": 72.88081936261169,
+      "predicted_n": 14,
+      "predicted_ms": 607.782,
+      "predicted_per_token_ms": 46.75246153846154,
+      "predicted_per_second": 21.389248118568826
+    }
+  }
+]

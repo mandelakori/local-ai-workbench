@@ -1,0 +1,6 @@
+{
+  "answer": "SILVER-2046",
+  "prompt_tokens_per_second": 88.90421310333589,
+  "input_tokens": 5652,
+  "context_slots": 32768
+}

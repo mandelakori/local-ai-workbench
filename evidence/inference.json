@@ -1,0 +1,166 @@
+{
+  "local_start_all": {
+    "reasoning": 40864,
+    "autocomplete": 26076,
+    "rerank": 32272
+  },
+  "reasoning": {
+    "chat": "violet",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 19,
+      "total_tokens": 22,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 19,
+      "prompt_ms": 1970.679,
+      "prompt_per_token_ms": 103.71994736842106,
+      "prompt_per_second": 9.641346967212824,
+      "predicted_n": 3,
+      "predicted_ms": 353.624,
+      "predicted_per_token_ms": 176.812,
+      "predicted_per_second": 5.6557247245662055
+    },
+    "non_thinking_reasoning_absent": true,
+    "stream": {
+      "content": "violet",
+      "chunks": 4,
+      "seconds": 0.595
+    },
+    "structured": {
+      "answer": 17
+    },
+    "tool": {
+      "name": "lookup_color",
+      "arguments": "{\"name\":\"violet\"}"
+    },
+    "thinking": {
+      "reasoning_present": true,
+      "content": "There are **450 minutes** in 7.5 hours. \n\n*(Calculation: 7.5 hours \u00d7 60 minutes/hour = 450 minutes)*"
+    }
+  },
+  "concurrent_fim": [
+    {
+      "seconds": 0.4099,
+      "content": "number * number",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 28,
+        "prompt_ms": 299.293,
+        "prompt_per_token_ms": 10.689035714285714,
+        "prompt_per_second": 93.5538084753068,
+        "predicted_n": 4,
+        "predicted_ms": 95.006,
+        "predicted_per_token_ms": 31.668666666666667,
+        "predicted_per_second": 31.576953034545188
+      }
+    },
+    {
+      "seconds": 0.4327,
+      "content": "number * number",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 28,
+        "prompt_ms": 324.172,
+        "prompt_per_token_ms": 11.57757142857143,
+        "prompt_per_second": 86.37390027516257,
+        "predicted_n": 4,
+        "predicted_ms": 105.834,
+        "predicted_per_token_ms": 35.278,
+        "predicted_per_second": 28.346278133681047
+      }
+    },
+    {
+      "seconds": 0.3931,
+      "content": "number * number",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 28,
+        "prompt_ms": 300.072,
+        "prompt_per_token_ms": 10.716857142857142,
+        "prompt_per_second": 93.31093870804341,
+        "predicted_n": 4,
+        "predicted_ms": 90.884,
+        "predicted_per_token_ms": 30.294666666666668,
+        "predicted_per_second": 33.009110514502005
+      }
+    }
+  ],
+  "rerank": {
+    "model": "aisak-rerank",
+    "object": "list",
+    "usage": {
+      "prompt_tokens": 30,
+      "total_tokens": 30
+    },
+    "results": [
+      {
+        "index": 1,
+        "relevance_score": 10.798396110534668
+      },
+      {
+        "index": 0,
+        "relevance_score": -6.488965034484863
+      }
+    ]
+  },
+  "unexpected_termination": {
+    "old_pid": 26076,
+    "new_pid": 34224,
+    "fim": [
+      {
+        "seconds": 0.4433,
+        "content": "number * number",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 28,
+          "prompt_ms": 318.9,
+          "prompt_per_token_ms": 11.389285714285714,
+          "prompt_per_second": 87.80181875195987,
+          "predicted_n": 4,
+          "predicted_ms": 100.729,
+          "predicted_per_token_ms": 33.57633333333333,
+          "predicted_per_second": 29.782882784500988
+        }
+      },
+      {
+        "seconds": 0.3939,
+        "content": "number * number",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 28,
+          "prompt_ms": 307.33,
+          "prompt_per_token_ms": 10.976071428571428,
+          "prompt_per_second": 91.1072788208115,
+          "predicted_n": 4,
+          "predicted_ms": 84.834,
+          "predicted_per_token_ms": 28.278000000000002,
+          "predicted_per_second": 35.36317985713276
+        }
+      },
+      {
+        "seconds": 0.3838,
+        "content": "number * number",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 28,
+          "prompt_ms": 297.599,
+          "prompt_per_token_ms": 10.628535714285714,
+          "prompt_per_second": 94.0863376557045,
+          "predicted_n": 4,
+          "predicted_ms": 84.298,
+          "predicted_per_token_ms": 28.099333333333334,
+          "predicted_per_second": 35.58803293079314
+        }
+      }
+    ]
+  },
+  "ssh_a100": {
+    "role": "assistant",
+    "content": "violet"
+  }
+}

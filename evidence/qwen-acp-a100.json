@@ -1,0 +1,22 @@
+{
+  "initialize": {
+    "name": "qwen-code",
+    "title": "Qwen Code",
+    "version": "0.29.1"
+  },
+  "tool_stream": {
+    "content": "WIN-3187",
+    "updates": [
+      "agent_message_chunk",
+      "agent_thought_chunk",
+      "available_commands_update",
+      "tool_call",
+      "tool_call_update",
+      "usage_update"
+    ],
+    "reason": "end_turn"
+  },
+  "permissions": 1,
+  "resume": "WIN-3187",
+  "cancel": "cancelled"
+}

@@ -1,0 +1,6 @@
+{
+  "initial_status": "unloaded",
+  "loaded_status": "loaded",
+  "completion": "number * number",
+  "unloaded_status": "unloaded"
+}

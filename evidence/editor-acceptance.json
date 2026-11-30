@@ -1,0 +1,10 @@
+{
+  "multiline_javascript_ghost_text_and_tab": "passed",
+  "chat_response": "violet",
+  "cpp_syntax": "passed",
+  "cpp_inline_edit_applied": "return number * number;",
+  "javascript_ghost_text_and_tab": "passed",
+  "python_and_javascript_fixture_execution": "passed",
+  "cpp_ghost_text_and_tab": "passed",
+  "python_ghost_text_and_tab": "passed"
+}

@@ -1,0 +1,70 @@
+# Local AI Workbench for Windows
+
+The workbench reuses the installed llama.cpp runtime and GGUF files. Local inference and the Pi and Qwen Code launchers use loopback endpoints and need no paid AI account. The optional A100 profile connects to the existing Lambda instance through Windows OpenSSH.
+
+## Daily use
+
+1. Open **Local AI Manager** in **Start → Local AI Workbench**. Select **Start All** for the three local models. Wait for **Ready — Model ID verified**. You can start or stop each model individually. Keep the manager open while you use its servers.
+2. For ordinary laptop coding, open **Pi Coding Terminal** or run the **Local AI: Open Pi in this workspace** task from the workbench VS Code profile. Pi was the most reliable laptop harness in the as-run trials. The two tested tasks were variants of the same interval suite.
+3. For graphical Qwen sessions, open the cdesktop build when installed, or **Qwen Code Desktop** for the official Qwen Code web shell. The latter launches a localhost daemon with an ephemeral bearer token. The Qwen terminal remains available as **Qwen Code Terminal**.
+4. Open **Local AI VS Code** for llama.vscode. Type in a completion gap and use **Tab** to accept a suggestion. **Ctrl+Shift+M** opens the llama.vscode menu, **Ctrl+;** opens its quick chat, and **llama-vscode: Edit Selected Text with AI** is in the Command Palette. Review edits before accepting them. **Tasks: Run Task** opens Pi or Qwen Code in the current workspace with the workbench model settings.
+5. To use the A100, start its row in the manager. In cdesktop, choose Qwen Code and the configured A100 model. For a terminal project, run `pwsh -File .\Open-Workbench.ps1 -App Qwen -Project <path> -Inference A100` or select `Pi` with the same arguments. Closing the tunnel leaves the remote service running. Local weights and A100 weights are different quantizations.
+
+All terminal launchers accept `-Project <path>`. Without it, a Start menu terminal starts in Documents. Only open a trusted project when enabling its tools. The Windows and SolidWorks bridges are opt-in through `-App Pi -EnableMcp`. For SolidWorks, start the licensed application and open the part you want to inspect. Pi connected to both bridges and listed their tools. The native SolidWorks document enumeration call also passed.
+
+## Endpoints and profiles
+
+| Service | Address | Runtime profile |
+|---|---|---|
+| Local Qwen3.6 | `http://127.0.0.1:8080/v1` | Q4_K_M, CUDA, 32,768 context, Q8 KV, 32 CPU expert layers, fast thinking default with per-request override |
+| Qwen2.5 Coder | `http://127.0.0.1:8083/infill` | Base 1.5B Q4_K_M, CPU, one completion slot, 4,096 context |
+| BGE reranker | `http://127.0.0.1:8084/reranking` | Q8_0, CPU, 2,048 context |
+| A100 Qwen3.6 | `http://127.0.0.1:18081/v1` | SSH to remote loopback 18080, Q6_K, 131,072 context |
+| cdesktop | `http://127.0.0.1:43872` | Patched upstream web app and Windows Rust server |
+| Qwen Code Desktop | `http://127.0.0.1:43871` | Upstream Qwen Code web shell, authenticated browser launch |
+
+Copy `profiles.json` to `profiles.local.json` for your own context, offload, profile membership and port settings. Restart the manager after editing. Clients retain their generated endpoint settings, so update the corresponding Qwen, Pi and editor settings if you change ports. Use the original 8080, 8083 and 8084 ports for compatibility with legacy tools. The manager recognizes services started elsewhere and leaves their processes under the original launcher’s control.
+
+## Install or recover
+
+Open PowerShell 7 in this directory and run `pwsh -File .\Install.ps1`. It installs from `tools/package-lock.json`, verifies the llama.vscode VSIX hash, configures the isolated profile and creates per-user Start menu shortcuts. It reuses the already installed Python and C++ extension binaries. The initial installation requires registry access to obtain packages. Startup at login is optional with `-StartAtLogin`.
+
+The patched cdesktop source is in `patches/cdesktop-qwen.patch`. Run `scripts/Build-Cdesktop.ps1` with the Windows MSVC C++ build tools, Node 24, the pinned Rust nightly `nightly-2025-12-04`, and libclang on `LIBCLANG_PATH`. `-CargoBin`, `-RustupHome`, and `-LibClangPath` accept portable installations. `-BootstrapToolchain` installs the pinned Rust nightly and libclang 18.1.1 in the build directory using the official Rust installer and uv. The script builds Git revision `75bd015e88f9797d785c9fabcfca03c7151fd5cc` using its lockfiles and creates the Start menu shortcut. Keep the Cargo cache path short on Windows.
+
+Run `scripts/Backup-Configuration.ps1` to snapshot configuration with SHA-256 checks. Use `scripts/Restore-Configuration.ps1 -Backup <path> -WhatIf` to check the proposed restore and then rerun without `-WhatIf`. Restore takes a fresh backup before applying the verified snapshot. Session databases and model weights are outside this configuration backup. The workbench stores logs and sessions under `.runtime`.
+
+The manager retries unexpected process failures at 2, 4 and 8 seconds. It resets the retry count after two minutes of healthy operation. Check **Logs** if it reaches the restart limit. Close the legacy launcher if it owns a needed port. To roll back day-to-day use, close the manager and reopen your existing Local AI shortcuts. Continue and the default VS Code profile remain available.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Manager[Windows Local AI Manager]
+  Chat[llama.cpp Qwen3.6 CUDA 8080]
+  FIM[llama.cpp Qwen2.5 CPU 8083]
+  Rank[llama.cpp BGE CPU 8084]
+  SSH[Local SSH forward 18081]
+  A100[A100 llama.cpp remote loopback 18080]
+  Editor[VS Code and llama.vscode]
+  Pi[Pi terminal]
+  Qwen[Qwen Code CLI and authenticated web shell]
+  Desktop[cdesktop native Qwen ACP adapter]
+  MCP[Windows and SolidWorks MCP stdio]
+  GGUF[Existing local GGUF and projector files]
+  Manager --> Chat & FIM & Rank & SSH
+  SSH --> A100
+  Editor --> FIM & Chat
+  Pi --> Chat & SSH
+  Pi -. optional .-> MCP
+  Desktop -->|ACP over stdio| Qwen
+  Qwen --> Chat & SSH
+  Chat & FIM & Rank --> GGUF
+```
+
+The pinned llama.cpp router passed preset discovery, load, FIM and unload on a disposable port. The workbench keeps one supervisor-owned process per configured model because the existing clients use distinct fixed ports and several endpoints have different workloads. Both CPU helpers can stay resident alongside the CUDA model. The manager reserves each configured GPU group and checks free ports before launch.
+
+- [Final inventory and cleanup manifest](INVENTORY.md)
+- [Benchmarks and verification limits](BENCHMARKS.md)
+- [Progress ledger](PROGRESS.md)
+
+Upstream documentation. [cdesktop](https://github.com/cdesktop-ai/cdesktop) · [Qwen Code ACP and daemon](https://github.com/QwenLM/qwen-code/blob/main/docs/users/qwen-serve.md) · [Pi](https://github.com/earendil-works/pi) · [llama.vscode](https://github.com/ggml-org/llama.vscode)

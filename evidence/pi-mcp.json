@@ -1,0 +1,46 @@
+{
+  "servers": [
+    {
+      "name": "windows",
+      "scope": "global",
+      "source": "C:\\Users\\mande\\Documents\\Codex\\2026-11-30\\files-pasted-by-the-user-local\\outputs\\LocalAI-Workbench\\.runtime\\pi-integrations\\mcp.json",
+      "enabled": true,
+      "exposure": "codemode",
+      "transport": "C:\\Users\\mande\\Downloads\\windows-mcp-server-1.3.28-win-x64\\Sbroenne.WindowsMcp.exe",
+      "state": "connected",
+      "tools": [
+        "ui_snapshot",
+        "clipboard",
+        "ui_wait",
+        "app",
+        "ui_batch",
+        "ui_read_table",
+        "screenshot_control",
+        "mouse_control",
+        "ui_select",
+        "file_save",
+        "file_open",
+        "keyboard_control",
+        "ui_type",
+        "ui_click",
+        "process",
+        "ui_read",
+        "ui_find",
+        "window_management"
+      ],
+      "resources": true
+    },
+    {
+      "name": "solidworks",
+      "scope": "global",
+      "source": "C:\\Users\\mande\\Documents\\Codex\\2026-11-30\\files-pasted-by-the-user-local\\outputs\\LocalAI-Workbench\\.runtime\\pi-integrations\\mcp.json",
+      "enabled": true,
+      "exposure": "codemode",
+      "transport": "C:\\Users\\mande\\LocalAI\\SolidworksMCP-python\\.venv\\Scripts\\python.exe C:\\Users\\mande\\LocalAI\\scripts\\solidworks-stdio.py",
+      "state": "failed",
+      "tools": [],
+      "error": "MCP request timed out after 35000ms\n\u001b[32m2026-11-30 05:49:49.160\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36msolidworks_mcp.server\u001b[0m:\u001b[36msetup\u001b[0m:\u001b[36m311\u001b[0m - \u001b[1mSetting up SolidWorks MCP Server...\u001b[0m\r\n\u001b[32m2026-11-30 05:49:49.160\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36msolidworks_mcp.utils.validation\u001b[0m:\u001b[36mvalidate_environment\u001b[0m:\u001b[36m24\u001b[0m - \u001b[1mValidating environment...\u001b[0m"
+    }
+  ],
+  "errors": []
+}

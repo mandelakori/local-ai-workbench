@@ -1,0 +1,64 @@
+[
+  {
+    "path": "C:\\Users\\mande\\LocalAI\\models\\coding-helpers\\bge-reranker-v2-m3-Q8_0.gguf",
+    "file_bytes": 635676416,
+    "gguf_version": 3,
+    "tensors": 393,
+    "metadata": {
+      "general.architecture": "bert",
+      "general.name": "Bge M3",
+      "general.size_label": "568M",
+      "general.file_type": 7,
+      "general.quantization_version": 2
+    }
+  },
+  {
+    "path": "C:\\Users\\mande\\LocalAI\\models\\coding-helpers\\Qwen2.5-Coder-1.5B.Q4_K_M.gguf",
+    "file_bytes": 986048960,
+    "gguf_version": 3,
+    "tensors": 338,
+    "metadata": {
+      "general.architecture": "qwen2",
+      "general.name": "Qwen2.5 Coder 1.5B",
+      "general.basename": "Qwen2.5-Coder",
+      "general.size_label": "1.5B",
+      "general.base_model.count": 1,
+      "general.base_model.0.name": "Qwen2.5 1.5B",
+      "general.base_model.0.organization": "Qwen",
+      "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B",
+      "general.file_type": 15,
+      "general.quantization_version": 2
+    }
+  },
+  {
+    "path": "C:\\Users\\mande\\LocalAI\\models\\mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+    "file_bytes": 899283072,
+    "gguf_version": 3,
+    "tensors": 334,
+    "metadata": {
+      "general.architecture": "clip",
+      "general.name": "KL0.0764 3Ref",
+      "general.finetune": "3Ref",
+      "general.basename": "KL0.0764",
+      "general.size_label": "447M",
+      "general.file_type": 1,
+      "clip.projector_type": "qwen3vl_merger",
+      "general.quantization_version": 2
+    }
+  },
+  {
+    "path": "C:\\Users\\mande\\LocalAI\\models\\Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+    "file_bytes": 21166758016,
+    "gguf_version": 3,
+    "tensors": 733,
+    "metadata": {
+      "general.architecture": "qwen35moe",
+      "general.name": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+      "general.finetune": "3Ref",
+      "general.basename": "KL0.0764",
+      "general.quantization_version": 2,
+      "general.file_type": 15,
+      "general.size_label": "35B-A3B"
+    }
+  }
+]
