@@ -125,7 +125,7 @@ Raw agent events remain in `.runtime/harness-*`. Pi's earlier matched transcript
 ## Acceptance limits
 
 - VS Code showed automatic ghost text and accepted it with Tab in Python, JavaScript and C++. A multiline JavaScript suggestion inserted two lines. Python and JavaScript samples ran successfully after saving, and the C++ samples passed MSVC syntax checks. Local chat returned the expected word. The C++ inline edit generated and applied a working replacement from the diff preview, with indentation removed by the model.
-- A complete Windows reboot remains untested. The configuration is disk-backed and startup can be enabled explicitly.
+- Windows restarted on November 30, 2026 at 16:59:26 EST. The ten scripted recovery checks and a Python ghost-text insertion with Tab passed after sign-in. This was a recovery check. The earlier controlled throughput results still apply to their recorded trial conditions. [Reboot record](evidence/reboot-1.0.0.json)
 - Windows retained the first cdesktop test listener after a forced backend replacement. The delivered cdesktop shortcut uses loopback port 43872, and inference port assignments stayed fixed.
 - Start All starts the checked-in local default set. The A100 starts on demand.
 

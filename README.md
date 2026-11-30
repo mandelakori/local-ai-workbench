@@ -1,4 +1,4 @@
-# Local AI Workbench for Windows
+# Local AI Workbench 1.0.0 for Windows
 
 The workbench reuses the installed llama.cpp runtime and GGUF files. Local inference and the Pi and Qwen Code launchers use loopback endpoints and need no paid AI account. The optional A100 profile connects to the existing Lambda instance through Windows OpenSSH.
 
@@ -16,7 +16,7 @@ All terminal launchers accept `-Project <path>`. Without it, a Start menu termin
 
 | Service | Address | Runtime profile |
 |---|---|---|
-| Local Qwen3.6 | `http://127.0.0.1:8080/v1` | Q4_K_M, CUDA, 32,768 context, Q8 KV, 32 CPU expert layers, fast thinking default with per-request override |
+| Local reasoning | `http://127.0.0.1:8080/v1` | Selected 9B text profile, Q4_K_M, CUDA, 32,768 context, Q8 KV, with the 35B vision profile available |
 | Qwen2.5 Coder | `http://127.0.0.1:8083/infill` | Base 1.5B Q4_K_M, CPU, one completion slot, 4,096 context |
 | BGE reranker | `http://127.0.0.1:8084/reranking` | Q8_0, CPU, 2,048 context |
 | A100 Qwen3.6 | `http://127.0.0.1:18081/v1` | SSH to remote loopback 18080, Q6_K, 131,072 context |
@@ -60,7 +60,7 @@ The manager retries unexpected process failures at 2, 4 and 8 seconds. It resets
 ```mermaid
 flowchart LR
   Manager[Windows Local AI Manager]
-  Chat[llama.cpp Qwen3.6 CUDA 8080]
+  Chat[llama.cpp reasoning CUDA 8080]
   FIM[llama.cpp Qwen2.5 CPU 8083]
   Rank[llama.cpp BGE CPU 8084]
   SSH[Local SSH forward 18081]
@@ -88,5 +88,7 @@ The pinned llama.cpp router passed preset discovery, load, FIM and unload on a d
 - [Progress ledger](PROGRESS.md)
 - [Final acceptance matrix](ACCEPTANCE.md)
 - [Frozen 9B checkpoint and inference settings](INFERENCE-1.0.0.md)
+- [Real Windows reboot validation](evidence/reboot-1.0.0.json)
+- [Physical tray and endpoint validation](evidence/tray-1.0.0.json)
 
 Upstream documentation. [cdesktop](https://github.com/cdesktop-ai/cdesktop) · [Qwen Code ACP and daemon](https://github.com/QwenLM/qwen-code/blob/main/docs/users/qwen-serve.md) · [Pi](https://github.com/earendil-works/pi) · [llama.vscode](https://github.com/ggml-org/llama.vscode)

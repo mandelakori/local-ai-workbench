@@ -1,0 +1,12 @@
+{
+  "boot_now": "2026-11-30T21:59:26.5000000Z",
+  "profile": "isolated Workbench VS Code",
+  "extension": "llama.vscode",
+  "endpoint": "http://127.0.0.1:8083/infill",
+  "fixture": "release_square.py",
+  "ghost_text_observed": " number * number",
+  "accepted_with_tab": true,
+  "saved_line": "    return number * number",
+  "fixture_assertion": "assert square(4) == 16",
+  "python_exit_code": 0
+}

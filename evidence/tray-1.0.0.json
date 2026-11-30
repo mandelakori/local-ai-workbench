@@ -1,0 +1,203 @@
+{
+  "physical_tray_operator": "User selected the Windows notification-area controls. Model statuses and menu selections were confirmed by the operator.",
+  "observation": {
+    "sampling": "Passive loopback listener and visible manager PID capture during user-operated clicks on the physical Windows tray.",
+    "observed_utc": "2026-11-30T23:40:12.5295778Z",
+    "rows": [
+      {
+        "at": "2026-11-30T23:40:12.5295778Z",
+        "state": {
+          "8080": [
+            29404
+          ],
+          "8083": [
+            17816
+          ],
+          "8084": [
+            20996
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:40:40.2699427Z",
+        "state": {
+          "8080": [
+            29404
+          ],
+          "8083": [
+            17816
+          ],
+          "8084": [
+            20996
+          ],
+          "manager": []
+        }
+      },
+      {
+        "at": "2026-11-30T23:40:55.9571175Z",
+        "state": {
+          "8080": [
+            29404
+          ],
+          "8083": [
+            17816
+          ],
+          "8084": [
+            20996
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:40:59.7189779Z",
+        "state": {
+          "8080": [],
+          "8083": [],
+          "8084": [],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:41:12.3989317Z",
+        "state": {
+          "8080": [],
+          "8083": [
+            35508
+          ],
+          "8084": [
+            2880
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:41:13.1605875Z",
+        "state": {
+          "8080": [
+            17168
+          ],
+          "8083": [
+            35508
+          ],
+          "8084": [
+            2880
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:42:20.2528581Z",
+        "state": {
+          "8080": [
+            17168
+          ],
+          "8083": [],
+          "8084": [
+            2880
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:42:29.9170176Z",
+        "state": {
+          "8080": [
+            17168
+          ],
+          "8083": [
+            25224
+          ],
+          "8084": [
+            2880
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:42:38.1453106Z",
+        "state": {
+          "8080": [
+            17168
+          ],
+          "8083": [],
+          "8084": [
+            2880
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      },
+      {
+        "at": "2026-11-30T23:42:41.1510417Z",
+        "state": {
+          "8080": [
+            17168
+          ],
+          "8083": [
+            38728
+          ],
+          "8084": [
+            2880
+          ],
+          "manager": [
+            36140
+          ]
+        }
+      }
+    ]
+  },
+  "controls_corroborated": [
+    "Open Local AI Manager after window close",
+    "Stop All",
+    "Start All",
+    "Autocomplete Stop",
+    "Autocomplete Start",
+    "Autocomplete Restart",
+    "Exit and stop managed services"
+  ],
+  "status_ui": "The operator confirmed seeing statuses in the notification-area menu. The manager window showed Ready for all three local endpoints after restart.",
+  "installed_shortcut_relaunch": {
+    "exit_manager_count": 0,
+    "exit_local_listener_count": 0,
+    "manager_pid_after_start_menu_launch": 13436,
+    "manager_pid_after_duplicate_launch": 13436,
+    "final_endpoints": [
+      {
+        "port": 8080,
+        "health": "ok",
+        "model_id": "local-qwen",
+        "listener_pid": 7956
+      },
+      {
+        "port": 8083,
+        "health": "ok",
+        "model_id": "aisak-autocomplete",
+        "listener_pid": 4364
+      },
+      {
+        "port": 8084,
+        "health": "ok",
+        "model_id": "aisak-rerank",
+        "listener_pid": 39212
+      }
+    ],
+    "cdesktop_http_status": 200
+  },
+  "production_scope": "The 9B profile, CPU autocomplete and CPU reranker were the functions running in this test. The 35B profile and A100 tunnel were not cycled from the physical tray."
+}
