@@ -1,12 +1,10 @@
-param([string]$Destination)
+param([string]$Destination, [string]$Root = (Split-Path -Parent $PSScriptRoot))
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
+$root = (Resolve-Path -LiteralPath $Root).Path
 if (!$Destination) { $Destination = Join-Path $root ('.runtime/backups/' + (Get-Date -Format 'yyyyMMdd-HHmmss-ffff')) }
 if (Test-Path -LiteralPath $Destination) { throw 'Use a new directory for the backup.' }
 $null = New-Item -ItemType Directory -Path $Destination
-$paths = @('profiles.json','profiles.local.json','.runtime/qwen/settings.json','.runtime/pi/models.json',
-  '.runtime/opencode.json','.runtime/editor-user/User/settings.json','.runtime/editor-user/User/tasks.json','.runtime/cdesktop-data/config.json',
-  '.runtime/cdesktop-data/profiles.json')
+$paths = & (Join-Path $PSScriptRoot 'Configuration-Files.ps1')
 $records = foreach ($relative in $paths) {
   $source = Join-Path $root $relative
   if (!(Test-Path -LiteralPath $source -PathType Leaf)) { continue }

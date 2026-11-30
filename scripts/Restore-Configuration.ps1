@@ -1,11 +1,12 @@
 [CmdletBinding(SupportsShouldProcess)]
-param([Parameter(Mandatory)][string]$Backup)
+param([Parameter(Mandatory)][string]$Backup, [string]$Root = (Split-Path -Parent $PSScriptRoot))
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
-$manifest = Get-Content -LiteralPath (Join-Path $Backup 'manifest.json') -Raw | ConvertFrom-Json
-$known = @('profiles.json','profiles.local.json','.runtime/qwen/settings.json','.runtime/pi/models.json',
-  '.runtime/opencode.json','.runtime/editor-user/User/settings.json','.runtime/editor-user/User/tasks.json','.runtime/cdesktop-data/config.json',
-  '.runtime/cdesktop-data/profiles.json')
+$root = (Resolve-Path -LiteralPath $Root).Path
+$manifest = @(Get-Content -LiteralPath (Join-Path $Backup 'manifest.json') -Raw | ConvertFrom-Json)
+$known = & (Join-Path $PSScriptRoot 'Configuration-Files.ps1')
+if (!$manifest.Count -or @($manifest.path | Sort-Object -Unique).Count -ne $manifest.Count) {
+  throw 'The backup manifest is empty or repeats a configuration path.'
+}
 foreach ($record in $manifest) {
   if ($record.path -cnotin $known) { throw "Unexpected backup path: $($record.path)" }
   if ((Get-FileHash -LiteralPath (Join-Path $Backup $record.path)).Hash -ne $record.sha256) {
@@ -13,7 +14,7 @@ foreach ($record in $manifest) {
   }
 }
 if ($PSCmdlet.ShouldProcess($root, 'Back up current configuration and apply the verified snapshot')) {
-  $current = & (Join-Path $PSScriptRoot 'Backup-Configuration.ps1')
+  $current = & (Join-Path $PSScriptRoot 'Backup-Configuration.ps1') -Root $root
   foreach ($record in $manifest) {
     $destination = Join-Path $root $record.path
     $null = New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force

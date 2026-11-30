@@ -1,5 +1,6 @@
 [CmdletBinding()]
-param([switch]$SkipTools, [switch]$SkipEditor, [switch]$StartAtLogin)
+param([switch]$SkipTools, [switch]$SkipEditor, [switch]$StartAtLogin, [switch]$SkipShortcuts,
+      [switch]$OfflineTools)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $runtime = Join-Path $root '.runtime'
@@ -10,7 +11,9 @@ if (!$SkipTools) {
   $tools = Join-Path $runtime 'tools'
   $null = New-Item -ItemType Directory -Path $tools -Force
   Copy-Item -LiteralPath (Join-Path $root 'tools/package.json'), (Join-Path $root 'tools/package-lock.json') -Destination $tools
-  npm.cmd --prefix $tools ci --no-audit --no-fund
+  $npmArgs = @('--prefix', $tools, 'ci', '--no-audit', '--no-fund')
+  if ($OfflineTools) { $npmArgs += '--offline' }
+  npm.cmd @npmArgs
   if ($LASTEXITCODE) { throw 'The pinned npm installation failed.' }
 }
 if (!$SkipEditor) {
@@ -52,5 +55,6 @@ if (!$SkipEditor) {
   }
 }
 
-$shortcutScript = Join-Path $root 'scripts/Install-Shortcuts.ps1'
-& $shortcutScript -StartAtLogin:$StartAtLogin
+if (!$SkipShortcuts) {
+  & (Join-Path $root 'scripts/Install-Shortcuts.ps1') -StartAtLogin:$StartAtLogin
+}
