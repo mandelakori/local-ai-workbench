@@ -6,6 +6,7 @@ from ctypes import wintypes
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
+import faulthandler
 import json
 import logging
 from logging.handlers import RotatingFileHandler
@@ -290,9 +291,10 @@ class Manager:
                     LOG.exception('Shutdown failed for %s', service.name)
 
 
-def window(manager, auto_start, logs):
+def window(manager, auto_start, logs, tray_name):
     import tkinter as tk
     from tkinter import ttk
+    from manager_tray import Tray
 
     root = tk.Tk()
     root.title('Local AI Manager')
@@ -317,7 +319,26 @@ def window(manager, auto_start, logs):
     ttk.Button(controls, text='Start All', command=lambda: send('start', defaults)).pack(side='left')
     ttk.Button(controls, text='Stop All', command=lambda: send('stop', list(status))).pack(side='left', padx=8)
     ttk.Button(controls, text='Logs', command=lambda: os.startfile(logs)).pack(side='left')
+    ttk.Button(controls, text='Exit', command=root.destroy).pack(side='left', padx=8)
     frame.columnconfigure(0, weight=1)
+
+    tray_actions = queue.SimpleQueue()
+
+    def service_tray():
+        # The native window procedure can run inside Tk's Windows message pump.
+        # Apply window operations in a Tk timer to avoid reentering Tcl from it.
+        while not tray_actions.empty():
+            action = tray_actions.get_nowait()
+            if action == 'exit':
+                root.destroy()
+                return
+            if action == 'hide':
+                root.withdraw()
+            else:
+                root.deiconify()
+                root.lift()
+                root.focus_force()
+        root.after(150, service_tray)
 
     def refresh():
         hardware, latest = manager.snapshot
@@ -328,8 +349,24 @@ def window(manager, auto_start, logs):
 
     if auto_start:
         send('start', defaults)
+    tray = None
+    try:
+        tray = Tray(tray_name, [
+            ('Open Local AI Manager', lambda: tray_actions.put('show')),
+            ('Start All', lambda: send('start', defaults)),
+            ('Stop All', lambda: send('stop', list(status))),
+            ('Exit', lambda: tray_actions.put('exit')),
+        ])
+        root.protocol('WM_DELETE_WINDOW', lambda: tray_actions.put('hide'))
+        root.after(150, service_tray)
+    except OSError:
+        LOG.warning('System tray unavailable. Closing the window exits the manager.', exc_info=True)
     refresh()
-    root.mainloop()
+    try:
+        root.mainloop()
+    finally:
+        if tray is not None:
+            tray.close()
 
 
 def main():
@@ -347,12 +384,16 @@ def main():
     kernel.CreateMutexW.restype = wintypes.HANDLE
     kernel.CloseHandle.argtypes = [wintypes.HANDLE]
     key = hashlib.sha256(os.fsencode(str(ROOT).casefold())).hexdigest()[:24]
+    tray_name = f'LocalAIManagerTray-{key}'
     mutex = kernel.CreateMutexW(None, False, f'Local\\LocalAIManager-{key}')
     if not mutex:
         raise ctypes.WinError(ctypes.get_last_error())
     try:
         if ctypes.get_last_error() == 183:
-            ctypes.windll.user32.MessageBoxW(None, 'Local AI Manager is already open.', 'Local AI Manager', 0)
+            from manager_tray import show_existing
+
+            if not show_existing(tray_name):
+                ctypes.windll.user32.MessageBoxW(None, 'Local AI Manager is already open.', 'Local AI Manager', 0)
             return
         handler = RotatingFileHandler(RUNTIME / 'manager.log', maxBytes=2**20, backupCount=4, encoding='utf-8')
         handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s'))
@@ -360,12 +401,15 @@ def main():
         LOG.setLevel(logging.INFO)
         manager = Manager(config, RUNTIME)
         thread = threading.Thread(target=manager.run)
-        thread.start()
-        try:
-            window(manager, options.auto_start, RUNTIME)
-        finally:
-            manager.closing.set()
-            thread.join()
+        with (RUNTIME / 'manager-fault.log').open('a', encoding='utf-8') as faults:
+            faulthandler.enable(faults)
+            thread.start()
+            try:
+                window(manager, options.auto_start, RUNTIME, tray_name)
+            finally:
+                manager.closing.set()
+                thread.join()
+                faulthandler.disable()
     finally:
         kernel.CloseHandle(mutex)
 

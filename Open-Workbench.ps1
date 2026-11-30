@@ -77,7 +77,7 @@ switch ($App) {
       Start-Process "$url/"
     }
     $reply = $null
-    try { $reply = Invoke-WebRequest "$url/" -TimeoutSec 1 } catch {}
+    try { $reply = Invoke-WebRequest "$url/" -UseBasicParsing -TimeoutSec 1 } catch {}
     if ($reply.StatusCode -eq 200 -and $reply.Content -match 'cdesktop') {
       Open-CdesktopPage
       return
@@ -87,7 +87,7 @@ switch ($App) {
       -RedirectStandardError (Join-Path $runtime 'cdesktop.err.log')
     for ($i = 0; $i -lt 20; $i++) {
       Start-Sleep -Milliseconds 500
-      try { $reply = Invoke-WebRequest "$url/" -TimeoutSec 1 } catch { continue }
+      try { $reply = Invoke-WebRequest "$url/" -UseBasicParsing -TimeoutSec 1 } catch { continue }
       if ($reply.Content -match 'cdesktop') { Open-CdesktopPage; return }
     }
     throw 'cdesktop did not become available. Check .runtime/cdesktop.err.log.'

@@ -60,11 +60,11 @@ Write-NewJson (Join-Path $runtime 'opencode.json') @{
 }
 
 $editorFile = Join-Path $runtime 'editor-user/User/settings.json'
-$editor = Get-Content -LiteralPath (Join-Path $Root 'editor/settings.json') -Raw | ConvertFrom-Json -AsHashtable
-$editor['llama-vscode.endpoint'] = "http://127.0.0.1:$($config.services.autocomplete.port)"
-$editor['llama-vscode.endpoint_chat'] = "http://127.0.0.1:$($config.services.reasoning.port)"
-$editor['llama-vscode.endpoint_tools'] = $editor['llama-vscode.endpoint_chat']
-$editor['llama-vscode.ai_model'] = $config.services.reasoning.model_id
+$editor = Get-Content -LiteralPath (Join-Path $Root 'editor/settings.json') -Raw | ConvertFrom-Json
+$editor.'llama-vscode.endpoint' = "http://127.0.0.1:$($config.services.autocomplete.port)"
+$editor.'llama-vscode.endpoint_chat' = "http://127.0.0.1:$($config.services.reasoning.port)"
+$editor.'llama-vscode.endpoint_tools' = $editor.'llama-vscode.endpoint_chat'
+$editor.'llama-vscode.ai_model' = $config.services.reasoning.model_id
 Write-NewJson $editorFile $editor
 Write-NewJson (Join-Path $runtime 'editor-user/User/tasks.json') @{
   version = '2.0.0'
@@ -72,7 +72,7 @@ Write-NewJson (Join-Path $runtime 'editor-user/User/tasks.json') @{
     @{
       label = "Local AI: Open $harness in this workspace"
       type = 'process'
-      command = 'pwsh.exe'
+      command = (Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe')
       args = @('-NoProfile','-File',(Join-Path $Root 'Open-Workbench.ps1'),'-App',$harness,'-Project','${workspaceFolder}')
       problemMatcher = @()
       presentation = @{reveal = 'always'; panel = 'dedicated'}

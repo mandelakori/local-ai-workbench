@@ -5,7 +5,7 @@ $runtime = Join-Path $root '.runtime'
 $programs = Join-Path ([Environment]::GetFolderPath('Programs')) 'Local AI Workbench'
 $null = New-Item -ItemType Directory -Path $programs, (Join-Path $runtime 'shortcut-backups') -Force
 $shell = New-Object -ComObject WScript.Shell
-$powershell = (Get-Command pwsh.exe -ErrorAction Stop).Source
+$powershell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
 $entry = Join-Path $root 'Open-Workbench.ps1'
 function Set-WorkbenchShortcut([string]$Folder, [string]$Name, [string]$Arguments, [bool]$Hide) {
   $file = Join-Path $Folder "$Name.lnk"

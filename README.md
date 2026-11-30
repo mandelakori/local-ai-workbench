@@ -4,11 +4,11 @@ The workbench reuses the installed llama.cpp runtime and GGUF files. Local infer
 
 ## Daily use
 
-1. Open **Local AI Manager** in **Start → Local AI Workbench**. Select **Start All** for the three local models. Wait for **Ready — Model ID verified**. You can start or stop each model individually. Keep the manager open while you use its servers.
-2. For ordinary laptop coding, open **Pi Coding Terminal** or run the **Local AI: Open Pi in this workspace** task from the workbench VS Code profile. Pi was the most reliable laptop harness in the as-run trials. The two tested tasks were variants of the same interval suite.
+1. Open **Local AI Manager** in **Start → Local AI Workbench**. Select **Start All** for the three local models. Wait for **Ready — Model ID verified**. You can start or stop each model individually. Closing the window hides it in the Windows notification area. Click its icon or launch the shortcut again to reopen it. Right-click the icon for **Start All**, **Stop All**, or **Exit**. **Exit** stops the model processes owned by the manager.
+2. For ordinary laptop coding, open **Pi Coding Terminal** or run the **Local AI: Open Pi in this workspace** task from the workbench VS Code profile. Pi, Qwen Code and OpenCode passed the AC-powered fixture. Pi remains the default terminal launcher.
 3. For graphical Qwen sessions, open the cdesktop build when installed, or **Qwen Code Desktop** for the official Qwen Code web shell. The latter launches a localhost daemon with an ephemeral bearer token. The Qwen terminal remains available as **Qwen Code Terminal**.
 4. Open **Local AI VS Code** for llama.vscode. Type in a completion gap and use **Tab** to accept a suggestion. **Ctrl+Shift+M** opens the llama.vscode menu, **Ctrl+;** opens its quick chat, and **llama-vscode: Edit Selected Text with AI** is in the Command Palette. Review edits before accepting them. **Tasks: Run Task** opens Pi or Qwen Code in the current workspace with the workbench model settings.
-5. To use the A100, start its row in the manager. In cdesktop, choose Qwen Code and the configured A100 model. For a terminal project, run `pwsh -File .\Open-Workbench.ps1 -App Qwen -Project <path> -Inference A100` or select `Pi` with the same arguments. Closing the tunnel leaves the remote service running. Local weights and A100 weights are different quantizations.
+5. To use the A100, start its row in the manager. In cdesktop, choose Qwen Code and the configured A100 model. For a terminal project, run `powershell.exe -NoProfile -File .\Open-Workbench.ps1 -App Qwen -Project <path> -Inference A100` or select `Pi` with the same arguments. Closing the tunnel leaves the remote service running. Local weights and A100 weights are different quantizations.
 
 All terminal launchers accept `-Project <path>`. Without it, a Start menu terminal starts in Documents. Only open a trusted project when enabling its tools. The Windows and SolidWorks bridges are opt-in through `-App Pi -EnableMcp`. For SolidWorks, start the licensed application and open the part you want to inspect. Pi connected to both bridges and listed their tools. The native SolidWorks document enumeration call also passed.
 
@@ -27,13 +27,13 @@ Copy `profiles.json` to `profiles.local.json` for your own context, offload, pro
 
 ## Install or recover
 
-Open PowerShell 7 in this directory and run `pwsh -File .\Install.ps1`. It installs from `tools/package-lock.json`, verifies the llama.vscode VSIX hash, configures the isolated profile and creates per-user Start menu shortcuts. It reuses the already installed Python and C++ extension binaries. The initial installation requires registry access to obtain packages. Startup at login is optional with `-StartAtLogin`.
+Open PowerShell 7 in this directory and run `pwsh -File .\Install.ps1`. It installs from `tools/package-lock.json`, verifies the llama.vscode VSIX hash, configures the isolated profile and creates per-user Start menu shortcuts. It reuses the already installed Python and C++ extension binaries. The initial installation requires registry access to obtain packages. Day-to-day shortcuts use built-in Windows PowerShell. Startup at login is optional with `-StartAtLogin`.
 
 The patched cdesktop source is in `patches/cdesktop-qwen.patch`. Run `scripts/Build-Cdesktop.ps1` with the Windows MSVC C++ build tools, Node 24, the pinned Rust nightly `nightly-2025-12-04`, and libclang on `LIBCLANG_PATH`. `-CargoBin`, `-RustupHome`, and `-LibClangPath` accept portable installations. `-BootstrapToolchain` installs the pinned Rust nightly and libclang 18.1.1 in the build directory using the official Rust installer and uv. The script builds Git revision `75bd015e88f9797d785c9fabcfca03c7151fd5cc` using its lockfiles and creates the Start menu shortcut. Keep the Cargo cache path short on Windows.
 
 Run `scripts/Backup-Configuration.ps1` to snapshot configuration with SHA-256 checks. Use `scripts/Restore-Configuration.ps1 -Backup <path> -WhatIf` to check the proposed restore and then rerun without `-WhatIf`. Restore takes a fresh backup before applying the verified snapshot. Session databases and model weights are outside this configuration backup. The workbench stores logs and sessions under `.runtime`.
 
-The manager retries unexpected process failures at 2, 4 and 8 seconds. It resets the retry count after two minutes of healthy operation. Check **Logs** if it reaches the restart limit. Close the legacy launcher if it owns a needed port. To roll back day-to-day use, close the manager and reopen your existing Local AI shortcuts. Continue and the default VS Code profile remain available.
+The manager retries unexpected process failures at 2, 4 and 8 seconds. It resets the retry count after two minutes of healthy operation. Check **Logs** if it reaches the restart limit. Close the legacy launcher if it owns a needed port. To roll back day-to-day use, select **Exit** in the manager and reopen your existing Local AI shortcuts. Continue and the default VS Code profile remain available.
 
 ## Architecture
 
