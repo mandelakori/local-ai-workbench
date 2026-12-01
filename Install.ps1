@@ -15,6 +15,7 @@ if (!$SkipTools) {
   if ($OfflineTools) { $npmArgs += '--offline' }
   npm.cmd @npmArgs
   if ($LASTEXITCODE) { throw 'The pinned npm installation failed.' }
+  if (!$OfflineTools) { $null = & (Join-Path $root 'scripts/Install-QwenRuntime.ps1') }
 }
 if (!$SkipEditor) {
   $version = '0.0.79'

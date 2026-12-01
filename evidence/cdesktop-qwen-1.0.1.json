@@ -1,0 +1,197 @@
+{
+  "before": {
+    "label": "before",
+    "port": 43872,
+    "workspace": "466e92fc-3585-4014-a1e8-181189bb6745",
+    "session": "f0b7235f-e2a0-4dce-911a-ed61fc47c0c5",
+    "process": "35e49036-8258-4073-9bcc-8860e312d9d5",
+    "actual_acp_processes": [
+      {
+        "pid": 464,
+        "image": "C:\\Program Files\\nodejs\\node.exe",
+        "ancestors": [
+          464,
+          42692,
+          31192
+        ],
+        "server_pid": 31192,
+        "acp": true
+      },
+      {
+        "pid": 32424,
+        "image": "C:\\Program Files\\nodejs\\node.exe",
+        "ancestors": [
+          32424,
+          464,
+          42692,
+          31192
+        ],
+        "server_pid": 31192,
+        "acp": true
+      },
+      {
+        "pid": 4600,
+        "image": "C:\\Program Files\\nodejs\\node.exe",
+        "ancestors": [
+          4600,
+          32424,
+          464,
+          42692,
+          31192
+        ],
+        "server_pid": 31192,
+        "acp": true
+      }
+    ],
+    "advisory_in_cdesktop_raw_log": true,
+    "message_events": 39,
+    "status": "completed"
+  },
+  "after": {
+    "label": "after",
+    "port": 43872,
+    "workspace": "9b19b06c-8bee-471a-9b68-c5f36d849005",
+    "session": "e79cd90b-c14c-4ccc-8a03-5b6d19f9e4db",
+    "process": "66d20a74-94b1-45fd-a065-fcb8c4e794cb",
+    "actual_acp_processes": [
+      {
+        "pid": 28576,
+        "image": "C:\\Users\\mande\\Documents\\Codex\\2026-11-30\\files-pasted-by-the-user-local\\outputs\\LocalAI-Workbench\\.runtime\\node-v26.12.1-win-x64\\node.exe",
+        "ancestors": [
+          28576,
+          15880,
+          21932
+        ],
+        "server_pid": 21932,
+        "acp": true
+      },
+      {
+        "pid": 4268,
+        "image": "C:\\Users\\mande\\Documents\\Codex\\2026-11-30\\files-pasted-by-the-user-local\\outputs\\LocalAI-Workbench\\.runtime\\node-v26.12.1-win-x64\\node.exe",
+        "ancestors": [
+          4268,
+          28576,
+          15880,
+          21932
+        ],
+        "server_pid": 21932,
+        "acp": true
+      }
+    ],
+    "advisory_in_cdesktop_raw_log": false,
+    "message_events": 45,
+    "status": "completed"
+  },
+  "restart": {
+    "old_server_pid": 31192,
+    "new_server_pid": 21932,
+    "prior_session_reopened": true,
+    "private_sqlite_snapshot_integrity": "ok",
+    "protected_session_count": 9,
+    "port": 43872,
+    "first_restart_failed": "Windows retained the listening socket for the exited PID (WSAEADDRINUSE 10048).",
+    "windows_boot_before": "2026-11-30T21:59:26.5000000Z",
+    "windows_boot_after": "2026-12-01T00:55:36.5000000Z"
+  },
+  "coding_approval_cancel": {
+    "workspace": "441727b6-2af2-4b47-8174-13a6cd38e48f",
+    "session": "f8c75cc8-b8e4-4aad-a679-04fb57bec3aa",
+    "cdesktop_tested_with": "local",
+    "model": "local-qwen",
+    "inference_port": 8080,
+    "frontend": "HTTP 200 HTML",
+    "first_process": "completed",
+    "follow_up_process": "completed",
+    "passed_tests": 6,
+    "unchanged_test_hash": "69911d4758ee0a22284109ba17eb266fc3c31daf20c7bccf3af2e852f9fba7f8",
+    "changed_paths": [
+      " M src/ranges.mjs"
+    ],
+    "structured_tool_calls": 6,
+    "resumed_marker": "RING-6149",
+    "local_prompt_tokens": 41448,
+    "supervised_write": "approved through cdesktop and written",
+    "supervised_write_fixture_note": "An earlier attempt proposed a final newline. The first grader rejected it before approval and the file remained absent. The retest accepts one trailing line ending.",
+    "cancellation": "killed"
+  },
+  "mcp_resume_denial": {
+    "port": 43872,
+    "session": "e7aa4845-6be7-4857-9d2c-aba78aa0f538",
+    "original_process": "4cb62814-7cf8-4233-ad7d-856300ab8979",
+    "resumed_process": "46ab6996-b6d2-4661-babc-37603a772b4d",
+    "mcp_configuration_scope": "temporary user-scoped entry",
+    "mcp_requests": [
+      {
+        "method": "initialize",
+        "name": null
+      },
+      {
+        "method": "notifications/initialized",
+        "name": null
+      },
+      {
+        "method": "prompts/list",
+        "name": null
+      },
+      {
+        "method": "resources/list",
+        "name": null
+      },
+      {
+        "method": "tools/list",
+        "name": null
+      },
+      {
+        "method": "tools/call",
+        "name": "maintenance_marker"
+      },
+      {
+        "method": "initialize",
+        "name": null
+      },
+      {
+        "method": "notifications/initialized",
+        "name": null
+      },
+      {
+        "method": "prompts/list",
+        "name": null
+      },
+      {
+        "method": "resources/list",
+        "name": null
+      },
+      {
+        "method": "tools/list",
+        "name": null
+      },
+      {
+        "method": "initialize",
+        "name": null
+      },
+      {
+        "method": "notifications/initialized",
+        "name": null
+      },
+      {
+        "method": "prompts/list",
+        "name": null
+      },
+      {
+        "method": "resources/list",
+        "name": null
+      },
+      {
+        "method": "tools/list",
+        "name": null
+      }
+    ],
+    "initial_message_chunks": 41,
+    "resumed_marker": "CEDAR-6175-MCP",
+    "denial_with_feedback": "Accepted by the approval endpoint, but the follow-up stalled. It was cancelled and the denied file was absent.",
+    "denied_write_requests": 1,
+    "denied_file_created": false,
+    "denial_without_feedback_finish": "completed",
+    "denial_endpoint_result": "denied"
+  }
+}

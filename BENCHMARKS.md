@@ -1,6 +1,28 @@
 # Benchmarks and verification
 
-November 30, 2026. This report records the AC-powered comparison, its follow-ups, and earlier acceptance results. Detailed measurements are in `evidence`. The harnesses used the same laptop weights and context and supplied their own system instructions and tools. Peak memory figures are system-wide samples that include the models, editor and other apps.
+November 30, 2026. This report records the AC-powered comparison, its follow-ups, and earlier acceptance results. Detailed measurements are in `evidence`. The harnesses used the same laptop weights and context and supplied their own system instructions and tools. System-wide coding memory samples include the models, editor and other apps.
+
+## 1.0.1 Qwen Code runtime comparison
+
+Qwen Code 0.29.1 used the same Windows package, local 9B model, endpoint, tool budget and grading on both runtimes. Each coding trial used a fresh Qwen process and a warmed inference endpoint. The parser ran separately in three fresh processes per runtime, with strict AST initialization and default Wasm tiering.
+
+| Node.js | Median parser peak RSS | Median 30,000 hot classifications | Startup advisory |
+|---|---:|---:|---|
+| 24.21.0 | 1,744.48 MiB | 259.22 ms | Present |
+| 26.12.1 | 261.33 MiB | 232.76 ms | Absent |
+
+All 11 targeted safety classifications agreed. Each process also passed 100 short and 30,000 repeated strict read-only classifications. No shell test input was executed.
+
+| Fixture | Node.js | Wall time | Tests | Min available RAM | Peak system commit | Prompt / generation tokens | Tool errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Interval | 24.21.0 | 61.83 s | 6/6 | 3,173 MiB | 44,281 MiB | 23,620 / 1,778 | 1 |
+| Interval | 26.12.1 | 43.66 s | 6/6 | 3,804 MiB | 43,324 MiB | 22,987 / 1,117 | 1 |
+| Repository | 26.12.1 | 150.47 s, timeout | 12/14 | 4,326 MiB | 43,169 MiB | 21,550 / 5,630 | 4 |
+| Repository | 24.21.0 | 150.44 s, timeout | 7/14 | 3,215 MiB | 44,517 MiB | 23,393 / 5,428 | 4 |
+| Interval | 26.12.1 | 39.23 s | 6/6 | 5,267 MiB | 42,332 MiB | 22,991 / 1,127 | 1 |
+| Interval | 24.21.0 | 37.09 s | 6/6 | 5,300 MiB | 42,286 MiB | 22,926 / 1,007 | 1 |
+
+All six trials peaked at 5,728 MiB of GPU VRAM and kept the test and contract files intact. Each interval trial recorded the intentionally failing baseline test as one tool error. Windows did not consistently report AC online during the first Node 24 interval trial. The later fully AC pair took 37.09 s on Node 24 and 39.23 s on Node 26. These runs establish comparable interval-fixture correctness and a large parser-memory reduction. End-to-end latency varied by trial. [Raw timing, token, memory and tool records](evidence/qwen-node-1.0.1.json)
 
 ## Final hardening and multitasking
 

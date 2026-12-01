@@ -38,3 +38,10 @@ Machine-readable evidence lives in `evidence`. Raw agent transcripts, model logs
 | Release freeze | Tagged `v1.0.0` and verified a fresh clone of the recovery bundle. The installation keeps the existing low-memory profile and binaries. The harder harness fixture and remaining physical per-model coverage are recorded in the acceptance matrix. |
 
 [Requirement-level acceptance](ACCEPTANCE.md)
+
+## 1.0.1 Node.js maintenance
+
+- Traced cdesktop Qwen ACP before and after the change. The live process moved from system Node 24.21.0 to the checked Windows x64 Node 26.12.1 binary under Workbench. The previously reproduced startup advisory disappeared.
+- Repeated strict shell safety and memory checks, four interval coding trials, and two timed repository trials. All interval grades passed. Both repository trials timed out. [Benchmarks](BENCHMARKS.md)
+- Recovered cdesktop on port 43872 after an approved Windows restart. Verified the old session, live streaming, coding, session resumption, approved and denied writes, cancellation, and loopback MCP on disposable fixtures. [Integration evidence](evidence/cdesktop-qwen-1.0.1.json)
+- Tagged the maintenance source, verified an isolated checkout and offline runtime install, and retained the complete 1.0.0 rollback backup. [Release notes](RELEASE-1.0.1.md)

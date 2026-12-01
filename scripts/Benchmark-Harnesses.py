@@ -85,7 +85,8 @@ def arguments(name, modules, state, port, model, context, qwen_lean, task=TASK):
             'modelProviders': {'openai': [{'id': model, 'baseUrl': endpoint, 'envKey': 'WORKBENCH_LOOPBACK_KEY',
                                           'generationConfig': {'contextWindowSize': context, 'maxTokens': 8192}}]},
         })
-        command = ['node', str(modules / '@qwen-code/qwen-code/cli-entry.js'), '--model', model,
+        node = RUNTIME / 'node-v26.12.1-win-x64/node.exe'
+        command = [str(node), str(modules / '@qwen-code/qwen-code/cli-entry.js'), '--model', model,
                    '--approval-mode', 'yolo', '--max-tool-calls', '25', '--output-format', 'stream-json', '-p', task]
         if qwen_lean:
             command += ['--core-tools', 'read_file', 'grep_search', 'glob', 'list_directory',

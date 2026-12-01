@@ -9,7 +9,6 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $runtime = Join-Path $root '.runtime'
 & (Join-Path $root 'scripts/Initialize-Profiles.ps1') -Root $root
-$qwen = Join-Path $runtime 'tools/node_modules/.bin/qwen.cmd'
 $env:QWEN_HOME = Join-Path $runtime 'qwen'
 $env:WORKBENCH_LOOPBACK_KEY = 'local-loopback'
 $env:PATH = (Join-Path $runtime 'tools/node_modules/.bin') + ';' + $env:PATH
@@ -19,6 +18,16 @@ if (!(Test-Path -LiteralPath $configPath)) { $configPath = Join-Path $root 'prof
 $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
 $model = if ($Inference -eq 'A100') { $config.services.a100.model_id } else { $config.services.reasoning.model_id }
 if ($Project) { Set-Location -LiteralPath $Project }
+if ($App -in 'Qwen', 'QwenDesktop') {
+  $qwenNode = Join-Path $runtime 'node-v26.12.1-win-x64/node.exe'
+  $qwenEntry = Join-Path $runtime 'tools/node_modules/@qwen-code/qwen-code/cli-entry.js'
+  if (!(Test-Path -LiteralPath $qwenNode -PathType Leaf)) {
+    throw 'Qwen Code requires the isolated runtime. Run scripts/Install-QwenRuntime.ps1.'
+  }
+  if (!(Test-Path -LiteralPath $qwenEntry -PathType Leaf)) {
+    throw 'The pinned Qwen Code package is missing. Run Install.ps1.'
+  }
+}
 
 switch ($App) {
   'Manager' {
@@ -35,10 +44,10 @@ switch ($App) {
     $pi = Join-Path $runtime 'tools/node_modules/.bin/pi.cmd'
     & $pi --offline --provider $provider --model $model
   }
-  'Qwen' { & $qwen --model $model --approval-mode default }
+  'Qwen' { & $qwenNode $qwenEntry --model $model --approval-mode default }
   'QwenDesktop' {
     # The official Qwen Code web shell owns the same sessions and permissions.
-    & $qwen serve --hostname 127.0.0.1 --port 43871 --open-with-auth
+    & $qwenNode $qwenEntry serve --hostname 127.0.0.1 --port 43871 --open-with-auth
   }
   'Editor' {
     $editorArgs = @('--user-data-dir', (Join-Path $runtime 'editor-user'),
@@ -47,6 +56,8 @@ switch ($App) {
     & code.cmd @editorArgs
   }
   'Cdesktop' {
+    # Shadow only the Qwen shim in this process and its children.
+    $env:PATH = (Join-Path $root 'scripts/qwen-runtime') + ';' + $env:PATH
     $server = Join-Path $runtime 'cdesktop/server.exe'
     if (!(Test-Path -LiteralPath $server)) { throw 'The patched cdesktop build is missing. Run scripts/Build-Cdesktop.ps1.' }
     $env:CDT_DATA_DIR = Join-Path $runtime 'cdesktop-data'

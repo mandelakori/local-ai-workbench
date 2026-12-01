@@ -2,6 +2,21 @@
 
 November 30, 2026. This matrix describes the Windows installation and disposable acceptance fixtures. [Benchmarks and raw evidence](BENCHMARKS.md) · [Installation and recovery](README.md) · [Inventory and pins](INVENTORY.md)
 
+## 1.0.1 maintenance
+
+| Requirement | Status | Acceptance evidence |
+|---|---|---|
+| Exact cdesktop Qwen runtime and advisory | Passed | Windows process ancestry showed the system Node 24.21.0 binary before the update and the isolated 26.12.1 binary afterward. A fresh ACP turn contained no advisory. [cdesktop evidence](evidence/cdesktop-qwen-1.0.1.json) |
+| Isolated official runtime and shell safety | Passed | Verified the publisher ZIP and executable hashes. The same Qwen parser initialized explicitly on both runtimes with default Wasm tiering. All targeted classifications agreed. The system Node executable, Qwen package, and installed cdesktop binary retained their hashes. [Runtime evidence](evidence/qwen-node-1.0.1.json) |
+| Qwen memory and coding comparison | Passed | Median parser peak RSS dropped from 1,744.48 MiB to 261.33 MiB. Both runtimes passed both 6-test interval trials. The first Node 24 trial had incomplete AC coverage. [Benchmarks](BENCHMARKS.md) |
+| Harder repository fixture completion | Failed | Both runtimes hit the 150-second cap. The final grades were 7/14 on Node 24 and 12/14 on Node 26. |
+| cdesktop streaming, permissions and session resumption | Passed | cdesktop streamed actual local inference, completed the interval task, resumed the saved marker, waited for write approval, denied a separate write, and cancelled a running turn. [cdesktop evidence](evidence/cdesktop-qwen-1.0.1.json) |
+| cdesktop denial with optional feedback | Failed | The approval endpoint accepted a denial containing feedback, and the file remained absent. The turn stalled and was cancelled. Deny without feedback completed with the file absent. [cdesktop evidence](evidence/cdesktop-qwen-1.0.1.json) |
+| cdesktop MCP | Passed | Used a temporary user-scoped stdio fixture to verify initialization, tool discovery and an actual tool call. A fresh project-scoped fixture was not registered automatically in this ACP test. Qwen settings matched their original bytes after testing. [cdesktop evidence](evidence/cdesktop-qwen-1.0.1.json) |
+| Recovery and rollback | Passed | Reopened the pre-update cdesktop session on port 43872 after an approved restart. The base backup and annotated `v1.0.0` tag remain recoverable. The 1.0.1 bundle restored its tagged checkout and official Node ZIP in isolation. [Maintenance recovery](RELEASE-1.0.1.md) |
+
+## 1.0.0 baseline
+
 | Requirement | Status | Acceptance evidence |
 |---|---|---|
 | Preserve installed components and mechanical designs | Passed | Kept the running cdesktop build and existing inference weights. The native CAD test guarded document identity before every edit and confined save and export paths to its scratch directory. |

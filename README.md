@@ -1,4 +1,4 @@
-# Local AI Workbench 1.0.0 for Windows
+# Local AI Workbench 1.0.1 for Windows
 
 The workbench reuses the installed llama.cpp runtime and GGUF files. Local inference and the Pi and Qwen Code launchers use loopback endpoints and need no paid AI account. The optional A100 profile connects to the existing Lambda instance through Windows OpenSSH.
 
@@ -41,6 +41,8 @@ Copy `profiles.json` to `profiles.local.json` for your own context, offload, pro
 ## Install or recover
 
 Open PowerShell 7 in this directory and run `pwsh -File .\Install.ps1`. It installs from `tools/package-lock.json`, verifies the llama.vscode VSIX hash, configures the isolated profile and creates per-user Start menu shortcuts. It reuses the already installed Python and C++ extension binaries. The initial installation requires registry access to obtain packages. Day-to-day shortcuts use built-in Windows PowerShell. Startup at login is optional with `-StartAtLogin`.
+
+Qwen Code uses a checksum-verified Node.js 26.12.1 Windows x64 runtime under `.runtime\node-v26.12.1-win-x64`. A normal online install provisions it. For an existing installation or an offline restore, run `powershell.exe -NoProfile -File .\scripts\Install-QwenRuntime.ps1`, adding `-Archive <path-to-node-zip>` to use a local official archive. Finish active Qwen turns and restart the Workbench cdesktop backend to pick up the new launcher environment. [Maintenance release and rollback](RELEASE-1.0.1.md)
 
 The patched cdesktop source is in `patches/cdesktop-qwen.patch`. Run `scripts/Build-Cdesktop.ps1` with the Windows MSVC C++ build tools, Node 24, the pinned Rust nightly `nightly-2025-12-04`, and libclang on `LIBCLANG_PATH`. `-CargoBin`, `-RustupHome`, and `-LibClangPath` accept portable installations. `-BootstrapToolchain` installs the pinned Rust nightly and libclang 18.1.1 in the build directory using the official Rust installer and uv. The script builds Git revision `75bd015e88f9797d785c9fabcfca03c7151fd5cc` using its lockfiles and creates the Start menu shortcut. Keep the Cargo cache path short on Windows.
 
@@ -90,5 +92,6 @@ The pinned llama.cpp router passed preset discovery, load, FIM and unload on a d
 - [Frozen 9B checkpoint and inference settings](INFERENCE-1.0.0.md)
 - [Real Windows reboot validation](evidence/reboot-1.0.0.json)
 - [Physical tray and endpoint validation](evidence/tray-1.0.0.json)
+- [Qwen Code Node.js maintenance release](RELEASE-1.0.1.md)
 
 Upstream documentation. [cdesktop](https://github.com/cdesktop-ai/cdesktop) · [Qwen Code ACP and daemon](https://github.com/QwenLM/qwen-code/blob/main/docs/users/qwen-serve.md) · [Pi](https://github.com/earendil-works/pi) · [llama.vscode](https://github.com/ggml-org/llama.vscode)

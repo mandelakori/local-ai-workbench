@@ -20,7 +20,8 @@ class Acp:
         env = os.environ.copy()
         env.update(QWEN_HOME=str(RUNTIME / 'qwen'), WORKBENCH_LOOPBACK_KEY='local-loopback', DO_NOT_TRACK='1')
         self.err = (state / 'stderr.log').open('ab')
-        self.child = subprocess.Popen(['node', str(RUNTIME / 'tools/node_modules/@qwen-code/qwen-code/cli-entry.js'),
+        node = RUNTIME / 'node-v26.12.1-win-x64/node.exe'
+        self.child = subprocess.Popen([str(node), str(RUNTIME / 'tools/node_modules/@qwen-code/qwen-code/cli-entry.js'),
                                        '--model', model, '--approval-mode', 'default', '--acp'],
                                       env=env, cwd=state, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                       stderr=self.err, encoding='utf-8')
