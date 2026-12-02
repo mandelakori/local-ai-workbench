@@ -388,7 +388,7 @@ def tray_entries(manager, latest, send, window_actions, defaults):
 
 def window(manager, auto_start, logs, tray_name):
     import tkinter as tk
-    from tkinter import ttk
+    from tkinter import messagebox, ttk
     from manager_tray import Tray
 
     root = tk.Tk()
@@ -406,6 +406,20 @@ def window(manager, auto_start, logs, tray_name):
     def send(action, names):
         manager.commands.put((action, names))
 
+    def open_app(app):
+        powershell = Path(os.environ['SystemRoot']) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
+        try:
+            with (logs / 'application-launch.log').open('ab') as output:
+                launcher = subprocess.Popen(
+                    [str(powershell), '-NoProfile', '-File', str(ROOT / 'Open-Workbench.ps1'),
+                     '-App', app, '-ShowErrors'], cwd=ROOT, stdin=subprocess.DEVNULL,
+                    stdout=output, stderr=subprocess.STDOUT, creationflags=HIDDEN,
+                )
+            LOG.info('Opened %s launcher with PID %s', app, launcher.pid)
+        except OSError as exc:
+            LOG.exception('Could not open %s', app)
+            messagebox.showerror('Local AI Workbench', str(exc))
+
     for row, (name, service) in enumerate(manager.services.items(), 1):
         labels[name] = ttk.Label(frame)
         labels[name].grid(row=row * 2, column=0, sticky='w')
@@ -419,6 +433,10 @@ def window(manager, auto_start, logs, tray_name):
     ttk.Button(controls, text='Stop All', command=lambda: send('stop', list(status))).pack(side='left', padx=8)
     ttk.Button(controls, text='Logs', command=lambda: os.startfile(logs)).pack(side='left')
     ttk.Button(controls, text='Exit', command=root.destroy).pack(side='left', padx=8)
+    apps = ttk.Frame(frame)
+    apps.grid(row=2 * len(status) + 5, column=0, columnspan=5, sticky='w', pady=(9, 0))
+    ttk.Button(apps, text='Open Coding UI', command=lambda: open_app('Cdesktop')).pack(side='left')
+    ttk.Button(apps, text='Open VS Code', command=lambda: open_app('Editor')).pack(side='left', padx=8)
     frame.columnconfigure(0, weight=1)
     mode = tk.StringVar(value=manager.inference_profile)
     mode_status = ttk.Label(frame)
@@ -490,6 +508,7 @@ def main():
     default_config = ROOT / 'profiles.local.json'
     parser.add_argument('--config', type=Path, default=default_config if default_config.is_file() else ROOT / 'profiles.json')
     parser.add_argument('--auto-start', action='store_true')
+    parser.add_argument('--continue-compat', action='store_true')
     options = parser.parse_args()
     config = profiles(options.config)
     RUNTIME.mkdir(exist_ok=True)
@@ -515,6 +534,7 @@ def main():
         handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s'))
         LOG.addHandler(handler)
         LOG.setLevel(logging.INFO)
+        LOG.info('Workbench manager PID %s, parent PID %s, install %s', os.getpid(), os.getppid(), ROOT)
         preferences = RUNTIME / 'manager-preferences.json'
         selected = None
         try:
@@ -524,7 +544,9 @@ def main():
             LOG.warning('Invalid inference preference; using the performance profile.')
         manager = Manager(config, RUNTIME, selected)
         thread = threading.Thread(target=manager.run)
-        with (RUNTIME / 'manager-fault.log').open('a', encoding='utf-8') as faults:
+        from continue_port import continue_port
+        with continue_port(options.continue_compat, int(config['services']['autocomplete']['port'])), \
+                (RUNTIME / 'manager-fault.log').open('a', encoding='utf-8') as faults:
             faulthandler.enable(faults)
             thread.start()
             try:

@@ -45,3 +45,11 @@ Machine-readable evidence lives in `evidence`. Raw agent transcripts, model logs
 - Repeated strict shell safety and memory checks, four interval coding trials, and two timed repository trials. All interval grades passed. Both repository trials timed out. [Benchmarks](BENCHMARKS.md)
 - Recovered cdesktop on port 43872 after an approved Windows restart. Verified the old session, live streaming, coding, session resumption, approved and denied writes, cancellation, and loopback MCP on disposable fixtures. [Integration evidence](evidence/cdesktop-qwen-1.0.1.json)
 - Tagged the maintenance source, verified an isolated checkout and offline runtime install, and retained the complete 1.0.0 rollback backup. [Release notes](RELEASE-1.0.1.md)
+
+## Standalone Windows and Continue, December 2
+
+- Migrated the working v1.0.1 software and session data to the per-user AppData installation. Desktop Explorer opened the **Local AI Workbench** shortcut. The manager registered its Windows notification icon and kept the same process and two owned helper listeners through a close and reopen.
+- Opened cdesktop from the manager in the Windows browser. A Qwen Code ACP turn on the laptop completed with 35 message events from the standalone Node.js 26.12.1 runtime. [cdesktop receipt](evidence/standalone-cdesktop-turn.json)
+- Reused the existing AISAK Local Continue profile. Chat, accepted Tab completion and a reviewed inline edit passed in the actual VS Code UI. The two Continue configuration files and the VS Code profile settings retained their hashes. The default autocomplete route on 8081 passed streaming while sharing the existing 8083 helper.
+- Verified local model sources and compared the standard 9B with Heretic v2 and HauhauCS Aggressive. Both fit in the RTX 5070's VRAM. Each tied the baseline at 2/4 strict checks. The original 35B listener was restored. [Model evidence](MODEL-COMPARISON.md)
+- Left Windows running. A reboot with Codex fully closed, notification-area activation on the standalone installation, and service survival across Codex exit remain pending. [Acceptance](ACCEPTANCE.md#standalone-windows-use-and-continue-december-2) · [Standalone procedure](STANDALONE.md#verify-from-a-fresh-windows-session)

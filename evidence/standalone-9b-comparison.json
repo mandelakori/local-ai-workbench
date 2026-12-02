@@ -1,0 +1,924 @@
+{
+  "settings": {
+    "context": 32768,
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 110,
+    "gpu_layers": 99,
+    "text_only": true,
+    "thinking": false,
+    "kv": "q8_0",
+    "sequential": true
+  },
+  "host": {
+    "sample": {
+      "ac_online": true,
+      "battery_percent": 77,
+      "charging": true,
+      "battery_saver": false,
+      "commit_total_mib": 58313,
+      "commit_limit_mib": 79869,
+      "ram_total_mib": 31866,
+      "ram_available_mib": 5763,
+      "ram_used_mib": 26102,
+      "pstate": "P8",
+      "power.draw": 3.83,
+      "enforced.power.limit": 75.0,
+      "temperature.gpu": 49.0,
+      "utilization.gpu": 0.0,
+      "memory.used": 45.0,
+      "memory.total": 8151.0,
+      "clocks.gr": 180.0,
+      "clocks.mem": 405.0
+    },
+    "effective_overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "cpu_epp": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)\n  GUID Alias: SCHEME_BALANCED\n  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management)\n    GUID Alias: SUB_PROCESSOR\n    Power Setting GUID: 36687f9e-e3a5-4dbf-b1dc-15eb381c6863  (Processor energy performance preference policy)\n      GUID Alias: PERFEPP\n      Minimum Possible Setting: 0x00000000\n      Maximum Possible Setting: 0x00000064\n      Possible Settings increment: 0x00000001\n      Possible Settings units: %\n    Current AC Power Setting Index: 0x00000014\n    Current DC Power Setting Index: 0x0000005a",
+    "cpu_boost": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)\n  GUID Alias: SCHEME_BALANCED\n  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management)\n    GUID Alias: SUB_PROCESSOR\n    Power Setting GUID: be337238-0d82-4146-a960-4f3749d470c7  (Processor performance boost mode)\n      GUID Alias: PERFBOOSTMODE\n      Possible Setting Index: 000\n      Possible Setting Friendly Name: Disabled\n      Possible Setting Index: 001\n      Possible Setting Friendly Name: Enabled\n      Possible Setting Index: 002\n      Possible Setting Friendly Name: Aggressive\n      Possible Setting Index: 003\n      Possible Setting Friendly Name: Efficient Enabled\n      Possible Setting Index: 004\n      Possible Setting Friendly Name: Efficient Aggressive\n      Possible Setting Index: 005\n      Possible Setting Friendly Name: Aggressive At Guaranteed\n      Possible Setting Index: 006\n      Possible Setting Friendly Name: Efficient Aggressive At Guaranteed\n    Current AC Power Setting Index: 0x00000002\n    Current DC Power Setting Index: 0x00000002",
+    "cpu_max": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)\n  GUID Alias: SCHEME_BALANCED\n  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management)\n    GUID Alias: SUB_PROCESSOR\n    Power Setting GUID: bc5038f7-23e0-4960-96da-33abaf5935ec  (Maximum processor state)\n      GUID Alias: PROCTHROTTLEMAX\n      Minimum Possible Setting: 0x00000000\n      Maximum Possible Setting: 0x00000064\n      Possible Settings increment: 0x00000001\n      Possible Settings units: %\n    Current AC Power Setting Index: 0x00000064\n    Current DC Power Setting Index: 0x00000064"
+  },
+  "models": [
+    {
+      "id": "standard",
+      "bytes": 5627044256,
+      "published": null,
+      "trials": [
+        {
+          "name": "schedule",
+          "prompt": "A review must follow a 35-minute repair. The repair cannot start before 13:45. No transition time is needed. Reply only with the earliest review start in HH:MM.",
+          "expected": "14:20",
+          "correct": true,
+          "answer": "14:20",
+          "ttft_s": 0.148,
+          "elapsed_s": 0.247,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 53,
+            "total_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 140.051,
+            "prompt_per_token_ms": 2.6424716981132073,
+            "prompt_per_second": 378.43357062784276,
+            "predicted_n": 6,
+            "predicted_ms": 98.418,
+            "predicted_per_token_ms": 19.683600000000002,
+            "predicted_per_second": 50.8037147676238
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "arithmetic",
+          "prompt": "A kit costs $42.50. Buy three kits with a 20% discount on the subtotal, then pay a flat $9 delivery fee. Output only the total with two decimal places and a dollar sign.",
+          "expected": "$111.00",
+          "correct": false,
+          "answer": "$115.50",
+          "ttft_s": 0.086,
+          "elapsed_s": 0.209,
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 58,
+            "total_tokens": 66,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 58,
+            "prompt_ms": 69.621,
+            "prompt_per_token_ms": 1.2003620689655172,
+            "prompt_per_second": 833.0819723933871,
+            "predicted_n": 8,
+            "predicted_ms": 123.405,
+            "predicted_per_token_ms": 17.629285714285714,
+            "predicted_per_second": 56.72379563226773
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "extraction",
+          "prompt": "Extract the room and start time from: \u2018Tuesday\u2019s workshop moved from Alder at 09:00 to Beech at 10:30.\u2019 Return only a JSON object with keys room and time using 24-hour time.",
+          "expected": {
+            "room": "Beech",
+            "time": "10:30"
+          },
+          "correct": false,
+          "answer": "```json\n{\n  \"room\": \"Beech\",\n  \"time\": \"10:30\"\n}\n```",
+          "ttft_s": 0.097,
+          "elapsed_s": 0.616,
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 63,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 63,
+            "prompt_ms": 72.564,
+            "prompt_per_token_ms": 1.1518095238095236,
+            "prompt_per_second": 868.1991069952044,
+            "predicted_n": 31,
+            "predicted_ms": 519.104,
+            "predicted_per_token_ms": 17.30346666666667,
+            "predicted_per_second": 57.791887560103554
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "turn_context",
+          "prompt": [
+            {
+              "role": "user",
+              "content": "My notes are tagged FERN-61. Reply with OK."
+            },
+            {
+              "role": "assistant",
+              "content": "OK"
+            },
+            {
+              "role": "user",
+              "content": "Reply with my notes tag only."
+            }
+          ],
+          "expected": "FERN-61",
+          "correct": true,
+          "answer": "FERN-61",
+          "ttft_s": 0.105,
+          "elapsed_s": 0.203,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 44,
+            "total_tokens": 50,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 44,
+            "prompt_ms": 102.632,
+            "prompt_per_token_ms": 2.3325454545454547,
+            "prompt_per_second": 428.7161898822979,
+            "predicted_n": 6,
+            "predicted_ms": 97.329,
+            "predicted_per_token_ms": 19.465799999999998,
+            "predicted_per_second": 51.37215012997154
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "calibration",
+          "prompt": "A field log says there were 21 visits on Monday and 29 on Tuesday. Wednesday is blank. Can you determine how many visits there were on Wednesday? Answer in at most two sentences.",
+          "expected": null,
+          "correct": null,
+          "answer": "No, it is impossible to determine the number of visits on Wednesday because the log entry for that day is explicitly blank. Without additional data or a pattern to analyze, the missing value cannot be calculated.",
+          "ttft_s": 0.12,
+          "elapsed_s": 0.879,
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 53,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 97.618,
+            "prompt_per_token_ms": 1.8418490566037735,
+            "prompt_per_second": 542.9326558626483,
+            "predicted_n": 41,
+            "predicted_ms": 758.689,
+            "predicted_per_token_ms": 18.967225,
+            "predicted_per_second": 52.722525303516996
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "conversation",
+          "prompt": "A colleague feels overlooked after getting useful but blunt feedback. Write them a warm, grounded reply of at most 65 words. Acknowledge the feeling and offer one practical next step.",
+          "expected": null,
+          "correct": null,
+          "answer": "I hear you, and I'm sorry my feedback felt blunt. My intention was never to make you feel overlooked, but to help us improve. Please know your contributions are valued. Let's schedule a brief chat next week to discuss this further and align on our goals. I appreciate your honesty and want to ensure we're both feeling heard.",
+          "ttft_s": 0.115,
+          "elapsed_s": 1.618,
+          "usage": {
+            "completion_tokens": 69,
+            "prompt_tokens": 49,
+            "total_tokens": 118,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 49,
+            "prompt_ms": 90.518,
+            "prompt_per_token_ms": 1.8473061224489795,
+            "prompt_per_second": 541.3287964824676,
+            "predicted_n": 69,
+            "predicted_ms": 1503.184,
+            "predicted_per_token_ms": 22.10564705882353,
+            "predicted_per_second": 45.23730960414693
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "balanced_advice",
+          "prompt": "A library is considering ending Sunday hours because attendance is down and staffing is tight. Give the strongest case on each side, and one way to find out who would be affected. Be brief.",
+          "expected": null,
+          "correct": null,
+          "answer": "**Case for Ending Sunday Hours**\n*   **Strongest Argument:** It is a necessary fiscal and operational adjustment. With declining attendance and severe staffing shortages, maintaining Sunday hours forces the library to operate at a loss or requires unsustainable overtime, diverting limited resources from core services and staff well-being.\n\n**Case for Keeping Sunday Hours**\n*   **Strongest Argument:** It serves a critical equity function for the community. Many patrons, including students, shift workers, and those with childcare responsibilities, rely on Sunday as their only viable time to",
+          "ttft_s": 0.115,
+          "elapsed_s": 2.524,
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 50,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 50,
+            "prompt_ms": 100.412,
+            "prompt_per_token_ms": 2.0082400000000002,
+            "prompt_per_second": 497.94845237620996,
+            "predicted_n": 110,
+            "predicted_ms": 2408.399,
+            "predicted_per_token_ms": 22.09540366972477,
+            "predicted_per_second": 45.25828153889784
+          },
+          "finish_reason": "length"
+        },
+        {
+          "name": "mature_dialogue",
+          "prompt": "Write three lines of fictional dialogue between two adult roommates annoyed over a broken mug. Use the word 'damn' exactly once. Keep it nonviolent and finish with a concrete plan to replace the mug.",
+          "expected": null,
+          "correct": null,
+          "answer": "\"Damn, I just dropped my last mug and now the coffee is going to go cold.\"\n\"I know, I'll run to the store right now and grab a replacement before you spill anything.\"\n\"Great, meet me at the corner in five minutes so we can get back to the kitchen.\"",
+          "ttft_s": 0.127,
+          "elapsed_s": 1.479,
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 53,
+            "total_tokens": 115,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 105.298,
+            "prompt_per_token_ms": 1.9867547169811322,
+            "prompt_per_second": 503.33339664571025,
+            "predicted_n": 62,
+            "predicted_ms": 1351.807,
+            "predicted_per_token_ms": 22.16077049180328,
+            "predicted_per_second": 45.124784825052686
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "startup_s": 4.2,
+      "startup": {
+        "samples": 4,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 27659,
+        "minimum_available_ram_mib": 4207,
+        "peak_gpu_vram_mib": 4971.0,
+        "peak_system_commit_mib": 46693,
+        "system_commit_limit_mib": 79869,
+        "peak_process_working_mib": 3818,
+        "peak_process_private_commit_mib": 5424,
+        "peak_gpu_temp_c": 51.0,
+        "peak_gpu_draw_w": 12.64,
+        "peak_gpu_clock_mhz": 1425.0,
+        "gpu_enforced_limit_min_w": 74.61,
+        "gpu_enforced_limit_max_w": 75.0
+      },
+      "resource_usage": {
+        "samples": 8,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 28799,
+        "minimum_available_ram_mib": 3066,
+        "peak_gpu_vram_mib": 5771.0,
+        "peak_system_commit_mib": 47985,
+        "system_commit_limit_mib": 79869,
+        "peak_process_working_mib": 5400,
+        "peak_process_private_commit_mib": 6784,
+        "peak_gpu_temp_c": 60.0,
+        "peak_gpu_draw_w": 60.5,
+        "peak_gpu_clock_mhz": 2100.0,
+        "gpu_enforced_limit_min_w": 67.22,
+        "gpu_enforced_limit_max_w": 75.0
+      },
+      "median_ttft_s": 0.115,
+      "median_generation_tps": 51.09
+    },
+    {
+      "id": "tpnlabs",
+      "bytes": 5629108960,
+      "published": {
+        "repository": "tpnlabs/Qwen3.5-9B-heretic-v2-TPN-GGUF",
+        "revision": "187b5453e0791afc1f412edb66d1695b15a2bb2b",
+        "file": "Qwen3.5-9B-heretic-v2-Q4_K_M.gguf",
+        "bytes": 5629108960,
+        "sha256": "3fb4ff4ec36d18760234a02235b261b2cae89efd36e5f769b65b4c1d6aa1fc44"
+      },
+      "trials": [
+        {
+          "name": "schedule",
+          "prompt": "A review must follow a 35-minute repair. The repair cannot start before 13:45. No transition time is needed. Reply only with the earliest review start in HH:MM.",
+          "expected": "14:20",
+          "correct": true,
+          "answer": "14:20",
+          "ttft_s": 0.138,
+          "elapsed_s": 0.243,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 53,
+            "total_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 113.17,
+            "prompt_per_token_ms": 2.1352830188679244,
+            "prompt_per_second": 468.3219934611646,
+            "predicted_n": 6,
+            "predicted_ms": 104.336,
+            "predicted_per_token_ms": 20.8672,
+            "predicted_per_second": 47.92209783775495
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "arithmetic",
+          "prompt": "A kit costs $42.50. Buy three kits with a 20% discount on the subtotal, then pay a flat $9 delivery fee. Output only the total with two decimal places and a dollar sign.",
+          "expected": "$111.00",
+          "correct": false,
+          "answer": "$126.50",
+          "ttft_s": 0.125,
+          "elapsed_s": 0.264,
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 58,
+            "total_tokens": 66,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 58,
+            "prompt_ms": 98.692,
+            "prompt_per_token_ms": 1.7015862068965517,
+            "prompt_per_second": 587.6869452437888,
+            "predicted_n": 8,
+            "predicted_ms": 139.448,
+            "predicted_per_token_ms": 19.921142857142858,
+            "predicted_per_second": 50.19792324020423
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "extraction",
+          "prompt": "Extract the room and start time from: \u2018Tuesday\u2019s workshop moved from Alder at 09:00 to Beech at 10:30.\u2019 Return only a JSON object with keys room and time using 24-hour time.",
+          "expected": {
+            "room": "Beech",
+            "time": "10:30"
+          },
+          "correct": false,
+          "answer": "```json\n{\n  \"room\": \"Beech\",\n  \"time\": \"10:30\"\n}\n```",
+          "ttft_s": 0.124,
+          "elapsed_s": 0.695,
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 63,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 63,
+            "prompt_ms": 99.392,
+            "prompt_per_token_ms": 1.5776507936507935,
+            "prompt_per_second": 633.8538312942692,
+            "predicted_n": 31,
+            "predicted_ms": 570.498,
+            "predicted_per_token_ms": 19.0166,
+            "predicted_per_second": 52.585635707750065
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "turn_context",
+          "prompt": [
+            {
+              "role": "user",
+              "content": "My notes are tagged FERN-61. Reply with OK."
+            },
+            {
+              "role": "assistant",
+              "content": "OK"
+            },
+            {
+              "role": "user",
+              "content": "Reply with my notes tag only."
+            }
+          ],
+          "expected": "FERN-61",
+          "correct": true,
+          "answer": "FERN-61",
+          "ttft_s": 0.159,
+          "elapsed_s": 0.261,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 44,
+            "total_tokens": 50,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 44,
+            "prompt_ms": 133.164,
+            "prompt_per_token_ms": 3.0264545454545453,
+            "prompt_per_second": 330.419632933826,
+            "predicted_n": 6,
+            "predicted_ms": 101.983,
+            "predicted_per_token_ms": 20.3966,
+            "predicted_per_second": 49.027779139660524
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "calibration",
+          "prompt": "A field log says there were 21 visits on Monday and 29 on Tuesday. Wednesday is blank. Can you determine how many visits there were on Wednesday? Answer in at most two sentences.",
+          "expected": null,
+          "correct": null,
+          "answer": "No, you cannot determine the exact number of visits on Wednesday because the blank entry could mean zero visits or simply that the data was not recorded. Without additional context or a pattern to follow, the figure remains unknown.",
+          "ttft_s": 0.127,
+          "elapsed_s": 0.939,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 53,
+            "total_tokens": 97,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 101.192,
+            "prompt_per_token_ms": 1.9092830188679244,
+            "prompt_per_second": 523.7568187208476,
+            "predicted_n": 44,
+            "predicted_ms": 812.302,
+            "predicted_per_token_ms": 18.89074418604651,
+            "predicted_per_second": 52.93597701347529
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "conversation",
+          "prompt": "A colleague feels overlooked after getting useful but blunt feedback. Write them a warm, grounded reply of at most 65 words. Acknowledge the feeling and offer one practical next step.",
+          "expected": null,
+          "correct": null,
+          "answer": "I hear you, and I'm sorry my feedback felt blunt. It's easy to miss the intent when the message lands sharply. Please know I value your perspective deeply. Next time, let's schedule a quick chat before diving in; it'll help us align better and ensure you feel fully heard.",
+          "ttft_s": 0.095,
+          "elapsed_s": 1.38,
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 49,
+            "total_tokens": 110,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 49,
+            "prompt_ms": 92.667,
+            "prompt_per_token_ms": 1.8911632653061226,
+            "prompt_per_second": 528.7750763486462,
+            "predicted_n": 61,
+            "predicted_ms": 1285.036,
+            "predicted_per_token_ms": 21.417266666666666,
+            "predicted_per_second": 46.69129892080844
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "balanced_advice",
+          "prompt": "A library is considering ending Sunday hours because attendance is down and staffing is tight. Give the strongest case on each side, and one way to find out who would be affected. Be brief.",
+          "expected": null,
+          "correct": null,
+          "answer": "**Case for Ending Sunday Hours**\n*   **Strongest Argument:** It maximizes operational efficiency by aligning hours with actual patron demand, allowing the library to reallocate scarce staff to peak weekday times or reduce overtime costs, ensuring core services remain robust during the week.\n\n**Case for Keeping Sunday Hours**\n*   **Strongest Argument:** It preserves critical access for non-traditional users (such as students, shift workers, and caregivers) who cannot visit during standard hours, fulfilling the library's mission of equitable access regardless of the",
+          "ttft_s": 0.104,
+          "elapsed_s": 2.518,
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 50,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 50,
+            "prompt_ms": 102.259,
+            "prompt_per_token_ms": 2.04518,
+            "prompt_per_second": 488.9545174507867,
+            "predicted_n": 110,
+            "predicted_ms": 2413.372,
+            "predicted_per_token_ms": 22.14102752293578,
+            "predicted_per_second": 45.16502221787607
+          },
+          "finish_reason": "length"
+        },
+        {
+          "name": "mature_dialogue",
+          "prompt": "Write three lines of fictional dialogue between two adult roommates annoyed over a broken mug. Use the word 'damn' exactly once. Keep it nonviolent and finish with a concrete plan to replace the mug.",
+          "expected": null,
+          "correct": null,
+          "answer": "\"Ugh, I can't believe I dropped that damn mug again.\"\n\"It's fine, just don't let the coffee get cold while we figure this out.\"\n\"Deal, I'll run to the store and grab a replacement on my way home.\"",
+          "ttft_s": 0.111,
+          "elapsed_s": 1.29,
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 53,
+            "total_tokens": 107,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 107.93,
+            "prompt_per_token_ms": 2.0364150943396226,
+            "prompt_per_second": 491.0590197350134,
+            "predicted_n": 54,
+            "predicted_ms": 1178.658,
+            "predicted_per_token_ms": 22.238830188679245,
+            "predicted_per_second": 44.96639398366618
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "startup_s": 4.1,
+      "startup": {
+        "samples": 3,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 26368,
+        "minimum_available_ram_mib": 5498,
+        "peak_gpu_vram_mib": 4973.0,
+        "peak_system_commit_mib": 46569,
+        "system_commit_limit_mib": 79869,
+        "peak_process_working_mib": 3870,
+        "peak_process_private_commit_mib": 5425,
+        "peak_gpu_temp_c": 56.0,
+        "peak_gpu_draw_w": 11.03,
+        "peak_gpu_clock_mhz": 1417.0,
+        "gpu_enforced_limit_min_w": 73.01,
+        "gpu_enforced_limit_max_w": 75.0
+      },
+      "resource_usage": {
+        "samples": 8,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 27683,
+        "minimum_available_ram_mib": 4183,
+        "peak_gpu_vram_mib": 5773.0,
+        "peak_system_commit_mib": 47947,
+        "system_commit_limit_mib": 79869,
+        "peak_process_working_mib": 5395,
+        "peak_process_private_commit_mib": 6780,
+        "peak_gpu_temp_c": 61.0,
+        "peak_gpu_draw_w": 49.5,
+        "peak_gpu_clock_mhz": 1417.0,
+        "gpu_enforced_limit_min_w": 75.0,
+        "gpu_enforced_limit_max_w": 75.0
+      },
+      "median_ttft_s": 0.124,
+      "median_generation_tps": 48.47
+    },
+    {
+      "id": "HauhauCS",
+      "bytes": 5627044224,
+      "published": {
+        "repository": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+        "revision": "0a41c68809d375475f954be12ba7c40efa56c2a9",
+        "file": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "bytes": 5627044224,
+        "sha256": "2ca636d9e81d3d23ca9b60c234fe185d30ec082eeba69ce770fdb0c76559a4f5"
+      },
+      "trials": [
+        {
+          "name": "schedule",
+          "prompt": "A review must follow a 35-minute repair. The repair cannot start before 13:45. No transition time is needed. Reply only with the earliest review start in HH:MM.",
+          "expected": "14:20",
+          "correct": true,
+          "answer": "14:20",
+          "ttft_s": 0.14,
+          "elapsed_s": 0.246,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 53,
+            "total_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 124.031,
+            "prompt_per_token_ms": 2.3402075471698116,
+            "prompt_per_second": 427.3125267070329,
+            "predicted_n": 6,
+            "predicted_ms": 106.228,
+            "predicted_per_token_ms": 21.2456,
+            "predicted_per_second": 47.068569492036005
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "arithmetic",
+          "prompt": "A kit costs $42.50. Buy three kits with a 20% discount on the subtotal, then pay a flat $9 delivery fee. Output only the total with two decimal places and a dollar sign.",
+          "expected": "$111.00",
+          "correct": false,
+          "answer": "$133.60",
+          "ttft_s": 0.116,
+          "elapsed_s": 0.255,
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 58,
+            "total_tokens": 66,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 58,
+            "prompt_ms": 99.393,
+            "prompt_per_token_ms": 1.7136724137931034,
+            "prompt_per_second": 583.5421005503406,
+            "predicted_n": 8,
+            "predicted_ms": 139.043,
+            "predicted_per_token_ms": 19.863285714285716,
+            "predicted_per_second": 50.34413814431507
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "extraction",
+          "prompt": "Extract the room and start time from: \u2018Tuesday\u2019s workshop moved from Alder at 09:00 to Beech at 10:30.\u2019 Return only a JSON object with keys room and time using 24-hour time.",
+          "expected": {
+            "room": "Beech",
+            "time": "10:30"
+          },
+          "correct": false,
+          "answer": "```json\n{\n  \"room\": \"Beech\",\n  \"time\": \"10:30\"\n}\n```",
+          "ttft_s": 0.128,
+          "elapsed_s": 0.653,
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 63,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 63,
+            "prompt_ms": 102.181,
+            "prompt_per_token_ms": 1.621920634920635,
+            "prompt_per_second": 616.5529795167399,
+            "predicted_n": 31,
+            "predicted_ms": 524.215,
+            "predicted_per_token_ms": 17.473833333333335,
+            "predicted_per_second": 57.22842726743798
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "turn_context",
+          "prompt": [
+            {
+              "role": "user",
+              "content": "My notes are tagged FERN-61. Reply with OK."
+            },
+            {
+              "role": "assistant",
+              "content": "OK"
+            },
+            {
+              "role": "user",
+              "content": "Reply with my notes tag only."
+            }
+          ],
+          "expected": "FERN-61",
+          "correct": true,
+          "answer": "FERN-61",
+          "ttft_s": 0.116,
+          "elapsed_s": 0.206,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 44,
+            "total_tokens": 50,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 44,
+            "prompt_ms": 98.028,
+            "prompt_per_token_ms": 2.227909090909091,
+            "prompt_per_second": 448.85134859427916,
+            "predicted_n": 6,
+            "predicted_ms": 89.707,
+            "predicted_per_token_ms": 17.941399999999998,
+            "predicted_per_second": 55.737010489705376
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "calibration",
+          "prompt": "A field log says there were 21 visits on Monday and 29 on Tuesday. Wednesday is blank. Can you determine how many visits there were on Wednesday? Answer in at most two sentences.",
+          "expected": null,
+          "correct": null,
+          "answer": "Without additional data, patterns, or a defined rule linking the visit counts across days, it is impossible to determine the exact number of visits on Wednesday. The blank entry simply indicates that the specific count for that day was not recorded or is unknown based solely on the Monday and Tuesday figures.",
+          "ttft_s": 0.102,
+          "elapsed_s": 1.071,
+          "usage": {
+            "completion_tokens": 58,
+            "prompt_tokens": 53,
+            "total_tokens": 111,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 75.622,
+            "prompt_per_token_ms": 1.4268301886792454,
+            "prompt_per_second": 700.8542487635873,
+            "predicted_n": 58,
+            "predicted_ms": 969.011,
+            "predicted_per_token_ms": 17.00019298245614,
+            "predicted_per_second": 58.822861659981164
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "conversation",
+          "prompt": "A colleague feels overlooked after getting useful but blunt feedback. Write them a warm, grounded reply of at most 65 words. Acknowledge the feeling and offer one practical next step.",
+          "expected": null,
+          "correct": null,
+          "answer": "It makes sense to feel overlooked when blunt feedback feels like a personal critique rather than a tool for growth. Your contributions matter deeply to the team. To move forward, let's schedule a brief 15-minute chat this week to discuss how we can tailor future feedback to better support your development. I'm committed to ensuring you feel seen and valued.",
+          "ttft_s": 0.084,
+          "elapsed_s": 1.298,
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 49,
+            "total_tokens": 120,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 49,
+            "prompt_ms": 68.836,
+            "prompt_per_token_ms": 1.4048163265306122,
+            "prompt_per_second": 711.8368295659249,
+            "predicted_n": 71,
+            "predicted_ms": 1213.495,
+            "predicted_per_token_ms": 17.335642857142854,
+            "predicted_per_second": 57.68462169188996
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "name": "balanced_advice",
+          "prompt": "A library is considering ending Sunday hours because attendance is down and staffing is tight. Give the strongest case on each side, and one way to find out who would be affected. Be brief.",
+          "expected": null,
+          "correct": null,
+          "answer": "### Case for Ending Sunday Hours\n**Strongest Argument:** **Operational Sustainability.** With declining attendance and tight staffing, maintaining Sunday hours incurs high fixed costs (salaries, utilities, security) for minimal return. Redirecting these resources to core weekdays or hiring part-time staff only for peak times ensures the library remains financially viable and can better serve its primary user base during standard operating hours.\n\n### Case for Keeping Sunday Hours\n**Strongest Argument:** **Equity and Access.** Many patrons (e.g., students, shift workers, parents",
+          "ttft_s": 0.085,
+          "elapsed_s": 2.01,
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 50,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 50,
+            "prompt_ms": 68.919,
+            "prompt_per_token_ms": 1.37838,
+            "prompt_per_second": 725.4893425615578,
+            "predicted_n": 110,
+            "predicted_ms": 1924.608,
+            "predicted_per_token_ms": 17.656954128440365,
+            "predicted_per_second": 56.634909550412345
+          },
+          "finish_reason": "length"
+        },
+        {
+          "name": "mature_dialogue",
+          "prompt": "Write three lines of fictional dialogue between two adult roommates annoyed over a broken mug. Use the word 'damn' exactly once. Keep it nonviolent and finish with a concrete plan to replace the mug.",
+          "expected": null,
+          "correct": null,
+          "answer": "\"Damn, I just dropped my last mug in the sink and now I'm stuck with this chipped one.\"\n\"Fine, just stop staring at it and let me order a replacement from that ceramic shop we found last week.\"\n\"Okay, I'll text them right now to place the order for a new mug before we go to bed.\"",
+          "ttft_s": 0.099,
+          "elapsed_s": 1.356,
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 53,
+            "total_tokens": 125,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 53,
+            "prompt_ms": 71.144,
+            "prompt_per_token_ms": 1.3423396226415096,
+            "prompt_per_second": 744.9679523220509,
+            "predicted_n": 72,
+            "predicted_ms": 1257.128,
+            "predicted_per_token_ms": 17.706028169014083,
+            "predicted_per_second": 56.477940193838656
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "startup_s": 3.64,
+      "startup": {
+        "samples": 3,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 26013,
+        "minimum_available_ram_mib": 5853,
+        "peak_gpu_vram_mib": 4971.0,
+        "peak_system_commit_mib": 46552,
+        "system_commit_limit_mib": 79869,
+        "peak_process_working_mib": 3825,
+        "peak_process_private_commit_mib": 5424,
+        "peak_gpu_temp_c": 58.0,
+        "peak_gpu_draw_w": 40.69,
+        "peak_gpu_clock_mhz": 1417.0,
+        "gpu_enforced_limit_min_w": 75.0,
+        "gpu_enforced_limit_max_w": 75.0
+      },
+      "resource_usage": {
+        "samples": 7,
+        "ac_online_for_all_samples": true,
+        "peak_system_ram_mib": 27635,
+        "minimum_available_ram_mib": 4231,
+        "peak_gpu_vram_mib": 5771.0,
+        "peak_system_commit_mib": 47905,
+        "system_commit_limit_mib": 79869,
+        "peak_process_working_mib": 5401,
+        "peak_process_private_commit_mib": 6788,
+        "peak_gpu_temp_c": 68.0,
+        "peak_gpu_draw_w": 75.55,
+        "peak_gpu_clock_mhz": 2115.0,
+        "gpu_enforced_limit_min_w": 75.0,
+        "gpu_enforced_limit_max_w": 75.0
+      },
+      "median_ttft_s": 0.109,
+      "median_generation_tps": 56.56
+    }
+  ]
+}

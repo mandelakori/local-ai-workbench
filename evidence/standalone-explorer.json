@@ -1,0 +1,32 @@
+{
+  "desktop_explorer_pid": 9804,
+  "shortcut": "C:\\Users\\mande\\Desktop\\Local AI Workbench.lnk",
+  "old_manager_exited": true,
+  "processes": [
+    {
+      "pid": 45556,
+      "name": "pythonw",
+      "in_windows_job": true
+    },
+    {
+      "pid": 42584,
+      "name": "llama-server",
+      "in_windows_job": true
+    },
+    {
+      "pid": 448,
+      "name": "llama-server",
+      "in_windows_job": true
+    }
+  ],
+  "log": [
+    "2026-12-02 05:11:51,129 INFO Workbench manager PID 25848, parent PID 31712, install C:\\Users\\mande\\AppData\\Local\\LocalAIWorkbench",
+    "2026-12-02 05:11:51,365 INFO Workbench notification icon registered",
+    "2026-12-02 05:11:53,391 INFO autocomplete started with PID 42392",
+    "2026-12-02 05:11:53,395 INFO rerank started with PID 44356",
+    "2026-12-02 05:18:18,564 INFO Workbench manager PID 45556, parent PID 41284, install C:\\Users\\mande\\AppData\\Local\\LocalAIWorkbench",
+    "2026-12-02 05:18:18,672 INFO Workbench notification icon registered",
+    "2026-12-02 05:18:20,679 INFO autocomplete started with PID 42584",
+    "2026-12-02 05:18:20,685 INFO rerank started with PID 448"
+  ]
+}

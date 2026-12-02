@@ -2,6 +2,8 @@
 
 Observed on November 30, 2026. Paths below are relative to `C:\Users\mande` unless otherwise stated. The inventory covers the discovered AI installations and their recorded dependencies. File discovery was scoped to AI, model cache, projects, downloads, tools and installed-app locations. It does not establish that every byte on the system belongs to a unique model.
 
+The December 2 standalone software resides in `AppData\Local\LocalAIWorkbench`. Shared model weights and the native Continue profile still reside under `LocalAI`. That audit verified the exact hashes and publishers for the Workbench's 9B, 35B, projector and CPU helpers, plus the locally detected Ollama aliases. [Verified model provenance](MODEL-COMPARISON.md#installed-artifacts) · [Standalone installation](STANDALONE.md)
+
 ## Models and runtimes
 
 | Disposition | Location | Identification and use |

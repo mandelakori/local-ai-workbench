@@ -2,6 +2,8 @@
 
 November 30, 2026. This report records the AC-powered comparison, its follow-ups, and earlier acceptance results. Detailed measurements are in `evidence`. The harnesses used the same laptop weights and context and supplied their own system instructions and tools. System-wide coding memory samples include the models, editor and other apps.
 
+On December 2, three 9B checkpoints were compared on AC using the same 32,768-token context, Q8 KV cache and full RTX 5070 offload. All reached 2/4 strict checks and fit within 5,773 MiB of peak total VRAM. The full results include timing, model pins, resource use and verbatim answers. [9B comparison](MODEL-COMPARISON.md#comparable-9b-alternatives) · [Raw evidence](evidence/standalone-9b-comparison.json)
+
 ## 1.0.1 Qwen Code runtime comparison
 
 Qwen Code 0.29.1 used the same Windows package, local 9B model, endpoint, tool budget and grading on both runtimes. Each coding trial used a fresh Qwen process and a warmed inference endpoint. The parser ran separately in three fresh processes per runtime, with strict AST initialization and default Wasm tiering.

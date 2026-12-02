@@ -2,12 +2,32 @@ param(
   [ValidateSet('Manager','Pi','Qwen','QwenDesktop','Editor','Cdesktop')][string]$App = 'Manager',
   [switch]$AutoStart,
   [switch]$EnableMcp,
+  [switch]$ShowErrors,
   [string]$Project,
   [ValidateSet('Local','A100')][string]$Inference = 'Local'
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $runtime = Join-Path $root '.runtime'
+trap {
+  if ($ShowErrors) {
+    $message = $_.Exception.Message
+    Add-Type -AssemblyName System.Windows.Forms
+    $null = [Windows.Forms.MessageBox]::Show($message, 'Local AI Workbench', 0, 'Error')
+  }
+  throw $_
+}
+
+$env:USERPROFILE = [Environment]::GetFolderPath('UserProfile')
+$env:LOCALAPPDATA = [Environment]::GetFolderPath('LocalApplicationData')
+$env:APPDATA = [Environment]::GetFolderPath('ApplicationData')
+$env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp'
+$env:TMP = $env:TEMP
+$env:PATH = [Environment]::ExpandEnvironmentVariables(
+    (@([Environment]::GetEnvironmentVariable('Path', 'Machine'),
+       [Environment]::GetEnvironmentVariable('Path', 'User')) -join ';'))
+Get-ChildItem Env: | Where-Object Name -Match '^(CODEX_.*|VIRTUAL_ENV|PYTHONHOME|PYTHONPATH|NODE_OPTIONS|TCL_LIBRARY|TK_LIBRARY)$' |
+  ForEach-Object { Remove-Item -LiteralPath "Env:$($_.Name)" }
 & (Join-Path $root 'scripts/Initialize-Profiles.ps1') -Root $root
 $env:QWEN_HOME = Join-Path $runtime 'qwen'
 $env:WORKBENCH_LOOPBACK_KEY = 'local-loopback'
@@ -35,7 +55,12 @@ switch ($App) {
     if (!(Test-Path -LiteralPath $python)) { $python = (Get-Command pythonw.exe -ErrorAction Stop).Source }
     $arguments = @('"' + (Join-Path $root 'manager.py') + '"')
     if ($AutoStart) { $arguments += '--auto-start' }
-    Start-Process -FilePath $python -ArgumentList $arguments -WindowStyle Hidden
+    $continueConfig = Join-Path $env:USERPROFILE '.continue/config.yaml'
+    if ((Test-Path -LiteralPath $continueConfig -PathType Leaf) -and
+        (Select-String -LiteralPath $continueConfig -Pattern '^\s*apiBase:\s*http://127\.0\.0\.1:8081/v1\s*$' -Quiet)) {
+      $arguments += '--continue-compat'
+    }
+    Start-Process -FilePath $python -ArgumentList $arguments -WindowStyle Hidden -WorkingDirectory $root
   }
   'Pi' {
     $env:PI_CODING_AGENT_DIR = Join-Path $runtime 'pi'
@@ -50,10 +75,19 @@ switch ($App) {
     & $qwenNode $qwenEntry serve --hostname 127.0.0.1 --port 43871 --open-with-auth
   }
   'Editor' {
-    $editorArgs = @('--user-data-dir', (Join-Path $runtime 'editor-user'),
-                    '--extensions-dir', (Join-Path $runtime 'editor-extensions'))
+    $continueLauncher = Join-Path $env:USERPROFILE 'LocalAI/continue-milestone1/Start-AISAK-Local.ps1'
+    if (Test-Path -LiteralPath $continueLauncher -PathType Leaf) {
+      if ($Project) { & $continueLauncher -Project (Get-Location).Path }
+      else { & $continueLauncher }
+      return
+    }
+    $code = @("$env:LOCALAPPDATA/Programs/Microsoft VS Code/bin/code.cmd",
+              "$env:ProgramFiles/Microsoft VS Code/bin/code.cmd") |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+    if (!$code) { $code = (Get-Command code.cmd -ErrorAction Stop).Source }
+    $editorArgs = @()
     if ($Project) { $editorArgs += (Get-Location).Path }
-    & code.cmd @editorArgs
+    & $code @editorArgs
   }
   'Cdesktop' {
     # Shadow only the Qwen shim in this process and its children.

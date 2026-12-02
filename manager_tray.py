@@ -50,6 +50,7 @@ class Tray:
         self.actions = actions
         self.start_defaults = start_defaults
         self.presentation = None
+        self.registered = False
         self.callback = WNDPROC(self.window_proc)
         self.icon_data = None
         self.window = None
@@ -74,8 +75,7 @@ class Tray:
             self.load_icon = bind(USER32, 'LoadIconW', wt.HICON, wt.HINSTANCE, ct.c_void_p)
             self.icon_data = IconData(size=ct.sizeof(IconData), window=self.window, id=1, flags=0x07,
                                      callback=TRAY_EVENT, icon=self.load_icon(None, 32512), tip='Local AI Workbench')
-            if not self.notify(0, ct.byref(self.icon_data)):
-                raise OSError('Windows notification area rejected the Workbench icon.')
+            self.register_icon()
         except Exception:
             self.close()
             raise
@@ -89,23 +89,34 @@ class Tray:
                 return 0
             if message == TRAY_EVENT:
                 if lparam in (0x0202, 0x0203):  # left release / double click
+                    logging.getLogger('manager').info('Workbench notification icon activated')
                     self.actions[0][1]()
                 elif lparam == 0x0205:  # right release
+                    logging.getLogger('manager').info('Workbench notification menu opened')
                     self.popup()
                 return 0
             if self.explorer_message and message == self.explorer_message and self.icon_data is not None:
-                self.notify(0, ct.byref(self.icon_data))
+                self.register_icon()
                 return 0
         except Exception:
             logging.getLogger('manager').exception('Workbench tray callback failure')
         return DISPATCH(window, message, wparam, lparam)
 
+    def register_icon(self):
+        self.registered = bool(self.notify(0, ct.byref(self.icon_data)))
+        if self.registered:
+            logging.getLogger('manager').info('Workbench notification icon registered')
+
     def update(self, title, icon_id):
         value = title[:127], icon_id
-        if self.presentation == value:
+        if self.registered and self.presentation == value:
             return
         self.icon_data.tip, self.icon_data.icon = value[0], self.load_icon(None, value[1])
-        if self.notify(1, ct.byref(self.icon_data)):
+        if self.registered and not self.notify(1, ct.byref(self.icon_data)):
+            self.registered = False
+        if not self.registered:
+            self.register_icon()
+        if self.registered:
             self.presentation = value
 
     def popup(self):
@@ -151,8 +162,10 @@ class Tray:
 
     def close(self):
         if self.icon_data is not None:
-            self.notify(2, ct.byref(self.icon_data))
+            if self.registered:
+                self.notify(2, ct.byref(self.icon_data))
             self.icon_data = None
+            self.registered = False
         if self.window:
             DESTROY(self.window)
             self.window = None

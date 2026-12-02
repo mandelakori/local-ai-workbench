@@ -2,6 +2,20 @@
 
 November 30, 2026. This matrix describes the Windows installation and disposable acceptance fixtures. [Benchmarks and raw evidence](BENCHMARKS.md) · [Installation and recovery](README.md) · [Inventory and pins](INVENTORY.md)
 
+## Standalone Windows use and Continue, December 2
+
+| Requirement | Status | Acceptance evidence |
+|---|---|---|
+| Persistent Desktop and Start shortcuts | Passed | Verified the single **Local AI Workbench** desktop shortcut and seven Start menu entries target the per-user AppData installation. Desktop Explorer launched the actual desktop shortcut. A Start menu shortcut reopened the same manager process. [Explorer receipt](evidence/standalone-explorer.json) |
+| Manager and local service lifecycle | Partially verified | The standalone native manager started and owned the two CPU helpers. Closing its window kept both helper processes running. The legacy 35B listener remained under its own existing launcher on port 8080. Startup of all three Workbench-managed models after exiting Codex and rebooting is pending. |
+| Notification area | Partially verified | Windows accepted icon registration. Window hide and same-process reopening passed through the shortcuts. Using the physical notification-area icon on this installation and after a cold boot is pending. |
+| cdesktop launch, live local inference and Node runtime | Passed | The manager opened cdesktop in the regular browser. The installed backend owned port 43872. The Qwen ACP turn via port 8080 completed with 35 message events and used the standalone Node.js 26.12.1 executable. Its raw log had no Node warning. Existing session data opened in the browser. [ACP receipt](evidence/standalone-cdesktop-turn.json) |
+| Preserve Continue profile and endpoint contracts | Passed | Both existing Continue configuration files and the AISAK Local VS Code profile settings retained their hashes. Real Continue used 8080 for chat and editing and 8083 for autocomplete. Port 8084 stayed live. The default profile's existing 8081 alias returned a native completion and an SSE terminal event through the same CPU helper. |
+| Continue chat, autocomplete and reviewed inline edit | Partially verified | In the existing AISAK Local UI, AISAK returned the requested marker, Tab accepted the square expression, and the reviewed inline edit changed the increment to two. Both saved Python fixtures passed. The default Continue profile's full UI and any Continue use with Codex closed are untested. |
+| Independence from the task directory and inherited launcher variables | Partially verified | Explorer launched the AppData install. Its launcher derives the Windows user paths and PATH and clears Codex and selected tool overrides. Workbench processes were members of Windows jobs. Job membership alone did not identify the owning job or prove post-Codex survival. |
+| Full cold reboot and Codex-closed acceptance | Untested | Windows was left running at the operator's request. The standalone verifier and two disposable editor fixtures are available. [Same-boot verifier receipt](evidence/standalone-pre-reboot.json) · [Procedure](STANDALONE.md#verify-from-a-fresh-windows-session) |
+| Weight provenance, lighter options and rollback | Passed | Published checksums identified the standard Qwen 9B and original HauhauCS 35B. Both alternative 9B files ran one matched pass on the RTX 5070. The original 35B was restored to 8080 and no inference setting or installed weight was replaced. The original v1.0.1 tag and backup remain available. [Comparison](MODEL-COMPARISON.md) · [Restoration receipt](evidence/standalone-legacy-restoration.json) |
+
 ## 1.0.1 maintenance
 
 | Requirement | Status | Acceptance evidence |

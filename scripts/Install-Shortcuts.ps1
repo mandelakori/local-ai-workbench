@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $runtime = Join-Path $root '.runtime'
 $programs = Join-Path ([Environment]::GetFolderPath('Programs')) 'Local AI Workbench'
+$desktop = [Environment]::GetFolderPath('DesktopDirectory')
 $null = New-Item -ItemType Directory -Path $programs, (Join-Path $runtime 'shortcut-backups') -Force
 $shell = New-Object -ComObject WScript.Shell
 $powershell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
@@ -16,10 +17,14 @@ function Set-WorkbenchShortcut([string]$Folder, [string]$Name, [string]$Argument
   $link = $shell.CreateShortcut($file)
   $link.TargetPath = $powershell
   $window = if ($Hide) { '-WindowStyle Hidden ' } else { '' }
-  $link.Arguments = "-NoProfile ${window}-File `"$entry`" $Arguments"
-  $link.WorkingDirectory = [Environment]::GetFolderPath('MyDocuments')
+  $errors = if ($Hide) { ' -ShowErrors' } else { '' }
+  $link.Arguments = "-NoProfile ${window}-File `"$entry`" $Arguments$errors"
+  if ($Hide) { $link.WorkingDirectory = $root }
+  else { $link.WorkingDirectory = [Environment]::GetFolderPath('MyDocuments') }
   $link.Save()
 }
+Set-WorkbenchShortcut $desktop 'Local AI Workbench' '-App Manager -AutoStart' $true
+Set-WorkbenchShortcut $programs 'Local AI Workbench' '-App Manager -AutoStart' $true
 Set-WorkbenchShortcut $programs 'Local AI Manager' '-App Manager' $true
 Set-WorkbenchShortcut $programs 'Local AI VS Code' '-App Editor' $true
 Set-WorkbenchShortcut $programs 'Pi Coding Terminal' '-App Pi' $false

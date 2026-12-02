@@ -1,0 +1,35 @@
+{
+  "label": "standalone",
+  "port": 43872,
+  "workspace": "d12b8b5b-7f8d-437d-b1a0-4c9d4129fd2e",
+  "session": "8b071cf6-7363-4ab4-8dd6-38637a230600",
+  "process": "add1c38b-7abe-41c0-a9f1-a9e472a35f15",
+  "actual_acp_processes": [
+    {
+      "pid": 3976,
+      "image": "C:\\Users\\mande\\AppData\\Local\\LocalAIWorkbench\\.runtime\\node-v26.12.1-win-x64\\node.exe",
+      "ancestors": [
+        3976,
+        35120,
+        19028
+      ],
+      "server_pid": 19028,
+      "acp": true
+    },
+    {
+      "pid": 5216,
+      "image": "C:\\Users\\mande\\AppData\\Local\\LocalAIWorkbench\\.runtime\\node-v26.12.1-win-x64\\node.exe",
+      "ancestors": [
+        5216,
+        3976,
+        35120,
+        19028
+      ],
+      "server_pid": 19028,
+      "acp": true
+    }
+  ],
+  "advisory_in_cdesktop_raw_log": false,
+  "message_events": 35,
+  "status": "completed"
+}

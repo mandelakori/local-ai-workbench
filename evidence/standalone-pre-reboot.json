@@ -1,0 +1,41 @@
+﻿{
+    "boot_utc":  "2026-12-01T14:01:49.2793790Z",
+    "checked_utc":  "2026-12-02T10:42:03.6222692Z",
+    "passed":  false,
+    "checks":  {
+                   "rebooted":  false,
+                   "codex_absent":  false,
+                   "manager_running":  true,
+                   "manager_owns_all_three_models":  false,
+                   "notification_icon_registered":  true,
+                   "notification_icon_opened":  false,
+                   "cdesktop_listener_owned":  true,
+                   "cdesktop_turn_completed":  false,
+                   "continue_vscode_running":  true,
+                   "continue_chat_completed":  false,
+                   "completion_saved":  false,
+                   "inline_edit_saved":  false
+               },
+    "manager_pid":  38012,
+    "cdesktop_pid":  19028,
+    "models":  [
+                   {
+                       "port":  8080,
+                       "pid":  40152,
+                       "parent_pid":  8604,
+                       "owned":  false
+                   },
+                   {
+                       "port":  8083,
+                       "pid":  6240,
+                       "parent_pid":  38012,
+                       "owned":  true
+                   },
+                   {
+                       "port":  8084,
+                       "pid":  37880,
+                       "parent_pid":  38012,
+                       "owned":  true
+                   }
+               ]
+}
