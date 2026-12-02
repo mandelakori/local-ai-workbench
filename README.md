@@ -35,8 +35,12 @@ This installation is set to `low-memory`. A fresh configuration starts with `per
 |---|---|
 | `performance` | Existing Qwen3.6 35B Q4_K_M, 32,768 context, 32 CPU expert layers, Q8 KV and the matching vision projector. Use it for image inputs and tasks that benefit from the larger model. |
 | `low-memory` | Qwen3.5 9B Q4_K_M, 32,768 context, CUDA offload, Q8 KV, text only. Use it for multitasking. It unloads after 10 minutes without inference and reloads on demand. |
+| `heretic-v2` | Qwen3.5 9B Heretic v2 Q4_K_M, with the same context, Q8 KV, CUDA offload and idle settings as `low-memory`. |
+| `hauhaucs-aggressive` | Qwen3.5 9B HauhauCS Aggressive Q4_K_M, with the same context, Q8 KV, CUDA offload and idle settings as `low-memory`. |
 
-Install the optional 9B weight with `powershell.exe -NoProfile -File .\scripts\Install-LowMemoryModel.ps1`. It resumes a partial download and checks the pinned SHA-256 before making the file available to the manager. The two-thread CPU autocomplete setting applies to both profiles.
+Install the optional standard 9B weight with `powershell.exe -NoProfile -File .\scripts\Install-LowMemoryModel.ps1`. It resumes a partial download and checks the pinned SHA-256 before making the file available to the manager. The two-thread CPU autocomplete setting applies to all reasoning profiles.
+
+The two 9B alternatives use the same `local-qwen` alias on port 8080. They appear when the manager next starts. If the original standalone 35B launcher owns 8080, finish work in its clients and stop it from its original launcher before switching. The manager protects external listeners. Once the endpoint is under Workbench control, **Apply** replaces the current reasoning model and keeps the CPU helpers running.
 
 [Installed checkpoint provenance and matched 9B comparison](MODEL-COMPARISON.md)
 

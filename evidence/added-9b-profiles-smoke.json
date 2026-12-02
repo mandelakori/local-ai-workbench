@@ -1,0 +1,31 @@
+{
+  "production": {
+    "port": 8080,
+    "alias": "local-qwen",
+    "external_switch_refused": true,
+    "exclusive_bind_refused": true
+  },
+  "smoke": {
+    "port": 49919,
+    "alias": "local-qwen",
+    "context": 1024,
+    "gpu_layers": 0,
+    "threads": 2,
+    "hard_working_set_limit_mib": 3072,
+    "one_at_a_time": true,
+    "trials": [
+      {
+        "profile": "heretic-v2",
+        "pid": 31176,
+        "answer": "HELLO",
+        "minimum_sampled_available_ram_mib": 4286
+      },
+      {
+        "profile": "hauhaucs-aggressive",
+        "pid": 27128,
+        "answer": "READY",
+        "minimum_sampled_available_ram_mib": 3892
+      }
+    ]
+  }
+}

@@ -14,6 +14,30 @@
       "load_mode": "mmap",
       "vision": false,
       "sleep_idle_seconds": 600
+    },
+    "heretic-v2": {
+      "label": "Qwen3.5 9B Heretic v2",
+      "file": "Qwen3.5-9B-heretic-v2-Q4_K_M.gguf",
+      "bytes": 5629108960,
+      "workbench_model": true,
+      "context": 32768,
+      "cpu_expert_layers": 0,
+      "gpu_layers": 99,
+      "load_mode": "mmap",
+      "vision": false,
+      "sleep_idle_seconds": 600
+    },
+    "hauhaucs-aggressive": {
+      "label": "Qwen3.5 9B HauhauCS Aggressive",
+      "file": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "bytes": 5627044224,
+      "workbench_model": true,
+      "context": 32768,
+      "cpu_expert_layers": 0,
+      "gpu_layers": 99,
+      "load_mode": "mmap",
+      "vision": false,
+      "sleep_idle_seconds": 600
     }
   },
   "services": {
